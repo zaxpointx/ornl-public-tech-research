@@ -6,6 +6,8 @@ A wayfinder map, charted 2026-11-21. It plans how Atlas grows; it does not repla
 
 A settled, repeatable research loop, run with the existing `/ornl-research` workflow and tools, that produces two things over time: a broad, sourced view of the whole lab (every directorate and research area represented by its public projects, wherever on the web they live), and extremely deep studies of the most unusual projects and the ones most useful for cybersecurity and software engineering. The map is done when the next several rounds can simply be run, with nothing left to decide.
 
+Status, 2026-11-21: all tickets resolved; the way is clear. Work continues as rounds in the T6 queue.
+
 ## Notes
 
 - Owner decisions, 2026-11-21: breadth across the whole lab plus selective extreme depth; reuse the existing workflow, agents and research library, adding tools only where judgment says it is clearly better; the plan lives in this repo file, not GitHub issues (the repo is public).
@@ -19,6 +21,8 @@ A settled, repeatable research loop, run with the existing `/ornl-research` work
 - [T3. What does a breadth entry contain?](#t3-what-does-a-breadth-entry-contain): a leads.csv row plus a short `documented` card, so the library can answer questions about it.
 - [T1. How much of the lab does Atlas cover today?](#t1-how-much-of-the-lab-does-atlas-cover-today): computing, neutrons, cyber, grid and manufacturing are covered; physical sciences, biology/health, non-cyber national security and isotopes are blank.
 - [T2. How big and how in-lane is each known backlog?](#t2-how-big-and-how-in-lane-is-each-known-backlog): about 55 open leads plus roughly 270 in-lane snapshot records never looked at; the 15 GitHub records are the cheapest place to start.
+- [T5. What is the whole-lab view, physically?](#t5-what-is-the-whole-lab-view-physically): LAB-TREE.md, extended with a directorate layer and off-catalog leads.
+- [T6. Which backlog goes first, and in what order after?](#t6-which-backlog-goes-first-and-in-what-order-after): alternate breadth and depth, starting with the 15 GitHub records, then the windowed CAN detector, then health AI, then the top deep lead.
 - [T7. Can a card point at a lead instead of a catalog project?](#t7-can-a-card-point-at-a-lead-instead-of-a-catalog-project): yes, through a separate optional `lead_ids` field; leads stay out of the catalog.
 - [T4. What earns an extreme deep dive?](#t4-what-earns-an-extreme-deep-dive): both a mechanism not seen elsewhere in Atlas and enough public code or paper detail to take it apart.
 
@@ -49,10 +53,17 @@ A settled, repeatable research loop, run with the existing `/ornl-research` work
 ### T5. What is the whole-lab view, physically?
 - Type: grilling (HITL). Blocked by: T1, T3.
 - Question: Does LAB-TREE.md (organized by research area) become the overall view, extended with directorate structure and off-catalog projects, or does the overall view need a different entry point?
+- Resolution (owner, 2026-11-21): LAB-TREE.md stays the overall view. It gains a directorate and division layer from T1's sources, fills division names for catalog rows where a public source supports them, and lists off-catalog leads under their branch. No new entry point.
 
 ### T6. Which backlog goes first, and in what order after?
 - Type: grilling (HITL). Blocked by: T1, T2, T4.
 - Question: Given the coverage gaps and backlog sizes, what is the ordered queue of the next several rounds (breadth and depth), with each round's question and stop bound?
+- Resolution (owner, 2026-11-21): alternate breadth and depth. Each round runs through `/ornl-research` under docs/research-team.md and appends its own plan and result to the handoff.
+  1. Triage (breadth): the 15 untriaged snapshot ORNL GitHub records in the lanes. Lead rows plus `documented` lead cards; mark any that pass the T4 test as `tier_guess=deep`. Bound: one scout, about 45 fetches, then a referee.
+  2. Deep dive: ORNL's windowed CAN follow-up (DOE CODE 141444, pinned `695a24e`) on ROAD with the two length controls from the last round.
+  3. Discover (breadth): the blank branches from T1, health AI first (Biosciences and CSED health, e.g. pathology-report NLP), then Physical Sciences, from the local DOE CODE snapshot and division pages; LAB-TREE.md gains those branches.
+  4. Deep dive: the strongest T4 pick among the open deep-tier leads at that time.
+  After round 4, repeat the alternation from the T2 backlog table; LAB-TREE.md's directorate layer is built during rounds 1 and 3.
 
 ### T7. Can a card point at a lead instead of a catalog project?
 - Type: grilling (HITL). Blocked by: none.
