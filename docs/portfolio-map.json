@@ -1214,6 +1214,19 @@
       "signals": null,
       "deep_dive_mentions": [],
       "catalog_notes": "subdomain: vehicle network security; whole-capture masquerade detector comparing signal-correlation dendrograms with CluSim [KNOWN: OSTI 1866690]; DOE CODE 134139 research org and developer affiliation ORNL, closed source, no repo [KNOWN: referee re-fetch 2026-11-15]; promoted from discovery/leads.csv 2026-11-15; short brief (RULES 21); independent rebuild did not reproduce Tables II-III"
+    },
+    {
+      "id": "can-online-ids-benchmark",
+      "name": "Online CAN Masquerade IDS Benchmark",
+      "domain": "cyber",
+      "recorded_status": "active",
+      "primary_url": "https://github.com/pmoriano/benchmarking-unsupervised-online-IDS-masquerade-attacks",
+      "repository_url": "https://github.com/pmoriano/benchmarking-unsupervised-online-IDS-masquerade-attacks",
+      "recorded_org_evidence": "[UNKNOWN]",
+      "brief": "projects/can-online-ids-benchmark.md",
+      "signals": null,
+      "deep_dive_mentions": [],
+      "catalog_notes": "subdomain: vehicle network security; four unsupervised sliding-window masquerade detectors benchmarked on ROAD [KNOWN: repo, arXiv 2406.13778]; DOE CODE 141444 research org ORNL, sponsor DOE LDRD [KNOWN: snapshot]; MIT; HEAD 695a24e 2024-08-23; preprocessing module unpublished; deep dive and lab run 2026-11-21"
     }
   ],
   "relationships": [
@@ -2075,7 +2088,8 @@
       "situ",
       "hyperion",
       "can-time-ids-benchmark",
-      "can-signal-clustering-masquerade"
+      "can-signal-clustering-masquerade",
+      "can-online-ids-benchmark"
     ],
     "grid/energy": [
       "gridkit",

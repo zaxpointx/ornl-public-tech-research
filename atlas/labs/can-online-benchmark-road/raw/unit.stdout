@@ -1,0 +1,48 @@
+{
+ "all_ok": true,
+ "label_check_w100_o1": {
+  "n_intervals": 3300,
+  "n_partitions": 3301,
+  "pos": 2186,
+  "neg": 1114,
+  "want": "3301 intervals, 2186 pos / 1114 neg (ORNL bf3e3db 18. ...correlation-ROAD-quick cell 33)"
+ },
+ "value_checks": {
+  "row0_14": [
+   148.0,
+   1.0,
+   15026.0
+  ],
+  "want_row0_14": [
+   148,
+   1,
+   15026
+  ],
+  "row0_51": [
+   0.0,
+   -6.0,
+   0.0,
+   3.0,
+   2.0,
+   0.0,
+   125.0
+  ],
+  "want_row0_51": [
+   0,
+   -6,
+   0,
+   3,
+   2,
+   0,
+   125
+  ],
+  "row12507_14_2": 15011.0,
+  "want_14_2": 15011,
+  "row12507_51_1": -19.0,
+  "want_51_1": -19
+ }
+}
+ambient_dyno_drive_basic_long 100 [125100, 47] [125100, 47] 35 35 True
+ambient_dyno_drive_basic_long 10 [12510, 337] [12510, 337] 211 211 True
+correlated_signal_attack_1_masquerade 100 [3400, 47] [3400, 47] 32 32 True
+correlated_signal_attack_1_masquerade 10 [340, 344] [340, 344] 157 157 True

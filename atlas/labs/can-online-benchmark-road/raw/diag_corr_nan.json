@@ -1,0 +1,597 @@
+{
+ "scipy": "1.9.3",
+ "configs": [
+  {
+   "attack": "correlated_signal_attack_1_masquerade",
+   "w": 50,
+   "o": 10,
+   "n": 336,
+   "n_nan": 5,
+   "nan_labels": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "detail": [
+    {
+     "window": 331,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    },
+    {
+     "window": 332,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    },
+    {
+     "window": 333,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    }
+   ]
+  },
+  {
+   "attack": "correlated_signal_attack_1_masquerade",
+   "w": 100,
+   "o": 50,
+   "n": 67,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "correlated_signal_attack_1_masquerade",
+   "w": 400,
+   "o": 200,
+   "n": 16,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "correlated_signal_attack_2_masquerade",
+   "w": 50,
+   "o": 10,
+   "n": 286,
+   "n_nan": 3,
+   "nan_labels": [
+    0,
+    0,
+    0
+   ],
+   "detail": [
+    {
+     "window": 283,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    },
+    {
+     "window": 284,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    },
+    {
+     "window": 285,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    }
+   ]
+  },
+  {
+   "attack": "correlated_signal_attack_2_masquerade",
+   "w": 100,
+   "o": 50,
+   "n": 57,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "correlated_signal_attack_2_masquerade",
+   "w": 400,
+   "o": 200,
+   "n": 14,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "correlated_signal_attack_3_masquerade",
+   "w": 50,
+   "o": 10,
+   "n": 166,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "correlated_signal_attack_3_masquerade",
+   "w": 100,
+   "o": 50,
+   "n": 33,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "correlated_signal_attack_3_masquerade",
+   "w": 400,
+   "o": 200,
+   "n": 8,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "max_engine_coolant_temp_attack_masquerade",
+   "w": 50,
+   "o": 10,
+   "n": 256,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "max_engine_coolant_temp_attack_masquerade",
+   "w": 100,
+   "o": 50,
+   "n": 51,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "max_engine_coolant_temp_attack_masquerade",
+   "w": 400,
+   "o": 200,
+   "n": 12,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "max_speedometer_attack_1_masquerade",
+   "w": 50,
+   "o": 10,
+   "n": 886,
+   "n_nan": 5,
+   "nan_labels": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "detail": [
+    {
+     "window": 881,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    },
+    {
+     "window": 882,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    },
+    {
+     "window": 883,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    }
+   ]
+  },
+  {
+   "attack": "max_speedometer_attack_1_masquerade",
+   "w": 100,
+   "o": 50,
+   "n": 177,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "max_speedometer_attack_1_masquerade",
+   "w": 400,
+   "o": 200,
+   "n": 44,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "max_speedometer_attack_2_masquerade",
+   "w": 50,
+   "o": 10,
+   "n": 596,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "max_speedometer_attack_2_masquerade",
+   "w": 100,
+   "o": 50,
+   "n": 119,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "max_speedometer_attack_2_masquerade",
+   "w": 400,
+   "o": 200,
+   "n": 29,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "max_speedometer_attack_3_masquerade",
+   "w": 50,
+   "o": 10,
+   "n": 866,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "max_speedometer_attack_3_masquerade",
+   "w": 100,
+   "o": 50,
+   "n": 173,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "max_speedometer_attack_3_masquerade",
+   "w": 400,
+   "o": 200,
+   "n": 43,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "reverse_light_off_attack_1_masquerade",
+   "w": 50,
+   "o": 10,
+   "n": 286,
+   "n_nan": 4,
+   "nan_labels": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "detail": [
+    {
+     "window": 282,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    },
+    {
+     "window": 283,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    },
+    {
+     "window": 284,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    }
+   ]
+  },
+  {
+   "attack": "reverse_light_off_attack_1_masquerade",
+   "w": 100,
+   "o": 50,
+   "n": 57,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "reverse_light_off_attack_1_masquerade",
+   "w": 400,
+   "o": 200,
+   "n": 14,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "reverse_light_off_attack_2_masquerade",
+   "w": 50,
+   "o": 10,
+   "n": 406,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "reverse_light_off_attack_2_masquerade",
+   "w": 100,
+   "o": 50,
+   "n": 81,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "reverse_light_off_attack_2_masquerade",
+   "w": 400,
+   "o": 200,
+   "n": 20,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "reverse_light_off_attack_3_masquerade",
+   "w": 50,
+   "o": 10,
+   "n": 576,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "reverse_light_off_attack_3_masquerade",
+   "w": 100,
+   "o": 50,
+   "n": 115,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "reverse_light_off_attack_3_masquerade",
+   "w": 400,
+   "o": 200,
+   "n": 28,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "reverse_light_on_attack_1_masquerade",
+   "w": 50,
+   "o": 10,
+   "n": 546,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "reverse_light_on_attack_1_masquerade",
+   "w": 100,
+   "o": 50,
+   "n": 109,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "reverse_light_on_attack_1_masquerade",
+   "w": 400,
+   "o": 200,
+   "n": 27,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "reverse_light_on_attack_2_masquerade",
+   "w": 50,
+   "o": 10,
+   "n": 726,
+   "n_nan": 5,
+   "nan_labels": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "detail": [
+    {
+     "window": 721,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    },
+    {
+     "window": 722,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    },
+    {
+     "window": 723,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    }
+   ]
+  },
+  {
+   "attack": "reverse_light_on_attack_2_masquerade",
+   "w": 100,
+   "o": 50,
+   "n": 145,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "reverse_light_on_attack_2_masquerade",
+   "w": 400,
+   "o": 200,
+   "n": 36,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "reverse_light_on_attack_3_masquerade",
+   "w": 50,
+   "o": 10,
+   "n": 646,
+   "n_nan": 3,
+   "nan_labels": [
+    0,
+    0,
+    0
+   ],
+   "detail": [
+    {
+     "window": 643,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    },
+    {
+     "window": 644,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    },
+    {
+     "window": 645,
+     "n_intersection": 0,
+     "n_upper": 0,
+     "u1_constant": null,
+     "u2_constant": null,
+     "u2_has_nan": false,
+     "corr": "nan",
+     "p": "nan",
+     "p_type": "float"
+    }
+   ]
+  },
+  {
+   "attack": "reverse_light_on_attack_3_masquerade",
+   "w": 100,
+   "o": 50,
+   "n": 129,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  },
+  {
+   "attack": "reverse_light_on_attack_3_masquerade",
+   "w": 400,
+   "o": 200,
+   "n": 32,
+   "n_nan": 0,
+   "nan_labels": [],
+   "detail": []
+  }
+ ],
+ "total_nan": 25,
+ "guard": {
+  "mem_cap_bytes": 8589934592,
+  "time_cap_s": 1800,
+  "peak_tree_rss_bytes": 1187184640
+ }
+}

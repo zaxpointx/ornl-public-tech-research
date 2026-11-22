@@ -1,0 +1,7 @@
+scipy 1.9.3 total NaN 25
+correlated_signal_attack_1_masquerade 50 10 5 / 336 [{'window': 331, 'n_intersection': 0, 'n_upper': 0, 'u1_constant': None, 'u2_constant': None, 'u2_has_nan': False, 'corr': 'nan', 'p': 'nan', 'p_type': 'float'}]
+correlated_signal_attack_2_masquerade 50 10 3 / 286 [{'window': 283, 'n_intersection': 0, 'n_upper': 0, 'u1_constant': None, 'u2_constant': None, 'u2_has_nan': False, 'corr': 'nan', 'p': 'nan', 'p_type': 'float'}]
+max_speedometer_attack_1_masquerade 50 10 5 / 886 [{'window': 881, 'n_intersection': 0, 'n_upper': 0, 'u1_constant': None, 'u2_constant': None, 'u2_has_nan': False, 'corr': 'nan', 'p': 'nan', 'p_type': 'float'}]
+reverse_light_off_attack_1_masquerade 50 10 4 / 286 [{'window': 282, 'n_intersection': 0, 'n_upper': 0, 'u1_constant': None, 'u2_constant': None, 'u2_has_nan': False, 'corr': 'nan', 'p': 'nan', 'p_type': 'float'}]
+reverse_light_on_attack_2_masquerade 50 10 5 / 726 [{'window': 721, 'n_intersection': 0, 'n_upper': 0, 'u1_constant': None, 'u2_constant': None, 'u2_has_nan': False, 'corr': 'nan', 'p': 'nan', 'p_type': 'float'}]
+reverse_light_on_attack_3_masquerade 50 10 3 / 646 [{'window': 643, 'n_intersection': 0, 'n_upper': 0, 'u1_constant': None, 'u2_constant': None, 'u2_has_nan': False, 'corr': 'nan', 'p': 'nan', 'p_type': 'float'}]

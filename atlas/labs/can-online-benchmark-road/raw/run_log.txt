@@ -1,0 +1,71 @@
+2026-11-22T02:43:23Z start env
+2026-11-22T02:43:24Z end env
+2026-11-22T02:43:24Z start ref
+2026-11-22T02:43:24Z end ref
+2026-11-22T02:43:24Z start unit
+2026-11-22T02:43:53Z end unit
+2026-11-22T02:44:06Z start b9s0
+2026-11-22T02:44:14Z end b9s0
+2026-11-22T02:44:15Z start b9s1
+2026-11-22T02:44:21Z end b9s1
+2026-11-22T02:44:25Z start r0
+2026-11-22T02:46:16Z end r0
+2026-11-22T02:47:15Z start r0hw
+2026-11-22T02:49:06Z end r0hw
+2026-11-22T02:49:06Z start r0lin
+2026-11-22T02:50:57Z end r0lin
+2026-11-22T02:51:45Z start tcorr
+2026-11-22T02:51:55Z tcorr failed at start (SyntaxError in our script, nothing computed); fixed and rerun
+2026-11-22T02:51:55Z start tcorr
+2026-11-22T02:51:57Z end tcorr
+2026-11-22T02:51:57Z start r0hwred
+2026-11-22T02:52:09Z end r0hwred
+2026-11-22T02:52:09Z start r0hwlin
+2026-11-22T02:53:59Z end r0hwlin
+2026-11-22T02:54:09Z tcorr rerun: header parser fixed (pandas '...' elision in column headers misaligned blocks)
+2026-11-22T02:54:09Z start tcorr
+2026-11-22T02:54:11Z end tcorr
+2026-11-22T02:54:39Z start r0hwred
+2026-11-22T02:54:51Z end r0hwred
+2026-11-22T02:54:55Z start q1
+2026-11-22T02:56:55Z end q1
+2026-11-22T02:57:54Z start q1
+2026-11-22T03:00:04Z end q1
+2026-11-22T03:00:04Z start q2s
+2026-11-22T03:00:39Z end q2s
+2026-11-22T03:00:39Z start q2sr
+2026-11-22T03:00:46Z end q2sr
+2026-11-22T03:00:46Z start q2h
+2026-11-22T03:01:21Z end q2h
+2026-11-22T03:01:21Z start q1full
+2026-11-22T03:07:04Z end q1full
+2026-11-22T03:07:12Z note: q1full completed (stdout 'done', json written at the mtime above) but its 'end' line is missing: run.sh was edited during the batch and sh's incremental read hit a syntax error after the step returned. No step output was affected.
+2026-11-22T03:07:19Z correction to the previous note: the 'end q1full' line IS present (03:07:04Z). The sh syntax error (run.sh edited mid-batch) came after it, when the loop reread the script; exit status 2, no step affected.
+2026-11-22T03:07:19Z start q1full2
+2026-11-22T03:21:37Z end q1full2
+2026-11-22T03:21:37Z start q1full3
+2026-11-22T03:35:53Z end q1full3
+2026-11-22T03:35:53Z start q3r0
+2026-11-22T03:36:34Z start diagnan
+2026-11-22T03:36:47Z end diagnan
+2026-11-22T03:37:04Z q3r0 first start exited 1 at 03:36Z (NaN in roc_auc_score); traceback kept in q3_corr_attacks_full_failed_start.stdout; rerun after D9
+2026-11-22T03:37:04Z start q3r0
+2026-11-22T03:37:49Z end q3r0
+2026-11-22T03:37:49Z start q3red
+2026-11-22T03:37:58Z end q3red
+2026-11-22T03:37:58Z start q3q1
+2026-11-22T03:38:56Z end q3q1
+2026-11-22T03:38:56Z start q3q2
+2026-11-22T03:39:03Z end q3q2
+2026-11-22T03:39:11Z correction: the failed q3r0 traceback was on stderr (q3_corr_attacks_full.time), which the rerun overwrote; only stdout was kept (q3_corr_attacks_full_failed_start.stdout). The traceback ends 'common.py line 182 run_task: roc_auc_score -> ValueError: Input contains NaN.' (quoted in README).
+2026-11-22T03:39:11Z start summ
+2026-11-22T03:39:12Z end summ
+2026-11-22T03:39:57Z start q1raw
+2026-11-22T03:41:54Z end q1raw
+2026-11-22T03:42:01Z start summ
+2026-11-22T03:42:02Z end summ
+2026-11-22T03:42:15Z gzip -9 -n applied to raw/*.json over 300 KB after all runs; summarize.py reads <name>.json.gz when <name>.json is absent
+2026-11-22T03:42:15Z start summ
+2026-11-22T03:42:16Z end summ
+2026-11-22T05:02:04Z start summ
+2026-11-22T05:02:04Z end summ

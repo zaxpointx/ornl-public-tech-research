@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "can-online-benchmark-null-band",
+  "project_ids": [
+    "can-online-ids-benchmark"
+  ],
+  "lead_ids": [],
+  "title": "Windowed CAN masquerade AUCs reproduce exactly, and clean driving scores about the same",
+  "problem": "Online CAN masquerade detectors are compared by AUC on published benchmarks, but an AUC computed only inside attack captures can reward driving-phase changes rather than detection.",
+  "mechanism": "[KNOWN: code inspection at 695a24e] Each detector slides a window over an attack capture and scores its dissimilarity to a training capture; AHC compares hierarchical clusterings of signal correlations, with the training dendrogram rebuilt per window. AUC ranks windows inside the injection interval against windows outside it in the same capture, over a 180-cell grid of window and offset; no benign capture is scored and there is no alert threshold.",
+  "finding": "[KNOWN: recorded experiment, 2026-11-21] With our verified stand-in for the unpublished preprocessing module, ORNL's unchanged AHC code reproduces every printed Table 2 AHC value on ROAD when trained on highway_street_driving_long (not on dyno_drive_basic_long, which misses by up to 0.34). Length-matched benign crops labelled with each attack's interval give null bands that straddle 0.5 and contain Table 2's means for 4 of 5 types; the headline mean of per-attack maxima 0.732 has empirical p 0.15. The one outlier, reverse_light_off, is matched within 0.015 by the clean pre-injection parts of its own sessions. Offline replay of one vehicle's dynamometer captures.",
+  "evidence_level": "experiment-recorded",
+  "source_urls": [
+    "https://github.com/pmoriano/benchmarking-unsupervised-online-IDS-masquerade-attacks",
+    "https://www.osti.gov/doecode/biblio/141444",
+    "https://arxiv.org/abs/2406.13778",
+    "https://zenodo.org/records/10462796"
+  ],
+  "code_refs": [
+    "https://github.com/pmoriano/benchmarking-unsupervised-online-IDS-masquerade-attacks/blob/695a24e89dcbeee4b3eb9ef34484e4c731e4bb59/code/helpers.py#L617-L621",
+    "https://github.com/pmoriano/benchmarking-unsupervised-online-IDS-masquerade-attacks/blob/695a24e89dcbeee4b3eb9ef34484e4c731e4bb59/code/helpers.py#L652-L675"
+  ],
+  "supporting_paths": [
+    "deep-dives/can-online-benchmark/reconstruction.md",
+    "atlas/labs/can-online-benchmark-road/README.md",
+    "atlas/labs/can-online-benchmark-road/results_r0.csv",
+    "atlas/labs/can-online-benchmark-road/results_null.csv",
+    "projects/can-online-ids-benchmark.md"
+  ],
+  "experiment": {
+    "status": "recorded",
+    "revision": "695a24e89dcbeee4b3eb9ef34484e4c731e4bb59",
+    "command": "sh atlas/labs/can-online-benchmark-road/run.sh",
+    "results_path": "atlas/labs/can-online-benchmark-road/results_null.csv",
+    "limitations": "ORNL detector code unchanged; the preprocessing stand-in is ours, verified against ORNL-printed shapes, cell values and a 700-cell training matrix and by the exact R0 match. Python with scipy newer than ORNL's pins (NaN tail windows scored 0, as ORNL's exception path does). 19 to 20 null replicates put the p floor near 0.05, and replicates share source captures. Crop screen, fake-interval rules and reduced grid are our choices. DBSCAN, the distribution detector, r/alpha tuning and SynCAN were not run. Says nothing about ORNL's internal pipeline, other vehicles or deployment."
+  },
+  "adaptation": "[INFERRED] When evaluating a windowed CAN IDS, score benign captures with the same label geometry and report the null band beside the attack AUC, and include clean pre-injection segments of the attack sessions as a second control; report a mean over the grid rather than a mean of maxima.",
+  "unknowns": [
+    "Whether the correlation detector's correlated-attack result (p 0.048) survives removing 0x6E0's own signals and more replicates.",
+    "Why the code path and the paper name different training captures.",
+    "Behaviour of DBSCAN, the distribution detector and r/alpha tuning under these controls."
+  ]
+}
