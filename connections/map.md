@@ -524,6 +524,9 @@ Renumbering note: the old link 56 duplicated link 19 (DataFed ↔ Flowcept), so 
 - **buildings/transport:** an EnergyPlus/OpenStudio stack (Stor4Build, multi-lab with NREL) and building-footprint geospatial tools (Gauntlet feeding Vivaldi). Real-Twin now links to FIXS and pyxodr3d (same org; working together is INFERRED) and to SUMO/VISSIM/AIMSUN. WUFI and RSC sit by EnergyPlus by domain only; AutoBEM's public Model America dataset is made of EnergyPlus/OpenStudio models (link 98).
 - **nuclear (fission):** the SCALE/ORIGEN ecosystem (OLM) and VERA, described from public overview pages only. Thermochimica feeds INL MOOSE for molten salt reactor work.
 
+## Outside sites
+- **Y-12 National Security Complex (2026-11-22):** a separate NNSA site next to ORNL, managed by Consolidated Nuclear Security (contract DE-NA0001942) [KNOWN]. It is outside the catalog under RULES 13. Its public cyber and software record is thin and paper-only: a 2019 manufacturing supply-chain cyber initiative with LANL and INL (OSTI 1581185), an industrial IoT risk survey, and two 2026 LLM and digital-twin maintenance papers (OSTI 3376984, 3377415). DOE CODE has no Y-12 records. All 22 OSTI records since 2012 that co-credit ORNL and Y-12 are materials or measurement work, so there is no ORNL link in the focus lanes [KNOWN, refereed]. Details: [Y-12 scout](../discovery/scouting/2026-11-22-y12-scout.md).
+
 ## Gaps / next targets
 - **Pass 5:** link ONCat (public pages only) and check live-data-server dependencies. Reconfirm Shift in SCALE and Shift in VERA from public pages. Read URBAN-NET's OSTI description and LandScan's terms. The five OSTI-only cyber tools have no public code, so links stay domain-level. The QIR-EE license is settled: the repo wins, and OSTI's GPL-3.0 looks like a metadata error [INFERRED].
 - **QIR-EE license discrepancy:** OSTI says GPL-3.0, while the repo says Apache-2.0 with LLVM exception and MIT. This needs a fact-check note.
