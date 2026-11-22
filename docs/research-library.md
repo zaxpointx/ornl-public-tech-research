@@ -63,6 +63,7 @@ Each `cards/<id>.json` has:
 | Field | Meaning |
 |---|---|
 | `schema_version`, `id`, `project_ids`, `title` | Version 1, filename slug, existing catalog IDs and a concrete finding title |
+| `lead_ids` (optional) | IDs of unpromoted rows in `discovery/leads.csv`, for breadth cards about off-catalog work. A card needs at least one catalog or lead ID. Lead IDs never become catalog associations, so a lead card is found by `search --kind card`, not by `project` packets |
 | `problem`, `mechanism`, `finding` | The problem, how the mechanism works, and exactly what the evidence establishes; retain evidence tags |
 | `evidence_level` | `documented`, `code-inspected`, or `experiment-recorded`; not a verification or maturity badge |
 | `source_urls`, `code_refs`, `supporting_paths` | Primary URLs, full-commit-pinned code URLs, and existing repository-relative evidence files |

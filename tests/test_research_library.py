@@ -152,6 +152,39 @@ class LibraryTests(unittest.TestCase):
                 library.build(self.root, self.database)
         self.assertEqual(original, self.database.read_bytes())
 
+    def lead_card(self, **changes):
+        card = dict(copy.deepcopy(self.card), id='siting-card', project_ids=[], lead_ids=['or-sage'],
+                    title='Siting screen card', evidence_level='documented', supporting_paths=['discovery/leads.csv'],
+                    experiment=dict(status='not-run', limitations='Documented only'))
+        card.update(changes)
+        return card
+
+    def test_card_can_describe_an_open_lead_without_joining_catalog(self):
+        self.write_csv('discovery/leads.csv', [self.lead()])
+        self.write_json('cards/siting-card.json', self.lead_card())
+        db = self.open()
+        rows = library.search(db, 'siting screen', kind='card')
+        self.assertEqual([r['id'] for r in rows], ['card:siting-card'])
+        self.assertEqual(rows[0]['project_ids'], [])
+        payload = db.execute("SELECT payload FROM records WHERE id='card:siting-card'").fetchone()[0]
+        self.assertEqual(json.loads(payload)['lead_ids'], ['or-sage'])
+
+    def test_lead_card_rejects_unknown_missing_or_promoted_lead(self):
+        self.write_csv('discovery/leads.csv', [self.lead()])
+        self.open()
+        original = self.database.read_bytes()
+        for bad, message in ((self.lead_card(lead_ids=['nope']), 'unpromoted lead'),
+                             (self.lead_card(lead_ids=[]), 'needs a catalog project or a lead'),
+                             (self.lead_card(lead_ids='or-sage'), 'lead_ids must be')):
+            self.write_json('cards/siting-card.json', bad)
+            with self.assertRaisesRegex(ValueError, message):
+                library.build(self.root, self.database)
+        self.write_csv('discovery/leads.csv', [self.lead(id='flowcept', status='promoted')])
+        self.write_json('cards/siting-card.json', self.lead_card(lead_ids=['flowcept']))
+        with self.assertRaisesRegex(ValueError, 'unpromoted lead'):
+            library.build(self.root, self.database)
+        self.assertEqual(original, self.database.read_bytes())
+
     def test_concurrent_source_edit_cannot_certify_old_text(self):
         self.open()
         original = self.database.read_bytes()

@@ -83,7 +83,7 @@ def csv_by_id(path):
     return result
 
 
-def validate_card(root, card, catalog, path):
+def validate_card(root, card, catalog, path, leads=None):
     required = ('id', 'title', 'problem', 'mechanism', 'finding', 'adaptation')
     if card.get('schema_version') != 1 or any(not isinstance(card.get(k), str) or not card[k].strip() for k in required):
         raise ValueError(f'{path}: missing card text or unsupported schema')
@@ -92,8 +92,15 @@ def validate_card(root, card, catalog, path):
     for key in ('project_ids', 'source_urls', 'code_refs', 'supporting_paths', 'unknowns'):
         if not isinstance(card.get(key), list) or any(not isinstance(x, str) or not x for x in card[key]):
             raise ValueError(f'{path}: {key} must be a list of strings')
-    if not card['project_ids'] or not set(card['project_ids']) <= catalog.keys():
-        raise ValueError(f'{path}: unknown or missing catalog project')
+    # A card may describe an off-catalog lead; lead_ids stay separate from catalog project_ids.
+    lead_ids = card.get('lead_ids', [])
+    if not isinstance(lead_ids, list) or any(not isinstance(x, str) or not x for x in lead_ids):
+        raise ValueError(f'{path}: lead_ids must be a list of strings')
+    open_leads = {k for k, row in (leads or {}).items() if row['status'] != 'promoted'}
+    if not set(card['project_ids']) <= catalog.keys() or not set(lead_ids) <= open_leads:
+        raise ValueError(f'{path}: unknown catalog project or unpromoted lead')
+    if not card['project_ids'] and not lead_ids:
+        raise ValueError(f'{path}: card needs a catalog project or a lead')
     if not card['source_urls'] or not card['supporting_paths'] or not card['unknowns']:
         raise ValueError(f'{path}: sources, local evidence and unknowns required')
     for url in card['source_urls'] + card['code_refs']:
@@ -212,7 +219,7 @@ def collect(root):
     lab_projects = {}
     for path in sorted((root / 'cards').glob('*.json')):
         card = read_json(path)
-        validate_card(root, card, catalog, path)
+        validate_card(root, card, catalog, path, leads)
         for supporting in card['supporting_paths']:
             if supporting.startswith('atlas/labs/'):
                 lab_projects.setdefault(supporting, set()).update(card['project_ids'])
