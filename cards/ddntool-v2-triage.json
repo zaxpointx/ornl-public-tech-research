@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "ddntool-v2-triage",
+  "project_ids": [],
+  "lead_ids": [
+    "ddntool-v2"
+  ],
+  "title": "DDNTool_v2 DDN SFA controller monitor: Polls many DDN SFA disk controllers at once through DDN's client library",
+  "problem": "The vendor's monitoring did not scale to all controllers behind OLCF's Atlas file systems (DOE CODE description).",
+  "mechanism": "[KNOWN: README and DOE CODE record, 2026-11-21] Polls many DDN SFA disk controllers at once through DDN's client library, collates performance stats and writes them to MySQL or InfluxDB.",
+  "finding": "[KNOWN] README: \"supported by the Oak Ridge Leadership Computing Facility at the Oak Ridge National Laboratory\"; DOE CODE 3957 research org ORNL. T4 fail: a straightforward poller that needs a proprietary library. UT-Battelle permissive license per README. HEAD 7cb5d7f795741c8114693f941a375bbc96833ea3 (2018-08-17). Triage only: code was not read in depth, cloned or run.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://github.com/ORNL-TechInt/DDNTool_v2",
+    "https://www.osti.gov/doecode/biblio/3957"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-11-21-github-triage.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Breadth triage from repository metadata and README; nothing executed."
+  },
+  "adaptation": "[INFERRED] Context only unless new public material appears.",
+  "unknowns": [
+    "How polling is parallelized.",
+    "The successor after Atlas retired.",
+    "License text (License.pdf not read)."
+  ]
+}

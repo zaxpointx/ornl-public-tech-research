@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "certified-triage",
+  "project_ids": [],
+  "lead_ids": [
+    "certified"
+  ],
+  "title": "certified (mTLS scopes and Biscuit delegation for web APIs): Python web-API auth with mutual TLS",
+  "problem": "Knowing which organization originated an API request, and letting a client obtain, manage and present credentials to many services, including agent-to-agent calls.",
+  "mechanism": "[KNOWN: README and DOE CODE record, 2026-11-21] Python web-API auth with mutual TLS, access scopes carried in x509 certificatePolicies and proven at handshake, and Biscuit datalog tokens for delegation, with agent-framework examples (A2A, LangGraph, CrewAI, ADK).",
+  "finding": "[KNOWN] LICENSE \"Copyright 2024 UT-Battelle LLC\"; DOE CODE 145088 research org ORNL, sponsor ASCR. T4 pass: Atlas has only x509 validation (lead cert-validation-libs); a tested BSD Python package that runs locally with self-made CAs. BSD-3-Clause (MIT for trustme-derived parts). HEAD d434d9da36031b1024a6b622357583f636d47d23 (2026-07-05). Triage only: code was not read in depth, cloned or run.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://github.com/ORNL/certified",
+    "https://www.osti.gov/doecode/biblio/145088"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-11-21-github-triage.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Breadth triage from repository metadata and README; nothing executed."
+  },
+  "adaptation": "[INFERRED] Candidate for a code-reconstruction round under the T4 test.",
+  "unknowns": [
+    "How scope policy OIDs are checked against server policy (code not read).",
+    "Revocation and rotation, which the README roadmap lists as unfinished.",
+    "Whether any ORNL service uses it."
+  ]
+}

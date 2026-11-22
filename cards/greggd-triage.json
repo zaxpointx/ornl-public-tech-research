@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "greggd-triage",
+  "project_ids": [],
+  "lead_ids": [
+    "greggd"
+  ],
+  "title": "greggd eBPF gathering daemon: Compiles",
+  "problem": "eBPF tooling is hard to use at HPC scale or with existing metric stacks (DOE CODE description).",
+  "mechanism": "[KNOWN: README and DOE CODE record, 2026-11-21] Compiles and loads bcc eBPF programs from a YAML config that also declares each perf-output struct layout, unpacks the binary events and streams them to a local socket for metric pipelines.",
+  "finding": "[KNOWN] DOE CODE 41061 research org ORNL, DOI 10.11578/dc.20200807.3; repo in the olcf side org. T4 pass, narrow: first eBPF work in Atlas; similar outside exporters probably exist [INFERRED, not checked]. Running needs a bcc-capable kernel. Apache-2.0. HEAD d042c5844fe48f955e1a71399baad72bf23eda70 (2024-12-18). Triage only: code was not read in depth, cloned or run.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://github.com/olcf/greggd",
+    "https://www.osti.gov/doecode/biblio/41061"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-11-21-github-triage.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Breadth triage from repository metadata and README; nothing executed."
+  },
+  "adaptation": "[INFERRED] Candidate for a code-reconstruction round under the T4 test.",
+  "unknowns": [
+    "Whether the planned CO-RE/compiled-bytecode 2.0 happened.",
+    "How the socket output is consumed downstream.",
+    "Similarity to outside eBPF exporters, not checked."
+  ]
+}

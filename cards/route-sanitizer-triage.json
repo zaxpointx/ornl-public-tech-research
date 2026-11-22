@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "route-sanitizer-triage",
+  "project_ids": [],
+  "lead_ids": [
+    "route-sanitizer"
+  ],
+  "title": "Route Sanitizer connected-vehicle de-identification: Redacts privacy-sensitive segments of connected-vehicle trajectories by record suppress",
+  "problem": "Publishing connected-vehicle trajectory databases without exposing sensitive locations.",
+  "mechanism": "[KNOWN: README and DOE CODE record, 2026-11-21] Redacts privacy-sensitive segments of connected-vehicle trajectories by record suppression, leaving kept records unaltered, to meet open-data rules.",
+  "finding": "[KNOWN] DOE CODE 5339 research org ORNL; description: \"Route Sanitizer is ORNL's connected vehicle moving object database de-identification tool\". T4 fail: the public repo holds only a README, no code. Apache-2.0. HEAD 42938046883af25a9abbc850a11ed159bcf6f3e5 (2017-04-07). Personal account; the README never names ORNL and calls it a US DOT JPO project, so attribution rests on the DOE CODE record alone. Triage only: code was not read in depth, cloned or run.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://github.com/jmcarter9t/route-sanitizer",
+    "https://www.osti.gov/doecode/biblio/5339"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-11-21-github-triage.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Breadth triage from repository metadata and README; nothing executed."
+  },
+  "adaptation": "[INFERRED] Context only unless new public material appears.",
+  "unknowns": [
+    "Where the code lives (a USDOT JPO repository is plausible, not searched).",
+    "A paper describing the techniques.",
+    "Whether the tree holds more than the README."
+  ]
+}

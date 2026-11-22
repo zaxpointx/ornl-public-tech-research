@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "mcr-container-tools-triage",
+  "project_ids": [],
+  "lead_ids": [
+    "mcr-container-tools"
+  ],
+  "title": "MCR Container Tools: CentOS 7 Docker image for MATLAB Compiler Runtime binaries plus scripts that work out the undocumented shared-object de",
+  "problem": "MATLAB Runtime's Linux shared-library dependencies are undocumented, so containers break across versions.",
+  "mechanism": "[KNOWN: README and DOE CODE record, 2026-11-21] CentOS 7 Docker image for MATLAB Compiler Runtime binaries plus scripts that work out the undocumented shared-object dependencies.",
+  "finding": "[KNOWN] README: \"developed at Oak Ridge National Laboratory (ORNL)\"; main ORNL GitHub org. T4 fail: two commits (2017-12-15, 2018-04-20), 6 KB in total; ldd-style discovery is common. MIT. HEAD 03ccf6dd5542e603dda86ca70e7b96a785adbde8 (2018-04-20). Triage only: code was not read in depth, cloned or run.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://github.com/ORNL/mcr-container-tools",
+    "https://www.osti.gov/doecode/biblio/45620"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-11-21-github-triage.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Breadth triage from repository metadata and README; nothing executed."
+  },
+  "adaptation": "[INFERRED] Context only unless new public material appears.",
+  "unknowns": [
+    "Static ldd versus runtime tracing for discovery.",
+    "Whether newer MCR versions were supported.",
+    "Which ORNL project used it."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "nv-triage",
+  "project_ids": [],
+  "lead_ids": [
+    "nv"
+  ],
+  "title": "nv Nessus vulnerability visualization: Browser treemap of Nessus scan results with a drag-to-reorder hierarchy",
+  "problem": "Making sense of large Nessus scan outputs across a network.",
+  "mechanism": "[KNOWN: README and DOE CODE record, 2026-11-21] Browser treemap of Nessus scan results with a drag-to-reorder hierarchy and histogram filters, sized and coloured by CVSS, machine criticality or vulnerability count.",
+  "finding": "[KNOWN] README \"Copyright (c) UT-Battelle, LLC\"; DOE CODE 2281 research org ORNL. T4 fail: a conventional visualization, dormant since 2016. Kept in the ornl-sava family beside lead gopcap. MIT per README. HEAD 8cbf2a775f3c35accff96fe30217e9afff65410e (2016-01-25). Triage only: code was not read in depth, cloned or run.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://github.com/ornl-sava/nv",
+    "https://www.osti.gov/doecode/biblio/2281"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-11-21-github-triage.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Breadth triage from repository metadata and README; nothing executed."
+  },
+  "adaptation": "[INFERRED] Context only unless new public material appears.",
+  "unknowns": [
+    "Any paper behind the machine-criticality attribute.",
+    "Relation to other ornl-sava tools.",
+    "Whether the demo page still works (not opened)."
+  ]
+}

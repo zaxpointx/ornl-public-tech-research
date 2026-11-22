@@ -285,3 +285,27 @@ Next bounded investigation: at pinned post-processing-agent code, determine whet
 ## Plan, 2026-11-21: whole-lab breadth plus extreme depth
 
 The owner set a new direction: a broad view of the whole lab plus extremely deep studies of unusual projects and the most useful cyber and software engineering ones, using the existing workflow. The plan is charted in the [Atlas expansion map](../atlas-expansion-map.md). Two research tickets (lab coverage, backlog sizes) were started; four decisions wait for the owner. The next round is chosen from that map once its queue ticket closes.
+
+## Round plan, 2026-11-21: triage, 15 untriaged ORNL GitHub records in the lanes
+
+- **Question.** For the 15 snapshot-present GitHub records that Scout C flagged on 2026-11-15 (Systemd_Snapshot, certified, greggd, eBPF_communityID, pkpass, oidc-utils, s3m-cli, nv, PRESTO, PETINA, PrivacyAlgorithms, route-sanitizer, velocity, mcr-container-tools, DDNTool_v2): which meet RULES 13, what mechanism does each have, which pass the T4 deep-dive test in the [Atlas expansion map](../atlas-expansion-map.md), and where does each sit in the lab tree?
+- **Existing evidence read.** Scout C's flag table, the [T2 backlog sizing](../wayfinder-research/t2-backlogs.md) (no catalog or leads row for any of the 15), and the [T1 coverage map](../wayfinder-research/t1-lab-coverage.md) for division names.
+- **Why.** Round 1 of the T6 queue: the cheapest runnable, in-lane backlog, mostly cyber and Linux infrastructure.
+- **Depth.** Artifact study per record (repo README, license, history and DOE CODE record). No code is cloned or run.
+- **Bound.** One scout, about 45 fetches, then one referee on attribution and T4 verdicts. Stop after the merge.
+- **Ownership.**
+  - Coordinator (Claude, Opus): `discovery/leads.csv`, `verification/not-found.md`, new lead cards in `cards/`, `LAB-TREE.md`, this handoff.
+  - Scout: `discovery/scouting/2026-11-21-github-triage.md`.
+  - Referee: an appended paragraph in `verification/log.md`.
+- **Expected checks.** The AGENTS.md verify list, `git diff --check`, and `search --kind card` returning a new lead card.
+
+## Result, 2026-11-21: triage, 15 untriaged ORNL GitHub records in the lanes
+
+**State: verified complete for the declared bound.** Artifact study from repository metadata, READMEs, licenses and DOE CODE records. No code was cloned or run.
+
+- **Scout** ([report](../../discovery/scouting/2026-11-21-github-triage.md)): all 15 meet RULES 13. 7 pass the T4 deep-dive test (systemd-snapshot, certified, greggd, pkpass, oidc-utils, s3m-cli, presto); 8 fail (ebpf-communityid, nv, petina, privacy-algorithms-streaming, route-sanitizer, velocity, mcr-container-tools, ddntool-v2). The scout used 69 requests against a bound of about 45, 15 of them redundant.
+- **Referee** (fresh agent, about 40 fetches): 32 claims, 24 verified, 8 corrected, 0 unverifiable. No attribution or deep-tier verdict changed. The corrections (systemd-snapshot reads systemd's default unit paths of a live or mounted root, about 256 KB of Python; pkpass is GPL-3.0-or-later with a UT-Battelle copyright; s3m-cli hides unscoped RPCs only in stateful-auth mode, with the gateway enforcing access; the PRESTO and PETINA DOI badges did not resolve; velocity does a brute-force version-constraint search; mcr-container-tools has two commits) are applied to the leads and cards. The coordinator kept velocity at lead, since its solver is a small cousin of Spack's rather than a new mechanism. Table in `verification/log.md`.
+- **Integration.** 15 candidate rows in `discovery/leads.csv` (now 22 deep, 46 lead and 2 pool candidates), 15 `documented` lead cards `cards/<id>-triage.json` using the new `lead_ids` field, six not-found rows, and LAB-TREE.md placement: s3m-cli, Velocity and DDNTool_v2 under OLCF [KNOWN], PKPass under OLCF with NCCS adoption [KNOWN] and ownership [INFERRED], greggd [INFERRED from GitHub org], and the rest under Cybersecurity by theme with no division named. Nothing was promoted to the catalog.
+- **Checks.** Audit PASS, map check valid (76 projects), registry valid, atlas and library test suites OK, library build/check current, `search "systemd boot graph golden image" --kind card` returns `systemd-snapshot-triage`, `git diff --check` clean. Nothing pushed.
+- **Not done.** The directorate layer in LAB-TREE.md was not started; none of the 15 sources named a directorate. The Systemd_Snapshot license conflict (DOE CODE GPL-3.0, no LICENSE in the repo) is unresolved, so do not quote its code yet.
+- **Next bounded question.** Round 2 of the T6 queue in the [Atlas expansion map](../atlas-expansion-map.md): does ORNL's windowed CAN follow-up (DOE CODE 141444, `695a24e`) avoid the length confound on ROAD under the two controls? From this round, s3m-cli (is the scope filter only a client convenience, and what do the Go tests pin?) and certified (a local escalation and delegation experiment) are now the strongest candidates for round 4.

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "systemd-snapshot-triage",
+  "project_ids": [],
+  "lead_ids": [
+    "systemd-snapshot"
+  ],
+  "title": "Systemd Snapshot: Parses the unit files in systemd's default system unit paths of a live or mounted root filesystem into a dependency multigraph (units",
+  "problem": "Forensic and hardening analysis of systemd boot on a system that will not boot, or an unpacked firmware image, where systemctl is unavailable.",
+  "mechanism": "[KNOWN: README and DOE CODE record, 2026-11-21] Parses the unit files in systemd's default system unit paths of a live or mounted root filesystem into a dependency multigraph (units, commands, executables, libraries, strings), maps boot dependencies from any target and diffs snapshots against a golden image.",
+  "finding": "[KNOWN] main ORNL GitHub org; DOE CODE 126373 describes \"a static analysis tool for Linux systems that use systemd\" (research org field empty). T4 pass: no systemd or boot-graph analysis elsewhere in Atlas; about 256 KB of Python, about 52 KB of it unit tests. License conflict: DOE CODE says GPL-3.0, repo has no LICENSE file. HEAD 1772980afc6f111eb68ea8e25f2fde1cd65066df (2025-08-25). Triage only: code was not read in depth, cloned or run.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://github.com/ORNL/Systemd_Snapshot",
+    "https://www.osti.gov/doecode/biblio/126373"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-11-21-github-triage.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Breadth triage from repository metadata and README; nothing executed."
+  },
+  "adaptation": "[INFERRED] Candidate for a code-reconstruction round under the T4 test.",
+  "unknowns": [
+    "License terms: DOE CODE GPL-3.0 vs no LICENSE in the repo.",
+    "How implicit dependencies (DefaultDependencies, socket and path activation) are modelled versus real systemd semantics.",
+    "Whether drop-in and /etc override precedence is handled."
+  ]
+}

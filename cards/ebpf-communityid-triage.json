@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "ebpf-communityid-triage",
+  "project_ids": [],
+  "lead_ids": [
+    "ebpf-communityid"
+  ],
+  "title": "eBPF Community ID Calculation: Go Community ID flow hashing without the libpcap dependency",
+  "problem": "Joining host-side monitoring logs to network forensic logs on HPC systems without libpcap installed everywhere.",
+  "mechanism": "[KNOWN: README and DOE CODE record, 2026-11-21] Go Community ID flow hashing without the libpcap dependency, so host eBPF logs can be joined to network forensic logs.",
+  "finding": "[KNOWN] DOE CODE 45872 research org ORNL; README: \"This is a fork of https://github.com/satta/gommunityid\". T4 fail: a public standard already implemented upstream; the change is a dependency removal. Kept beside greggd for the host-to-network join idea. GPL-3.0. HEAD 63082772c7a7fed62912ec47c47d1c160cb6b5c6 (2020-07-23). Personal account; GitHub's fork flag is false, so the code was copied rather than forked. Triage only: code was not read in depth, cloned or run.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://github.com/stefanmaerz/eBPF_communityID",
+    "https://www.osti.gov/doecode/biblio/45872"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-11-21-github-triage.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Breadth triage from repository metadata and README; nothing executed."
+  },
+  "adaptation": "[INFERRED] Context only unless new public material appears.",
+  "unknowns": [
+    "Whether greggd or another ORNL tool consumes it.",
+    "Whether output matches upstream test vectors.",
+    "Size of the diff from upstream."
+  ]
+}

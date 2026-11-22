@@ -43,6 +43,12 @@ How to read it:
     - [ADIOS2](projects/adios2.md): scientific I/O and streaming library with a Frontier CI job [KNOWN, map 241]. [HydraGNN](projects/hydragnn.md) uses it [KNOWN, map 226], and so does E3SM's atmosphere I/O layer [KNOWN, map 227].
     - [Celeritas](projects/celeritas.md): GPU Monte Carlo for high-energy-physics detectors, release-tested on Frontier [KNOWN, map 241]. Its ORANGE geometry engine is shared with [Shift / Exnihilo](projects/shift-exnihilo.md) [KNOWN, map 229], and [QIR-EE](projects/qiree.md) carries Celeritas-derived code [KNOWN, map 231].
     - [MATEY](projects/matey.md): physics foundation models with Frontier scripts and a 32,768-GPU scaling paper [KNOWN, map 241].
+  - Off-catalog leads (rows in [discovery/leads.csv](discovery/leads.csv), not catalog projects; triage in [the 2026-11-21 report](discovery/scouting/2026-11-21-github-triage.md)):
+    - s3m-cli: generates a CLI, MCP tools and an OpenAPI spec for OLCF's S3M service, hiding calls the caller's token can't use while the gateway enforces access [KNOWN, README names OLCF; S3M is described in arXiv 2506.11950].
+    - Velocity: container build templates for several systems and backends [KNOWN, docs footer names OLCF].
+    - DDNTool_v2: storage-controller monitoring for OLCF's Atlas file systems [KNOWN, README credits OLCF].
+    - PKPass: per-recipient PIV-encrypted password sharing; DOE CODE says NCCS sysadmin staff adopted it [KNOWN], NCCS as owner is [INFERRED].
+    - greggd: config-driven eBPF host sensor daemon; OLCF placement is [INFERRED] from the `olcf` GitHub org only.
 - **Program: ECP (Exascale Computing Project)**
   - [Cabana](projects/cabana.md): particle and grid library from the ECP CoPA project, built on Kokkos (outside) [KNOWN, map 146].
     - It feeds [Finch](projects/finch.md) (see Materials).
@@ -130,6 +136,11 @@ How to read it:
   - Short briefs: [Akatosh](projects/akatosh.md), [CAN-D](projects/can-d.md), [Heartbeat Malware Detection](projects/heartbeat-malware.md) and [Hyperion](projects/hyperion.md).
   - Catalog entries only: Cincinnatus and CPAD.
 - Other: [TASQC](projects/tasqc.md), status unknown.
+- Off-catalog leads with no division named in a public source (rows in [discovery/leads.csv](discovery/leads.csv); triage in [the 2026-11-21 report](discovery/scouting/2026-11-21-github-triage.md)):
+  - Identity and access: certified (mTLS scopes and Biscuit delegation for web APIs and agents), oidc-utils (OIDC tokens for SSH via PAM).
+  - Linux forensics and telemetry: Systemd Snapshot (offline systemd boot-graph analysis), eBPF Community ID.
+  - Privacy engineering: PRESTO (automatic differential-privacy mechanism selection), PETINA, Privacy Algorithms for Streaming Data, Route Sanitizer.
+  - Other: nv (Nessus treemap), MCR Container Tools.
 
 ### AI and data
 - [Vivaldi](projects/vivaldi.md) and [Mind the Gap](projects/mind-the-gap.md): building-data machine learning tools [INFERRED common domain, map 48].

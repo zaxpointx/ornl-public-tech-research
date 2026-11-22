@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "oidc-utils-triage",
+  "project_ids": [],
+  "lead_ids": [
+    "oidc-utils"
+  ],
+  "title": "OIDC Utils (PAM module and run-as-user): PAM keyboard-interactive module that accepts an OIDC JWT split across several prompts to fit PAM_MA",
+  "problem": "SSH login and delegated command execution on servers using OIDC tokens instead of keys or passwords.",
+  "mechanism": "[KNOWN: README and DOE CODE record, 2026-11-21] PAM keyboard-interactive module that accepts an OIDC JWT split across several prompts to fit PAM_MAX_RESP_SIZE, plus a setuid utility that verifies a token and switches to the token user's uid.",
+  "finding": "[KNOWN] DOE CODE 122349 research org ORNL, DOI 10.11578/dc.20240215.1; repo in the PaNGalaxy side org. T4 pass: no PAM or OIDC work in Atlas; about 20 KB of project C at a security-critical setuid and PAM boundary, an ideal code-review target; JWT verification lives in vendored src/cjwt (about 150 KB), which a review must include. LICENSE reads \"Copyright (c) 2024 UT-Battelle, LLC\". MIT. HEAD d859dccf3d052eb697f7f5a1ff415435ee99cc58 (2025-08-08). Triage only: code was not read in depth, cloned or run.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://github.com/PaNGalaxy/oidc-utils",
+    "https://www.osti.gov/doecode/biblio/122349"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-11-21-github-triage.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Breadth triage from repository metadata and README; nothing executed."
+  },
+  "adaptation": "[INFERRED] Candidate for a code-reconstruction round under the T4 test.",
+  "unknowns": [
+    "Which claim and audience checks token validation enforces (code not read).",
+    "Whether the setuid path restricts which uids can be assumed.",
+    "Where the GitLab CI upstream lives."
+  ]
+}
