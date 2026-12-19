@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "fresco-health-ai",
+  "project_ids": [],
+  "lead_ids": [
+    "fresco"
+  ],
+  "title": "FrESCO lets a multitask classifier abstain by task",
+  "problem": "Cancer registries need structured fields from free-text pathology reports.",
+  "mechanism": "[KNOWN] The PyTorch library offers several text classification models and can add an abstention label to each task.",
+  "finding": "[KNOWN] The pinned source adds the abstention class to each task's label map. The public repository also shows a BARDI preprocessing example using movie reviews.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://www.osti.gov/doecode/biblio/100157",
+    "https://joss.theoj.org/papers/10.21105/joss.05345",
+    "https://github.com/DOE-NCI-MOSSAIC/FrESCO"
+  ],
+  "code_refs": [
+    "https://github.com/DOE-NCI-MOSSAIC/FrESCO/blob/9dbb082271ea6ab67285d5356fdd42ddcb7e3823/fresco/abstention/abstention.py#L177-L202",
+    "https://github.com/DOE-NCI-MOSSAIC/FrESCO/blob/9dbb082271ea6ab67285d5356fdd42ddcb7e3823/scripts/bardi_data.py#L38-L81"
+  ],
+  "supporting_paths": [
+    "discovery/scouting/2026-11-22-health-ai.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Artifact study with a small pinned code sample. Runtime behavior remains unmeasured."
+  },
+  "adaptation": "[INFERRED] A synthetic classification study could compare prediction coverage with error rates among accepted outputs.",
+  "unknowns": [
+    "How do coverage and errors change across tasks when abstention is enabled?",
+    "How sensitive are the results to class imbalance and distribution shifts?"
+  ]
+}

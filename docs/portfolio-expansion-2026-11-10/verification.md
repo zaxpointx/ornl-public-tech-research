@@ -344,3 +344,19 @@ The owner set a new direction: a broad view of the whole lab plus extremely deep
 - **Checks.** Audit PASS, map check valid, registry valid, atlas and library tests OK, library build/check current. A search for "null band benign crops masquerade AUC" returns the lab and card, and the project packet resolves. `git diff --check` is clean. The clone is clean. Nothing pushed.
 - **Not done.** DBSCAN, the distribution detector, r/α tuning and SynCAN were not run. No upstream issue was opened about the missing preprocessing module or the printed-table discrepancy; that would be outreach and needs the owner's OK.
 - **Next bounded question.** Round 3 of the T6 queue in the [Atlas expansion map](../atlas-expansion-map.md): a breadth pass on the blank health-AI branch (Biosciences and the CSED health AI work, such as pathology-report language processing), drawn from the local DOE CODE snapshot and division pages, with lead rows, lead cards and LAB-TREE branches. A small follow-up from this round: does the correlation detector's correlated-attack result survive removing 0x6E0's own signals on 60 or more replicates?
+
+## Round plan, 2026-11-22: health AI breadth pilot
+
+- **Question.** Can the existing Atlas workflow turn public health AI records into searchable project leads with enough technical detail to choose a later deep dive?
+- **Existing evidence.** Used the resolved [Atlas expansion map](../atlas-expansion-map.md), its coverage findings, the November 11 DOE CODE snapshot and library searches. A search for FrESCO and PathRepHAN reached planning documents, and neither had a catalog or lead row. The snapshot also surfaced BARDI.
+- **Scope.** Three public software artifacts in the health AI branch: FrESCO, BARDI and PathRepHAN. Use primary records, documentation and a small pinned source sample for triage. The stop condition is three documented cards and working searches. This pilot takes the health AI portion of the queued breadth round.
+- **Ownership and checks.** Codex owns the scout report, lead rows, cards, lab tree and this handoff. Re-fetch the load-bearing sources in a second pass, record the review in the verification log, and run the repository checks. Independent review is pending.
+
+## Result, 2026-11-22: health AI breadth pilot
+
+**State: verified complete for the pilot's artifacts and retrieval.** Independent referee review of the research is pending.
+
+- **Saved.** Three candidate rows and documented cards for FrESCO, BARDI and PathRepHAN, with the [scout report](../../discovery/scouting/2026-11-22-health-ai.md), a sourced health AI branch in [LAB-TREE.md](../../LAB-TREE.md), and source and missing-evidence checks in the verification ledgers. The collection uses the existing CSV, cards and SQLite library.
+- **Evidence depth.** Read primary records and small pinned source excerpts. FrESCO's public example uses BARDI to preprocess movie reviews. PathRepHAN's companion code demonstrates the method on PubMed abstracts. The pilot records the code paths and source boundaries. Runtime behavior was unmeasured.
+- **Checks.** Structural audit, portfolio-map freshness, registry validation, both unit suites (17 tests), library rebuild and freshness, new lead and card retrieval, existing project packet and diff whitespace check passed.
+- **Queue.** The broader breadth round still has physical sciences coverage to fill. Start with public records from the Computational Chemical and Materials Science Group and ask which artifacts expose a reusable software mechanism. FrESCO is now a deep-dive candidate for measuring the tradeoff between abstention and errors on public or synthetic text.

@@ -4,6 +4,18 @@ Owner decision, 2026-11-11: prioritize discoveries that change what Cayden could
 
 The maintained research files are shared memory. The [searchable library](research-library.md) is generated from them for human browsing and agent retrieval. A catalog entry, an inspected implementation and a reproduced result remain different kinds of evidence.
 
+## Run it from Codex
+
+Open this repo in Codex and send the same prompt each time you want Atlas to advance.
+
+> $ornl-research Continue Atlas from the latest handoff. Complete one bounded research round from the existing queue. Search Atlas first, check public primary sources, save the evidence, rebuild the library, and verify that the new work is searchable. Record the result and the next question in the handoff.
+
+A **discovery round** fills one gap in the lab tree. Start with the existing snapshots, then use Exa or public search to find primary sources such as ORNL project pages, DOE CODE records, papers and public repositories. Save a lead row and a documented card for each candidate that clears the evidence check. Link the cards from the lab tree.
+
+A **deep dive** answers one technical question about one promising project. Read a pinned revision when public code exists. Trace how data moves through the relevant part, then run a small local check when the evidence and inputs support it. Record what the sources say, what the code shows, and what the run measured.
+
+Alternate discovery and deep dives using the [expansion map](atlas-expansion-map.md) and the latest [handoff](portfolio-expansion-2026-11-10/verification.md). Prioritize unusual software, defensive cybersecurity, AI and infrastructure mechanisms for the deeper work. A round ends when its evidence is saved, the checks below pass, and the next chat can pick up from the handoff.
+
 ## Start a bounded round
 
 1. Read [AGENTS.md](../AGENTS.md), [RULES.md](../RULES.md), [GOAL.md](../GOAL.md) and the latest section of the [canonical handoff](portfolio-expansion-2026-11-10/verification.md). Inspect the working tree and preserve other owners' changes.

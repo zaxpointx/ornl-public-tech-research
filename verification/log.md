@@ -929,3 +929,15 @@ Scope: independent second sweep (RULES 11) of `deep-dives/can-online-benchmark/r
 | Reconstruction Bottom line 1: "10 of 10 printed cell values" | §2.3's table says "all 20 checked cells". The referee checked 50 printed cells, and all match | corrected | reconstruction.md Bottom line 1: "plus 20 of 20 printed cell values (§2.3)", which makes it consistent with §2.3. |
 | Reconstruction §3: printed Table 2 AHC rows "match, to every printed digit, the outputs stored… cells 75…87" | Cell 81 gives the speedometer min at ('110','300'), so (300, 110). v1 and v3 print (300, 100). The reconstruction's own table copies (300, 100) | corrected | reconstruction.md §3: "match to every printed value; one location differs (max_speedometer min: Table 2 (300, 100), notebook (300, 110))". The table row can carry "(300, 100) [notebook: (300, 110)]". |
 | Run and resource figures (110.7 s full run, 182,258 windows, 3.9 ms median TTW, B9 39 configs ΔAUC 0, crop rejections 40 and 47) | results.json `r0_highway_hold_full` wall_s, ttw_ms_median, b9; crop_rejections in the raw files (40; 5+19+23) | verified | None. |
+
+## 2026-11-22: health AI breadth pilot
+
+Second source pass by the researcher. Independent referee review is pending.
+
+| Claim | Evidence checked | Verdict |
+|---|---|---|
+| ORNL attribution and MIT licensing for all three leads | DOE CODE and OSTI software pages fetched through Exa, using the project records listed in the [scout report](../discovery/scouting/2026-11-22-health-ai.md#source-ledger). Pinned repository license files fetched separately from GitHub. | Verified against the public records. |
+| BARDI's role in the FrESCO example | The pinned BARDI loop and FrESCO script show a data-and-artifact interface and a real call site. | Verified for the movie-review example; the registry pipeline configuration remains unknown. |
+| FrESCO abstention and PathRepHAN evaluation boundary | FrESCO's JOSS paper and pinned label-map code support the optional per-task class. The original JAMIA paper and the companion README describe different datasets for the study and public example. | Verified. The public example is recorded as a PubMed demonstration. |
+| Placement in the lab tree | ORNL's current division and health section pages, May 2025 division chart and official FrESCO developer profile. | Verified for the FrESCO branch. BARDI's division and PathRepHAN's present-day placement remain unknown. |
+| BARDI and FrESCO's program connection | March 2024 NCI advisory minutes, pp. 9–10, report both tools in MOSSAIC. | Added the reported BARDI program tie. The public call site supports the example integration. |

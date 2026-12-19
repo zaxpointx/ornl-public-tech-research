@@ -1,6 +1,6 @@
 # ORNL lab tree
 
-A top-down map of the public technology in this repo: lab, then a division or directorate (only where a public source names one), then research area, then facility or program, then project, then the tools each project uses or feeds. Every project links to its brief. Verification status for each brief is in [INDEX.md](INDEX.md). This is independent research from public sources only, with no ORNL affiliation.
+A top-down map of the public technology in this repo: lab, then a division or directorate (only where a public source names one), then research area, then facility or program, then project, then the tools each project uses or feeds. Entries link to briefs or lead evidence where available. Verification status for each brief is in [INDEX.md](INDEX.md). This is independent research from public sources only, with no ORNL affiliation.
 
 How to read it:
 - A **division or group** appears only when a cited source names it. Otherwise the branch stops at the research area.
@@ -147,6 +147,17 @@ How to read it:
 - Cross-listed above: [HydraGNN](projects/hydragnn.md), [Flowcept](projects/flowcept.md) and [DataFed](projects/datafed.md).
 - [ChatHPC](projects/chathpc.md): fine-tuned HPC coding assistants. The SC25 work evaluates a ChatIRIS assistant for [IRIS](projects/iris.md) [KNOWN, map 236] and a Kokkos assistant (Kokkos is outside) [KNOWN, map 237].
 - Cross-listed above: [MATEY](projects/matey.md).
+
+### Health AI and clinical text
+
+- **Computing and Computational Sciences Directorate → Computational Sciences and Engineering Division → Advanced Computing in Health Sciences Section** [KNOWN, ORNL's [division page](https://www.ornl.gov/computational-sciences-and-engineering-division/), [May 2025 division chart](https://www.ornl.gov/file/cse-div-pdf/display) and [section page](https://www.ornl.gov/advanced-computing-in-health-sciences-section/), accessed 2026-11-22].
+  - [FrESCO](cards/fresco-health-ai.json) adds an option for a text classifier to abstain on individual tasks. ORNL connects its development to the health section and the joint DOE–NCI MOSSAIC program [KNOWN, [ORNL profile](https://www.ornl.gov/staff-profile/adam-t-spannaus?page=1), accessed 2026-11-22].
+- **Related MOSSAIC software**
+  - [BARDI](cards/bardi-health-ai.json) prepares data for ML pipelines in MOSSAIC [KNOWN, [March 2024 NCI advisory minutes](https://www.cancer.gov/about-nci/advisory-boards/former-boards/fnlac-march-2024-meeting-minutes.pdf), accessed 2026-11-22]. FrESCO's movie-review example calls BARDI [KNOWN, [pinned example](https://github.com/DOE-NCI-MOSSAIC/FrESCO/blob/9dbb082271ea6ab67285d5356fdd42ddcb7e3823/scripts/bardi_data.py#L38-L81)]. BARDI's division is [UNKNOWN].
+- **Historical ORNL research**
+  - [PathRepHAN](cards/pathrephan-health-ai.json) shows how a model can weigh words within sentences and sentences within documents. Its companion repository credits ORNL's Biomedical Sciences, Engineering and Computing Group [KNOWN, historical [README](https://github.com/CBIIT/pilot3_PathRepHAN_ORNL#readme), accessed 2026-11-22]. Its present-day organizational placement is [UNKNOWN].
+
+See the [health AI scout report](discovery/scouting/2026-11-22-health-ai.md) for the source ledger and code reading.
 
 ## Cross-links
 

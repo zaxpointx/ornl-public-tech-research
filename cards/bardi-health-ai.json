@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "bardi-health-ai",
+  "project_ids": [],
+  "lead_ids": [
+    "bardi"
+  ],
+  "title": "BARDI passes tables and reusable artifacts between preprocessing steps",
+  "problem": "Machine learning projects need repeatable transformations from raw text to model inputs.",
+  "mechanism": "[KNOWN] A BARDI pipeline runs ordered steps over a PyArrow table and a shared dictionary of artifacts.",
+  "finding": "[KNOWN] BARDI merges artifacts returned by steps. FrESCO's IMDB example uses BARDI to normalize and tokenize reviews, build representations, encode labels and split the dataset. NCI's March 2024 advisory minutes report that MOSSAIC used BARDI to prepare pathology text.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://www.osti.gov/doecode/biblio/125543",
+    "https://github.com/DOE-NCI-MOSSAIC/bardi",
+    "https://www.cancer.gov/about-nci/advisory-boards/former-boards/fnlac-march-2024-meeting-minutes.pdf"
+  ],
+  "code_refs": [
+    "https://github.com/DOE-NCI-MOSSAIC/bardi/blob/034fd319f5251729b7b477ac2ebc291fe71b23d0/bardi/pipeline.py#L223-L295",
+    "https://github.com/DOE-NCI-MOSSAIC/FrESCO/blob/9dbb082271ea6ab67285d5356fdd42ddcb7e3823/scripts/bardi_data.py#L38-L81"
+  ],
+  "supporting_paths": [
+    "discovery/scouting/2026-11-22-health-ai.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Artifact study with a small pinned code sample. Runtime behavior remains unmeasured."
+  },
+  "adaptation": "[INFERRED] Useful reference for making preprocessing inputs and intermediate artifacts explicit.",
+  "unknowns": [
+    "How much memory does a full run use for large corpora?",
+    "What are the reproducibility limits across runs and package versions?"
+  ]
+}
