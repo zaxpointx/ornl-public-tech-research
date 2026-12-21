@@ -12,3 +12,4 @@ tmp/
 __pycache__/
 .cache/src/
 .cache/data/
+.cache/*.sqlite3*

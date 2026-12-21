@@ -21,6 +21,9 @@ Choose artifact study, code reconstruction or experiment according to available 
 | Reusable engineering, with pinned code lines | [lessons/engineering-patterns.md](lessons/engineering-patterns.md) |
 | How the lab operates (INTERSECT, facilities, job families) | [atlas/guide/](atlas/guide/README.md) |
 | Search across guides, cards, code studies and labs | `python3 scripts/research_library.py build`, then `search "<terms>"` using the same script |
+| How to build or secure something: 48 vetted guides plus both atlases | `python3 scripts/guide_library.py search "<question>"`, then `show <id>`; see [library/README.md](library/README.md) |
+| How people build and secure software in 2026, and lab ideas worth stealing | [library/FIELD-GUIDE-2026.md](library/FIELD-GUIDE-2026.md), [library/HIDDEN-PROJECTS.md](library/HIDDEN-PROJECTS.md) |
+| What the atlases are missing | [library/GAPS.md](library/GAPS.md) |
 | A catalog project context packet | `python3 scripts/research_library.py project <id>` |
 | A registry-only context packet | `python3 atlas/scripts/atlas_query.py --search <terms>` or `--node <id>` |
 | Run an exploration round with a team | [docs/research-team.md](docs/research-team.md): `/ornl-research` in Claude Code, `$ornl-research` in Codex |
@@ -38,6 +41,7 @@ The latest handoff is the end of [docs/portfolio-expansion-2026-11-10/verificati
 - `python3 scripts/build_portfolio_map.py --check`: map freshness, when catalog inputs change.
 - `python3 atlas/scripts/validate_registry.py` and `python3 -m unittest discover -s atlas/tests -p 'test_*.py'`: atlas registry and query tool.
 - `python3 -m unittest discover -s tests -p 'test_*.py'`, then `python3 scripts/research_library.py build` and `python3 scripts/research_library.py check`: retrieval behavior, cards and generated database freshness.
+- `python3 scripts/guide_library.py build`, then `check` and `eval`, when `library/` or the guide tool changes (needs a one-time `fetch`).
 - Review the scoped diff and run `git diff --check`. Keep the known/inferred/unknown distinctions and source boundaries.
 
 No push, publication, deployment, private information, credentials, outside-system probing or real-person outreach without explicit authorization. Opening an upstream issue or pull request on an ORNL repository counts as outreach and needs the owner's OK each time. Update the existing handoff for a new outcome; no parallel tracker or automatic agent fleet.

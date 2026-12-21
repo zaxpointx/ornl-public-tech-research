@@ -370,3 +370,26 @@ The owner set a new direction: a broad view of the whole lab plus extremely deep
 - **Findings that change the explainer.** StreamToxWatch is a 14-file scaffold with stub classes, not a working detector, and its repository names no ORNL tie. "CAISER's TinyML work" resolves to a CAISER-page mandate plus ORNL federated TinyML papers that name no CAISER connection. The explainer's "IEEE S&P 2026" for Living Off the LLM may mean the magazine rather than the conference; the venue was not verified.
 - **Not done.** Nothing was run. GitHub was not searched for code for the three papers. No outreach.
 - **Next bounded question.** The size-reduction lead is the strongest experiment seed: does a fixed jailbreak set succeed more often on one local LLM at Q8, Q4 and Q3?
+
+## Result, 2026-12-21: bookshelf and gap audit
+
+**State: built, independently reviewed once, fixed and rechecked.** On branch `claude/research-team`. The fixes themselves had no second independent review.
+
+- **Question.** The owner asked for the gaps in this repo and the Cyber Learning Atlas, and one search over the best public engineering and security guides that both he and Claude Code can use.
+- **Saved.** The [bookshelf](../../library/README.md) (44 pinned guides, 9 link-only books, reading path), the [gap report](../../library/GAPS.md), `scripts/guide_library.py`, its tests and a question set. Guide text stays in the ignored `.cache/`, because some licenses do not allow redistribution.
+- **Measured.** The old tools gave no useful answer to 12 everyday questions. The reviewer graded 12 new ones by reading the results: 7 answered, 3 partly, 2 missed. The automatic check finds an expected page in the top five for 55 of 60.
+- **Review.** The referee found 12 issues, including text that could be cited at the wrong version, an unignored temporary database and overstated quality claims. The code bugs were fixed with regression tests, and the wording, license entry and loose answer keys were corrected.
+- **Limits.** Search matches words, not meaning. The guide selection and expected answers are one editor's judgment.
+- **Not done.** No push or global agent setup. The Cyber Learning Atlas and `research-guides` were read and not changed.
+- **Next bounded question.** Does adding a small local embedding model turn the partial and missed questions into real answers?
+
+## Result, 2026-12-21: 2026 field guide, hidden lab projects, meaning search
+
+**State: built, sources reviewed once by a separate reviewer, corrected.** On branch `claude/research-team`. The corrections had no second review.
+
+- **Question.** The owner clarified the goal: current-to-2026 practice in software and security, plus little-known projects in the spirit of Photon. The first bookshelf was mostly classics.
+- **Saved.** [2026 field guide](../../library/FIELD-GUIDE-2026.md), [13 lab projects and two tools](../../library/HIDDEN-PROJECTS.md), four AI-security guides (48 in total) and local meaning search. This replaces the "words, not meaning" limit above.
+- **Review.** The reviewer raised 19 points, including a wrong "primary report not found", an overstated claim about agent harnesses, and advice that was unsafe for leaked keys. All were addressed.
+- **Measured.** Over 83 questions, an expected page ranks first for 57 with blended search, against 41 for words alone (top five: 73 against 68). It still misses 5 of 15 plain-words questions and is slightly worse than words on the 2026 set (6 of 8 against 8).
+- **Limits.** None of the listed projects was run. The full CISA agent guide could not be read. Outside projects stay out of the catalog.
+- **Next bounded question.** Can Osprey's mock control system run locally, and does its approval step hold when an agent is told to skip it?
