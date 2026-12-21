@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "compounded-size-reduction-robustness",
+  "project_ids": [],
+  "lead_ids": [
+    "compounded-size-reduction-robustness"
+  ],
+  "title": "Shrinking a model generally makes it easier to fool",
+  "problem": "Edge and TinyML deployment needs smaller models, and the security cost of stacking reductions was understudied.",
+  "mechanism": "[KNOWN] Quantization, pruning and clustering applied alone and combined, then attacked with FGSM and PGD.",
+  "finding": "[KNOWN] Reductions generally lowered robustness; combining them was no worse than one alone; some single techniques resisted small perturbations slightly better.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://www.osti.gov/biblio/3002675",
+    "https://www.ornl.gov/publication/effects-compounded-model-size-reductions-adversarial-robustness"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-12-20-caiser-gaps.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Artifact study from public pages only; nothing was run."
+  },
+  "adaptation": "[INFERRED] The same question can be asked of a local LLM at Q8, Q4 and Q3: does a fixed jailbreak set succeed more often as precision drops.",
+  "unknowns": [
+    "Models, datasets and compression settings (full text not read).",
+    "Whether the result transfers from image models to quantized LLMs."
+  ]
+}

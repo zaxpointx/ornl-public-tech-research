@@ -141,6 +141,10 @@ How to read it:
   - Linux forensics and telemetry: Systemd Snapshot (offline systemd boot-graph analysis), eBPF Community ID.
   - Privacy engineering: PRESTO (automatic differential-privacy mechanism selection), PETINA, Privacy Algorithms for Streaming Data, Route Sanitizer.
   - Other: nv (Nessus treemap), MCR Container Tools.
+- CAISER-linked leads (rows in [discovery/leads.csv](discovery/leads.csv); sources in [the 2026-12-20 report](discovery/scouting/2026-12-20-caiser-gaps.md)):
+  - Attacks on models: [Semantic Stealth](cards/semantic-stealth-caiser.json) (LLM-written text patches) and [compounded model size reductions](cards/compounded-size-reduction-robustness.json) (shrinking lowers robustness).
+  - Monitoring: [rogue AI progression indicators](cards/rogue-ai-monitoring.json) and [StreamToxWatch](cards/streamtoxwatch-scaffold.json) (a scaffold on a personal account; ORNL attribution [UNKNOWN]).
+  - Edge: [federated TinyML intrusion detection](cards/federated-tinyml-ids.json); ORNL is the research org, the CAISER tie is [UNKNOWN].
 
 ### AI and data
 - [Vivaldi](projects/vivaldi.md) and [Mind the Gap](projects/mind-the-gap.md): building-data machine learning tools [INFERRED common domain, map 48].

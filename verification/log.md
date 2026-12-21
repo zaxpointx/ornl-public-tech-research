@@ -941,3 +941,15 @@ Second source pass by the researcher. Independent referee review is pending.
 | FrESCO abstention and PathRepHAN evaluation boundary | FrESCO's JOSS paper and pinned label-map code support the optional per-task class. The original JAMIA paper and the companion README describe different datasets for the study and public example. | Verified. The public example is recorded as a PubMed demonstration. |
 | Placement in the lab tree | ORNL's current division and health section pages, May 2025 division chart and official FrESCO developer profile. | Verified for the FrESCO branch. BARDI's division and PathRepHAN's present-day placement remain unknown. |
 | BARDI and FrESCO's program connection | March 2024 NCI advisory minutes, pp. 9–10, report both tools in MOSSAIC. | Added the reported BARDI program tie. The public call site supports the example integration. |
+
+## 2026-12-20: CAISER gap leads
+
+First source pass by the researcher. Independent referee review is pending.
+
+| Claim | Evidence checked | Verdict |
+|---|---|---|
+| ORNL attribution for Semantic Stealth, the size-reduction paper and federated TinyML | OSTI 2480040, 3002675 and 3002487 fetched; each lists ORNL as research organization. ORNL publication pages fetched for the first two and the journal follow-up. | Verified. |
+| Rogue AI paper authors and ORNL affiliation | arXiv 2609.03189 abstract page (18 authors, v1 and v2 dates, license) and HTML v1 author block (Begoli and Sadovnik listed with ORNL). | Verified. |
+| StreamToxWatch license, activity and contents | GitHub API: Apache-2.0, 21 commits ending 2023-07-29, 14 files; pinned source files read. | Verified. The owner's explainer called it the closest match to HIT-HD; corrected here: the code is a scaffold with no detection logic. |
+| "CAISER's TinyML work" | ORNL CAISER page states a TinyML capability. The federated TinyML papers name ORNL but not CAISER. | Partly verified. CAISER's TinyML mandate is known; which papers belong to it is unknown. |
+| Living Off the LLM venue (from the explainer) | Not re-fetched this round. The owner's Photon lab notes say "IEEE Security and Privacy, 2026"; the explainer wrote "IEEE S&P 2026". | Unverifiable this round. The magazine and the conference share the name, so the explainer's wording is ambiguous. |

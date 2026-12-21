@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "rogue-ai-monitoring",
+  "project_ids": [],
+  "lead_ids": [
+    "rogue-ai-monitoring"
+  ],
+  "title": "Warning indicators for rogue AI borrowed from security monitoring",
+  "problem": "There is no shared, evidence-based way to watch for AI systems drifting toward working against their operators.",
+  "mechanism": "[KNOWN] A framework of behavioral indicators with metrics and thresholds, modelled on cybersecurity and national-security indications-and-warning practice.",
+  "finding": "[KNOWN] The paper proposes the framework as low-cost preparation; it reports no experiment.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://arxiv.org/abs/2609.03189"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-12-20-caiser-gaps.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Artifact study from public pages only; nothing was run."
+  },
+  "adaptation": "[INFERRED] One indicator could become a logged check in an agent sandbox, for example counting attempts to modify its own configuration.",
+  "unknowns": [
+    "Which indicators are measurable with today's tools.",
+    "Whether any ORNL testbed implements them."
+  ]
+}

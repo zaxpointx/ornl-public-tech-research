@@ -360,3 +360,13 @@ The owner set a new direction: a broad view of the whole lab plus extremely deep
 - **Evidence depth.** Read primary records and small pinned source excerpts. FrESCO's public example uses BARDI to preprocess movie reviews. PathRepHAN's companion code demonstrates the method on PubMed abstracts. The pilot records the code paths and source boundaries. Runtime behavior was unmeasured.
 - **Checks.** Structural audit, portfolio-map freshness, registry validation, both unit suites (17 tests), library rebuild and freshness, new lead and card retrieval, existing project packet and diff whitespace check passed.
 - **Queue.** The broader breadth round still has physical sciences coverage to fill. Start with public records from the Computational Chemical and Materials Science Group and ask which artifacts expose a reusable software mechanism. FrESCO is now a deep-dive candidate for measuring the tradeoff between abstention and errors on public or synthetic text.
+
+## Result, 2026-12-20: CAISER gap leads
+
+**State: saved and checked as a lead round.** Independent referee review is pending.
+
+- **Question.** The owner's December 17 CAISER explainer listed five CAISER-linked items missing from both atlases. Can each be recorded as a sourced lead?
+- **Saved.** Five candidate rows (`semantic-stealth`, `compounded-size-reduction-robustness`, `rogue-ai-monitoring`, `streamtoxwatch`, `federated-tinyml-ids`) with cards, the [scout report](../../discovery/scouting/2026-12-20-caiser-gaps.md), a CAISER branch under Cybersecurity in [LAB-TREE.md](../../LAB-TREE.md), and entries in both verification ledgers.
+- **Findings that change the explainer.** StreamToxWatch is a 14-file scaffold with stub classes, not a working detector, and its repository names no ORNL tie. "CAISER's TinyML work" resolves to a CAISER-page mandate plus ORNL federated TinyML papers that name no CAISER connection. The explainer's "IEEE S&P 2026" for Living Off the LLM may mean the magazine rather than the conference; the venue was not verified.
+- **Not done.** Nothing was run. GitHub was not searched for code for the three papers. No outreach.
+- **Next bounded question.** The size-reduction lead is the strongest experiment seed: does a fixed jailbreak set succeed more often on one local LLM at Q8, Q4 and Q3?
