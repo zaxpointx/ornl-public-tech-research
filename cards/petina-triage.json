@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "petina-triage",
+  "project_ids": [],
+  "lead_ids": [
+    "petina"
+  ],
+  "title": "PETINA privacy preservation algorithms: General differential-privacy toolkit (Laplace",
+  "problem": "One toolkit for applying differential privacy to numeric, categorical and ML-gradient data.",
+  "mechanism": "[KNOWN: README and DOE CODE record, 2026-11-21] General differential-privacy toolkit (Laplace, Gaussian, Renyi-Gaussian, exponential, clipping, pruning, unary encoding, Count Sketch) with federated MNIST examples using the Opacus accountant.",
+  "finding": "[KNOWN] main ORNL GitHub org; README DOI badge 10.11578/dc.20250116.1 (did not resolve 2026-11-21). T4 fail: well-known mechanisms that overlap lead privacy-jl; Count Sketch plus DP in federated learning is the only distinctive part. MIT. HEAD d73204a267a644aedaf587f02944b7756cb3f19d (2026-10-13). Triage only: code was not read in depth, cloned or run.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://github.com/ORNL/PETINA",
+    "https://www.osti.gov/doecode/biblio/149859"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-11-21-github-triage.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Breadth triage from repository metadata and README; nothing executed."
+  },
+  "adaptation": "[INFERRED] Context only unless new public material appears.",
+  "unknowns": [
+    "Relation to PRESTO.",
+    "What fills the ~190 MB repository.",
+    "Whether the Count Sketch DP accounting is proven or heuristic."
+  ]
+}

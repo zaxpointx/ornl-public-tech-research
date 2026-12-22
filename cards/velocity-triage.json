@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "velocity-triage",
+  "project_ids": [],
+  "lead_ids": [
+    "velocity"
+  ],
+  "title": "Velocity container build manager: Templates container build scripts once (VTMP plus specs.yaml)",
+  "problem": "Maintaining container build scripts across many systems, distros and backends without copying each one.",
+  "mechanism": "[KNOWN: README and DOE CODE record, 2026-11-21] Templates container build scripts once (VTMP plus specs.yaml) and renders them for several systems, distros and backends (podman, apptainer) into hash-named build directories, resolving image versions over a dependency graph with a brute-force constraint search (_graph.py L423-L510 at 9adba43).",
+  "finding": "[KNOWN] DOE CODE 182523 research org ORNL, sponsor ASCR; docs footer \"© Copyright 2026, OLCF\". T4 re-tested by the referee: selection is a brute-force version-constraint search, a small cousin of Spack's solver rather than a new mechanism, so it stays lead. LICENSE reads \"Copyright 2026 UT-Battelle, LLC\". MIT. HEAD 9adba4307bf3434d7e8dc68a21eae918aeddada3 on develop (2026-09-29). Triage only: code was not read in depth, cloned or run.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://github.com/olcf/velocity",
+    "https://www.osti.gov/doecode/biblio/182523"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-11-21-github-triage.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Breadth triage from repository metadata and README; nothing executed."
+  },
+  "adaptation": "[INFERRED] Context only unless new public material appears.",
+  "unknowns": [
+    "How the brute-force constraint search scales with image count.",
+    "Whether the hash is a cache key that skips rebuilds.",
+    "How backend differences are abstracted."
+  ]
+}

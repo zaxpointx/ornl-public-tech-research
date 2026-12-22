@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "pathrephan-health-ai",
+  "project_ids": [],
+  "lead_ids": [
+    "pathrephan"
+  ],
+  "title": "PathRepHAN weighs words and sentences in document classification",
+  "problem": "Report classification needs a way to learn from words and their context across an entire document.",
+  "mechanism": "[KNOWN] The historical model encodes sequences at the word and sentence levels, applying attention at both levels before classification.",
+  "finding": "[KNOWN] OSTI describes primary-site and histological-grade experiments. The companion repository uses PubMed abstracts as its public demonstration and credits ORNL's Biomedical Sciences, Engineering and Computing Group.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://www.osti.gov/biblio/code-48735",
+    "https://github.com/CBIIT/pilot3_PathRepHAN_ORNL",
+    "https://academic.oup.com/jamia/article/25/3/321/4636780"
+  ],
+  "code_refs": [
+    "https://github.com/CBIIT/pilot3_PathRepHAN_ORNL/blob/218a1021703ca1c15fc025bdedf9d6272856d45b/tf_han.py#L59-L105"
+  ],
+  "supporting_paths": [
+    "discovery/scouting/2026-11-22-health-ai.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Artifact study with a small pinned code sample. Runtime behavior remains unmeasured."
+  },
+  "adaptation": "[INFERRED] Useful as a small historical example of hierarchical text classification.",
+  "unknowns": [
+    "How closely does the public implementation match the original study configuration?",
+    "Would the public demonstration run on a current TensorFlow stack?"
+  ]
+}

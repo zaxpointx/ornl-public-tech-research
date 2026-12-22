@@ -8,3 +8,8 @@ Thumbs.db
 .idea/
 scratch/
 tmp/
+.cache/research-library.sqlite3
+__pycache__/
+.cache/src/
+.cache/data/
+.cache/*.sqlite3*

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "pkpass-triage",
+  "project_ids": [],
+  "lead_ids": [
+    "pkpass"
+  ],
+  "title": "PKPass PKI password manager: Encrypts each shared secret separately to every recipient's x509/PIV certificate",
+  "problem": "Sysadmins on shared on-call rotations need shared secrets, and DOE's PIV rollout supplied per-person certificates (DOE CODE description).",
+  "mechanism": "[KNOWN: README and DOE CODE record, 2026-11-21] Encrypts each shared secret separately to every recipient's x509/PIV certificate, validates recipient certs against a CA bundle and stores the ciphertexts in a git repo that holds the history.",
+  "finding": "[KNOWN] DOE CODE 5882 research org ORNL; description says it was \"adopted internally by the NCCS systems administration staff\". T4 pass, narrow: no secrets-management or smartcard work elsewhere in Atlas; eight years of maintained code with CodeQL CI. GPL-3.0-or-later per the LICENSE notice (GitHub shows NOASSERTION because the file is a notice, not the full text); LICENSE reads \"Copyright (C) 2017 UT-Battelle, LLC\". HEAD eafef3886d576964dcc5f817dcf4b9027fa04173 (2026-05-11). Triage only: code was not read in depth, cloned or run.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://github.com/olcf/pkpass",
+    "https://www.osti.gov/doecode/biblio/5882"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-11-21-github-triage.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Breadth triage from repository metadata and README; nothing executed."
+  },
+  "adaptation": "[INFERRED] Candidate for a code-reconstruction round under the T4 test.",
+  "unknowns": [
+    "Whether the full GPL text ships with releases.",
+    "How password hierarchies map to recipient groups.",
+    "How removing a recipient triggers re-encryption or rotation."
+  ]
+}

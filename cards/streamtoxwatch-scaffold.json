@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "streamtoxwatch-scaffold",
+  "project_ids": [],
+  "lead_ids": [
+    "streamtoxwatch"
+  ],
+  "title": "StreamToxWatch names three poisoning monitors but implements none",
+  "problem": "Models that keep learning from streams can be poisoned through their incoming data.",
+  "mechanism": "[KNOWN] The README plans an ensemble of input monitoring, adversarial concept drift detection and model performance monitoring.",
+  "finding": "[KNOWN] At the pinned commit the monitor, stream, model and backend classes are stubs and main only prints a message.",
+  "evidence_level": "code-inspected",
+  "source_urls": [
+    "https://github.com/ebegoli/StreamToxWatch"
+  ],
+  "code_refs": [
+    "https://github.com/ebegoli/StreamToxWatch/blob/1074ca3cfcbcafa46d9ab7dc5366b5ff89549ef2/README.md",
+    "https://github.com/ebegoli/StreamToxWatch/blob/1074ca3cfcbcafa46d9ab7dc5366b5ff89549ef2/streamtoxwatch/watch.py",
+    "https://github.com/ebegoli/StreamToxWatch/blob/1074ca3cfcbcafa46d9ab7dc5366b5ff89549ef2/streamtoxwatch/monitors.py"
+  ],
+  "supporting_paths": [
+    "discovery/scouting/2026-12-20-caiser-gaps.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Artifact study from public pages only; nothing was run."
+  },
+  "adaptation": "[INFERRED] The three-monitor split is a reasonable design outline for an independent watchdog on a data feed; there is no logic to reuse.",
+  "unknowns": [
+    "Whether the planned Go rewrite exists anywhere public.",
+    "Whether ORNL claims the project; the repository names no ORNL tie."
+  ]
+}

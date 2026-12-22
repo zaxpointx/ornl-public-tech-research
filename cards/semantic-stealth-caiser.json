@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "semantic-stealth-caiser",
+  "project_ids": [],
+  "lead_ids": [
+    "semantic-stealth"
+  ],
+  "title": "Semantic Stealth hides text attacks in fluent sentences",
+  "problem": "Gradient-based text attacks leave gibberish that people and perplexity filters can spot.",
+  "mechanism": "[KNOWN] An LLM generates meaningful text patches inserted into the input; the attack queries only the target classifier's confidence scores.",
+  "finding": "[KNOWN] Open LLMs produced patches that changed a DistilBERT IMDB sentiment classifier's output.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://www.osti.gov/biblio/2480040",
+    "https://www.ornl.gov/publication/semantic-stealth-crafting-covert-adversarial-patches-sentiment-classifiers-using-large"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-12-20-caiser-gaps.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Artifact study from public pages only; nothing was run."
+  },
+  "adaptation": "[INFERRED] An independent rebuild with a local LLM and a public DistilBERT checkpoint could measure flip rate against a perplexity filter.",
+  "unknowns": [
+    "Exact prompts, query budgets and success rates beyond the abstract.",
+    "Whether perplexity or fluency filters catch the patches."
+  ]
+}

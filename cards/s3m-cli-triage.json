@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "s3m-cli-triage",
+  "project_ids": [],
+  "lead_ids": [
+    "s3m-cli"
+  ],
+  "title": "s3m-cli (OLCF Secure Scientific Service Mesh client): Walks a protobuf descriptor set at startup",
+  "problem": "Scripted and agent access to OLCF facility APIs without hand-writing a client for every RPC.",
+  "mechanism": "[KNOWN: README and DOE CODE record, 2026-11-21] Walks a protobuf descriptor set at startup and generates CLI subcommands, MCP tools and an OpenAPI spec from every non-streaming RPC; in stateful-auth mode it hides RPCs the token's introspected scopes don't grant, while the gateway enforces access (if introspection fails, or with --ignore-permissions, every RPC is exposed and the gateway rejects).",
+  "finding": "[KNOWN] LICENSE-MIT \"Copyright (c) 2026 UT-Battelle, LLC\"; README names the S3M service at the Oak Ridge Leadership Computing Facility. T4 pass: the first real MCP gateway in Atlas (otherwise only Flowcept's agent folder); Go code with paired tests readable offline. Exercising it against the live service needs a facility token and is out of bounds. Apache-2.0 and MIT. HEAD 8017e712a9dc97da283e3e79b80165443f200726 (2026-09-30). Triage only: code was not read in depth, cloned or run.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://github.com/olcf/s3m-cli",
+    "https://www.osti.gov/doecode/biblio/183272"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-11-21-github-triage.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Breadth triage from repository metadata and README; nothing executed."
+  },
+  "adaptation": "[INFERRED] Candidate for a code-reconstruction round under the T4 test.",
+  "unknowns": [
+    "How the gateway's server-side enforcement matches the client's scope filter.",
+    "How agent-facing tool descriptions are derived from proto comments.",
+    "Release status of OIDC login (\"coming soon\")."
+  ]
+}

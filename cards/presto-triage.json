@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "presto-triage",
+  "project_ids": [],
+  "lead_ids": [
+    "presto"
+  ],
+  "title": "PRESTO privacy recommendation and security optimization: Runs Bayesian optimization over differential-privacy mechanisms",
+  "problem": "Choosing a differential-privacy mechanism and epsilon takes expertise and trial and error.",
+  "mechanism": "[KNOWN: README and DOE CODE record, 2026-11-21] Runs Bayesian optimization over differential-privacy mechanisms and their parameters for a given dataset, and ranks the top algorithms with confidence intervals and reliability and similarity scores.",
+  "finding": "[KNOWN] main ORNL GitHub org; package ornl_presto; README DOI badge 10.11578/dc.20261015.1 (did not resolve 2026-11-21). LICENSE copyright names an individual, not UT-Battelle. T4 pass, narrow: DP exists in Atlas (lead privacy-jl) but automated mechanism selection with uncertainty does not. Public history is only two days long. MIT. HEAD 54fe03f74e11bcd6f588fb60b4d6d29f5d275a35 (2026-10-15). Triage only: code was not read in depth, cloned or run.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://github.com/ORNL/PRESTO",
+    "https://www.osti.gov/doecode/biblio/156362"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-11-21-github-triage.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Breadth triage from repository metadata and README; nothing executed."
+  },
+  "adaptation": "[INFERRED] Candidate for a code-reconstruction round under the T4 test.",
+  "unknowns": [
+    "Whether the reliability score has a formal DP-accounting basis or is empirical.",
+    "Relation to PETINA.",
+    "JOSS review outcome."
+  ]
+}

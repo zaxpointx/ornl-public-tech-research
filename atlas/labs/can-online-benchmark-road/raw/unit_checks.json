@@ -1,0 +1,533 @@
+{
+ "clone_head": "695a24e89dcbeee4b3eb9ef34484e4c731e4bb59",
+ "clone_status_porcelain": "",
+ "helpers_blob": "0a7d6f5042a764a72c580cca882ebaf34efbd22e",
+ "helpers_sha256": "43c29fd3825e3fa37b44f156329a29a9bce11c30bdf0da06c8e8b985123271ca",
+ "helpers_file": "/Users/cayden/Projects/ornl-public-tech-research/.cache/src/bench-online-695a24e/code/helpers.py",
+ "standin_file": "/Users/cayden/Projects/ornl-public-tech-research/atlas/labs/can-online-benchmark-road/shim/signal_based_preprocess_functions.py",
+ "sys_path_head": [
+  "/home/cloud/Projects/CAN/detect/",
+  "/Users/cayden/Projects/ornl-public-tech-research/atlas/labs/can-online-benchmark-road/shim",
+  "/Users/cayden/Projects/ornl-public-tech-research/.cache/src/bench-online-695a24e/code",
+  "/Users/cayden/Projects/ornl-public-tech-research/atlas/labs/can-online-benchmark-road"
+ ],
+ "sys_flags": {
+  "isolated": 0,
+  "no_user_site": 1,
+  "dont_write_bytecode": 1,
+  "ignore_environment": 0,
+  "hash_randomization": 0
+ },
+ "pythonhashseed": "0",
+ "shape_checks": [
+  {
+   "capture": "ambient_dyno_drive_basic_long",
+   "f": 100,
+   "shape": [
+    125100,
+    47
+   ],
+   "want_shape": [
+    125100,
+    47
+   ],
+   "nonconst": 35,
+   "want_nonconst": 35,
+   "ids": [
+    14,
+    51,
+    167,
+    208,
+    293,
+    852,
+    1505,
+    1760
+   ],
+   "total_length": 1250.99,
+   "nan_cells": 0,
+   "dt_ok": true,
+   "ok": true
+  },
+  {
+   "capture": "ambient_dyno_drive_basic_long",
+   "f": 10,
+   "shape": [
+    12510,
+    337
+   ],
+   "want_shape": [
+    12510,
+    337
+   ],
+   "nonconst": 211,
+   "want_nonconst": 211,
+   "ids": [
+    14,
+    51,
+    60,
+    61,
+    167,
+    186,
+    192,
+    208,
+    293,
+    304,
+    339,
+    354,
+    403,
+    412,
+    458,
+    470,
+    519,
+    526,
+    560,
+    569,
+    622,
+    628,
+    661,
+    675,
+    692,
+    722,
+    727,
+    738,
+    852,
+    870,
+    961,
+    996,
+    1031,
+    1072,
+    1076,
+    1124,
+    1176,
+    1225,
+    1255,
+    1277,
+    1314,
+    1399,
+    1408,
+    1505,
+    1590,
+    1628,
+    1634,
+    1644,
+    1668,
+    1694,
+    1760,
+    1788
+   ],
+   "total_length": 1250.9,
+   "nan_cells": 0,
+   "dt_ok": true,
+   "ok": true
+  },
+  {
+   "capture": "correlated_signal_attack_1_masquerade",
+   "f": 100,
+   "shape": [
+    3400,
+    47
+   ],
+   "want_shape": [
+    3400,
+    47
+   ],
+   "nonconst": 32,
+   "want_nonconst": 32,
+   "ids": [
+    14,
+    51,
+    167,
+    208,
+    293,
+    852,
+    1505,
+    1760
+   ],
+   "total_length": 33.99,
+   "nan_cells": 0,
+   "dt_ok": true,
+   "ok": true
+  },
+  {
+   "capture": "correlated_signal_attack_1_masquerade",
+   "f": 10,
+   "shape": [
+    340,
+    344
+   ],
+   "want_shape": [
+    340,
+    344
+   ],
+   "nonconst": 157,
+   "want_nonconst": 157,
+   "ids": [
+    14,
+    51,
+    60,
+    61,
+    167,
+    186,
+    208,
+    293,
+    339,
+    354,
+    403,
+    412,
+    458,
+    470,
+    519,
+    526,
+    560,
+    569,
+    622,
+    628,
+    675,
+    692,
+    705,
+    722,
+    778,
+    813,
+    852,
+    870,
+    961,
+    996,
+    1031,
+    1072,
+    1076,
+    1124,
+    1176,
+    1225,
+    1255,
+    1277,
+    1314,
+    1399,
+    1408,
+    1505,
+    1590,
+    1628,
+    1634,
+    1644,
+    1668,
+    1694,
+    1760,
+    1788
+   ],
+   "total_length": 33.9,
+   "nan_cells": 0,
+   "dt_ok": true,
+   "ok": true
+  }
+ ],
+ "value_checks": {
+  "row0_14": [
+   148.0,
+   1.0,
+   15026.0
+  ],
+  "want_row0_14": [
+   148,
+   1,
+   15026
+  ],
+  "row0_51": [
+   0.0,
+   -6.0,
+   0.0,
+   3.0,
+   2.0,
+   0.0,
+   125.0
+  ],
+  "want_row0_51": [
+   0,
+   -6,
+   0,
+   3,
+   2,
+   0,
+   125
+  ],
+  "row12507_14_2": 15011.0,
+  "want_14_2": 15011,
+  "row12507_51_1": -19.0,
+  "want_51_1": -19
+ },
+ "label_check_w100_o1": {
+  "n_intervals": 3300,
+  "n_partitions": 3301,
+  "pos": 2186,
+  "neg": 1114,
+  "want": "3301 intervals, 2186 pos / 1114 neg (ORNL bf3e3db 18. ...correlation-ROAD-quick cell 33)"
+ },
+ "attack_inputs_100hz": {
+  "correlated_signal_attack_1_masquerade": {
+   "shape": [
+    3400,
+    47
+   ],
+   "nonconst": 32,
+   "ids": [
+    14,
+    51,
+    167,
+    208,
+    293,
+    852,
+    1505,
+    1760
+   ],
+   "has_0x4e7": false,
+   "d0_5_nonconst": true,
+   "d0_2_nonconst": false
+  },
+  "correlated_signal_attack_2_masquerade": {
+   "shape": [
+    2900,
+    47
+   ],
+   "nonconst": 31,
+   "ids": [
+    14,
+    51,
+    167,
+    208,
+    293,
+    852,
+    1505,
+    1760
+   ],
+   "has_0x4e7": false,
+   "d0_5_nonconst": true,
+   "d0_2_nonconst": false
+  },
+  "correlated_signal_attack_3_masquerade": {
+   "shape": [
+    1700,
+    47
+   ],
+   "nonconst": 26,
+   "ids": [
+    14,
+    51,
+    167,
+    208,
+    293,
+    852,
+    1505,
+    1760
+   ],
+   "has_0x4e7": false,
+   "d0_5_nonconst": true,
+   "d0_2_nonconst": false
+  },
+  "max_engine_coolant_temp_attack_masquerade": {
+   "shape": [
+    2600,
+    47
+   ],
+   "nonconst": 25,
+   "ids": [
+    14,
+    51,
+    167,
+    208,
+    293,
+    852,
+    1505,
+    1760
+   ],
+   "has_0x4e7": false,
+   "d0_5_nonconst": true,
+   "d0_2_nonconst": false
+  },
+  "max_speedometer_attack_1_masquerade": {
+   "shape": [
+    8900,
+    47
+   ],
+   "nonconst": 29,
+   "ids": [
+    14,
+    51,
+    167,
+    208,
+    293,
+    852,
+    1505,
+    1760
+   ],
+   "has_0x4e7": false,
+   "d0_5_nonconst": true,
+   "d0_2_nonconst": true
+  },
+  "max_speedometer_attack_2_masquerade": {
+   "shape": [
+    6000,
+    47
+   ],
+   "nonconst": 34,
+   "ids": [
+    14,
+    51,
+    167,
+    208,
+    293,
+    852,
+    1505,
+    1760
+   ],
+   "has_0x4e7": false,
+   "d0_5_nonconst": true,
+   "d0_2_nonconst": true
+  },
+  "max_speedometer_attack_3_masquerade": {
+   "shape": [
+    8700,
+    47
+   ],
+   "nonconst": 34,
+   "ids": [
+    14,
+    51,
+    167,
+    208,
+    293,
+    852,
+    1505,
+    1760
+   ],
+   "has_0x4e7": false,
+   "d0_5_nonconst": true,
+   "d0_2_nonconst": true
+  },
+  "reverse_light_off_attack_1_masquerade": {
+   "shape": [
+    2900,
+    47
+   ],
+   "nonconst": 25,
+   "ids": [
+    14,
+    51,
+    167,
+    208,
+    293,
+    852,
+    1505,
+    1760
+   ],
+   "has_0x4e7": false,
+   "d0_5_nonconst": true,
+   "d0_2_nonconst": true
+  },
+  "reverse_light_off_attack_2_masquerade": {
+   "shape": [
+    4100,
+    47
+   ],
+   "nonconst": 28,
+   "ids": [
+    14,
+    51,
+    167,
+    208,
+    293,
+    852,
+    1505,
+    1760
+   ],
+   "has_0x4e7": false,
+   "d0_5_nonconst": true,
+   "d0_2_nonconst": true
+  },
+  "reverse_light_off_attack_3_masquerade": {
+   "shape": [
+    5800,
+    47
+   ],
+   "nonconst": 28,
+   "ids": [
+    14,
+    51,
+    167,
+    208,
+    293,
+    852,
+    1505,
+    1760
+   ],
+   "has_0x4e7": false,
+   "d0_5_nonconst": true,
+   "d0_2_nonconst": true
+  },
+  "reverse_light_on_attack_1_masquerade": {
+   "shape": [
+    5500,
+    47
+   ],
+   "nonconst": 26,
+   "ids": [
+    14,
+    51,
+    167,
+    208,
+    293,
+    852,
+    1505,
+    1760
+   ],
+   "has_0x4e7": false,
+   "d0_5_nonconst": true,
+   "d0_2_nonconst": true
+  },
+  "reverse_light_on_attack_2_masquerade": {
+   "shape": [
+    7300,
+    47
+   ],
+   "nonconst": 34,
+   "ids": [
+    14,
+    51,
+    167,
+    208,
+    293,
+    852,
+    1505,
+    1760
+   ],
+   "has_0x4e7": false,
+   "d0_5_nonconst": true,
+   "d0_2_nonconst": true
+  },
+  "reverse_light_on_attack_3_masquerade": {
+   "shape": [
+    6500,
+    47
+   ],
+   "nonconst": 34,
+   "ids": [
+    14,
+    51,
+    167,
+    208,
+    293,
+    852,
+    1505,
+    1760
+   ],
+   "has_0x4e7": false,
+   "d0_5_nonconst": true,
+   "d0_2_nonconst": true
+  }
+ },
+ "crop_sources_in_ambient_keys": true,
+ "crop_sources_not_attack_names": true,
+ "all_ok": true,
+ "guard": {
+  "mem_cap_bytes": 8589934592,
+  "time_cap_s": 1800,
+  "peak_tree_rss_bytes": 578191360
+ }
+}

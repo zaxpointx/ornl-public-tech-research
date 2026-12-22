@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "federated-tinyml-ids",
+  "project_ids": [],
+  "lead_ids": [
+    "federated-tinyml-ids"
+  ],
+  "title": "Federated TinyML splits intrusion detection across device, edge and cloud",
+  "problem": "IoT devices are too small to train or run full intrusion detection models.",
+  "mechanism": "[KNOWN] TinyML inference on devices, training at the edge and federated learning in the cloud, with quantization and feature reduction.",
+  "finding": "[KNOWN] The papers report kept or improved detection accuracy with smaller models on N-BaIoT, and the journal version adds testbed traffic.",
+  "evidence_level": "documented",
+  "source_urls": [
+    "https://www.osti.gov/biblio/3002487",
+    "https://www.ornl.gov/publications/designing-resilient-iot-and-edge-computing-with-federated-tinyml/",
+    "https://www.ornl.gov/caiser"
+  ],
+  "code_refs": [],
+  "supporting_paths": [
+    "discovery/scouting/2026-12-20-caiser-gaps.md"
+  ],
+  "experiment": {
+    "status": "not-run",
+    "limitations": "Artifact study from public pages only; nothing was run."
+  },
+  "adaptation": "[INFERRED] A small federated run on the public N-BaIoT data could check the accuracy claim at a chosen model size.",
+  "unknowns": [
+    "Whether this work belongs to CAISER.",
+    "Whether public code exists."
+  ]
+}
