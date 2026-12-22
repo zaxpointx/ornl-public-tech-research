@@ -3,7 +3,7 @@
 - Repo: https://github.com/ORNL-Real-Sim/Real-Twin
 - Docs: https://real-twin.readthedocs.io/en/latest/
 - License: GPL-3.0 [KNOWN: https://github.com/ORNL-Real-Sim/Real-Twin/blob/main/LICENSE]
-- Status: active [KNOWN: last push 2026-10-08, GitHub API]
+- Status: active [KNOWN: last commit and push 2026-12-02, GitHub API, checked 2026-12-22]
 
 
 ## Plain-language walkthrough
@@ -14,7 +14,7 @@
 - **What comes out:** a calibrated simulation scenario ready to run. [INFERRED]
 - **Where humans act:** engineers pick the area and data and check the calibration.
 - **What it is not:** it isn't a traffic simulator itself. It drives existing ones. [KNOWN: README]
-- **What's unknown:** which ORNL group runs it. (Release history is now known, see "How the project is organized".)
+- **What's unknown:** which ORNL group runs it. DOE CODE 147051 places its ORNL developers at the National Transportation Research Center. [KNOWN] (Release history is now known, see "How the project is organized".)
 - **Example:** `pip install realtwin`, then building a SUMO model of a corridor for testing signal timing. [KNOWN: pip name; INFERRED: the use case]
 
 ## What it is
@@ -29,8 +29,8 @@ Real-Twin builds traffic simulations from real-world data, so researchers can te
 ## How the project is organized
 - `realtwin/func_lib/` has one folder per pipeline stage, named in order: `_a_install_simulator`, `_b_load_inputs`, `_c_abstract_scenario`, `_d_concrete_scenario`, `_e_simulation`, `_f_calibration`, `_g_analyzer`, `_h_vis`. That's a neat, readable map of the whole workflow. [KNOWN: repo tree]
 - Also: `realtwin/autonomous_veh`, `data_lib` and `util_lib`; `datasets/`, including `chattanooga` and `Nolen` examples; `docs/` (Sphinx/Read the Docs); `tests/`; and tutorials as a `.py`, `.md` and Jupyter notebook. [KNOWN: repo tree]
-- Language: Python 97.4%. It's installed with `pip install realtwin`, and `pyproject.toml` says version 0.1.2. [KNOWN: GitHub languages API, README, pyproject.toml]
-- Releases: v0.0.9.dev3 (2025-06-02), v0.1.0 (2025-06-05), v0.1.1 (2026-03-13), v0.1.2 (2026-05-12) [KNOWN: GitHub releases API, rechecked 2026-10-24]. PyPI also has realtwin 0.1.2 [KNOWN: https://pypi.org/pypi/realtwin/json]. The CHANGELOG is dated, with the latest entry 2026-02-19, and says test coverage went from 22% to 38% in October 2025, with 90% as the goal. [KNOWN: CHANGELOG.md]
+- Language: about 96% Python. It's installed with `pip install realtwin`, and PyPI has version 0.1.2; `pyproject.toml` on `main` says 0.2.0rc2, which has no release yet. The docs source on `main` says the current package "supports Windows only". [KNOWN: GitHub languages API, README, PyPI, pyproject.toml, `docs/source/index.rst`, checked 2026-12-22]
+- Releases: v0.0.9.dev3 (2025-06-02), v0.1.0 (2025-06-05), v0.1.1 (2026-03-13), v0.1.2 (2026-05-12) [KNOWN: GitHub releases API, rechecked 2026-10-24]. PyPI also has realtwin 0.1.2 [KNOWN: https://pypi.org/pypi/realtwin/json]. The CHANGELOG is dated, with the latest entry 2026-12-02 (checked 2026-12-22), and says test coverage went from 22% to 38% in October 2025, with 90% as the goal. [KNOWN: CHANGELOG.md]
 - Contributors: about 9. [KNOWN: GitHub contributors API]
 - Funding: DOE Vehicle Technologies Office, Energy Efficient Mobility Systems program, project EEMS114. [KNOWN: README; OSTI DOE CODE 147051 lists VTO as sponsor and ORNL as research org]
 
@@ -45,7 +45,7 @@ Transportation researchers who want reproducible comparisons. Running the same s
 - KNOWN: purpose, three simulators, pipeline stages, GPL-3.0, Python, version 0.1.2, funding, DOI.
 - KNOWN: FIXS sits in the same ORNL-Real-Sim GitHub org.
 - INFERRED: SUMO's open-source status, the Chattanooga test site, that Real-Twin and FIXS work together.
-- UNKNOWN: which ORNL group runs it.
+- UNKNOWN: which ORNL group runs it (its developers are listed at the National Transportation Research Center).
 
 ## Sources (accessed 2026-10-24)
 - https://github.com/ORNL-Real-Sim/Real-Twin (README, LICENSE, CHANGELOG.md, CITATION.cff, pyproject.toml)

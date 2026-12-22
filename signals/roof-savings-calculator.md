@@ -7,7 +7,7 @@
 - This one looks finished. The software record (OSTI 1238771) is from 2013-11-22. ORNL records mentioning it run from 2010 to 2019 and then stop, with only 12 in all. [KNOWN] Read: a project from the early 2010s that's no longer being written about. Whether the web tool still runs is [UNKNOWN], since I didn't touch the ORNL host.
 - It's paid for by buildings money. Every named sponsor is EERE, mostly its Building Technologies Office. [KNOWN: OSTI sponsor fields]
 - No Wayback check this round. The archive's API kept failing. [UNKNOWN]
-- Source: OSTI API (osti.gov/api/v1), ORNL-filtered by research_org. Word searches can pull namesakes, so counts are rough. No public code exists, so there are no commit or build-target signals. [KNOWN scope limit]
+- Source: OSTI API (osti.gov/api/v1), ORNL-filtered by research_org. Word searches can pull namesakes, so counts are rough. We found no public code, so there are no commit or build-target signals. [UNKNOWN: whether any exists]
 
 ### Signal ledger
 | Signal | Value | Source | Tag |

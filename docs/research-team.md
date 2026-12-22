@@ -42,7 +42,8 @@ Added 2026-11-15. Much of ORNL's public work never reaches the GitHub software c
 
 - Search engines: `site:ornl.gov` with topic words, or "Oak Ridge National Laboratory" with a tool or technique name. Standalone lab sites are found this way.
 - ornl.gov news, research highlights, division and group pages, the Cybersecurity Research directory and project pages. Follow only the links these pages show.
-- OSTI and DOE CODE records, using their documented search or API; record the query.
+- OSTI and DOE CODE records, using their documented search or API; record the query. Search DOE CODE itself as well (`https://www.osti.gov/doecodeapi/services/search?all_fields=<name>`): the OSTI records API misses software records whose research-organization field is blank, which is how nine catalog projects were wrongly listed as having none.
+- Read the paper's PDF, not only its abstract page, before writing "no code found". The link is often in a footnote.
 - Papers and artifact repositories: arXiv, publisher abstract pages, Zenodo, conference artifact evaluations, and repositories credited in a paper.
 - Tech-transfer and licensing listings, R&D 100 awards, partner product pages, and sponsor program and award pages.
 
@@ -58,7 +59,7 @@ Scout reports live in `discovery/scouting/` and are indexed by the library; `sea
 
 ## Run it from Claude Code
 
-In Claude Code, type `/ornl-research` followed by what you want, such as `/ornl-research discover cybersecurity tools ORNL published outside GitHub` or `/ornl-research deep-dive post-processing-agent`. The [coordinator skill](../.claude/skills/ornl-research/SKILL.md) picks a mode: discover, deep-dive, rebuild from papers, or triage. It runs this workflow with helper agents defined in [.claude/agents/](../.claude/agents/): `ornl-scout`, `ornl-reader`, `ornl-experimenter` and `ornl-referee`. Codex uses `$ornl-research` with the same rules.
+In Claude Code, type `/ornl-research` followed by what you want, such as `/ornl-research discover cybersecurity tools ORNL published outside GitHub` or `/ornl-research deep-dive post-processing-agent`. The [coordinator skill](../.claude/skills/ornl-research/SKILL.md) picks a mode: discover, deep-dive, rebuild from papers, or triage. It runs this workflow with helper agents defined in [.claude/agents/](../.claude/agents): `ornl-scout`, `ornl-reader`, `ornl-experimenter` and `ornl-referee`. Codex uses `$ornl-research` with the same rules.
 
 ## Choose the depth the artifacts support
 

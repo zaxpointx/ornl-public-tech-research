@@ -7,13 +7,13 @@
 - Status: active (v1.0.0 tag 2026-09-30, last push 2026-10-13) [KNOWN: GitHub, accessed 2026-10-24]
 
 ## Walkthrough
-Stor4Build asks one question: if a building makes ice at night and melts it to cool itself in the afternoon, how much does that cut its peak power use? [KNOWN: README "About", paraphrased]
-The problem: air conditioning drives summer peak demand, and peak power is the most expensive power for both utilities and building owners. Thermal energy storage (TES) moves the cooling work to cheaper, off-peak hours. [KNOWN: README says it studies shifting cooling loads and cutting peak demand]
+Stor4Build tests how thermal storage can shift a building's cooling load and cut its peak power use, across building types, climates, utility rates and control strategies. [KNOWN: README "About", paraphrased] For example: if a building makes ice at night and melts it in the afternoon, how much does the peak drop? [INFERRED: an example]
+The problem: air conditioning drives summer peak demand, and peak power often costs the most. [INFERRED: background, not in the README] Thermal energy storage (TES) can move cooling work to other hours. [KNOWN: README says it studies shifting cooling loads and cutting peak demand]
 What goes in: a standard DOE prototype building model (24 `.osm` files ship in `models/`, covering offices, schools, retail and so on), a weather file, and settings such as the tank size and when to discharge it. [KNOWN: `models/`, `weather/`, CLI options]
 What happens: OpenStudio measures (small scripts that edit a building model) add an ice tank or a packaged ice-storage unit. EnergyPlus, DOE's building physics simulator, then runs the year hour by hour. [KNOWN: `measures/`, `run.py`]
 What comes out: CSV results to compare against the no-storage baseline. [KNOWN: README; sample `output-*.csv` files]
 Where humans act: picking the building, climate, tank size and control strategy, and reading the comparison. [INFERRED]
-What it is not: not a controller for a real building, and not a hardware design tool. It's simulation only. [KNOWN: README describes modeling and simulation]
+What it is not: not a controller for a real building, and not a hardware design tool. It's simulation only. [INFERRED: the README describes only modeling and simulation]
 Example: `stor4build size-icetank` sizes an ice tank from the baseline model and a chosen discharge window (say noon to 6 pm), then the run shows how much afternoon chiller power drops. (The command is from the README; the noon-to-6 window matches the repo's `add_demo_noon_to_six` measure.)
 Unknown: which outside studies have used it so far.
 
@@ -26,7 +26,7 @@ A Python package, command line tool and small web API for testing building-integ
 3. Control: plugins in `plugins/controls` and `dynamic_charge_controls.py` decide when the tank charges and discharges. [KNOWN: file names]
 4. Run: `run.py` finds the `openstudio` program on the computer and runs the workflow as a subprocess. It raises an error if OpenStudio isn't installed. [KNOWN: `src/stor4build/run.py` lines 9-26]
 5. Compare: CSV outputs versus baseline. [KNOWN: README]
-6. Optional web API: Flask (a small Python web framework) serves runs, but it needs a PostgreSQL/Timescale database of baseline models and weather, set through `FLASK_TIMESCALE_*` variables. The README says that setup "is not described here yet". [KNOWN: README "Web API", short quote]
+6. Optional web API: Flask (a small Python web framework) serves runs, but it needs a PostgreSQL database of baseline models and weather, set through `FLASK_TIMESCALE_*` variables. The README says that setup "is not described here yet". [KNOWN: README "Web API", short quote]
 
 ## How the project is organized
 - Layout: `src/stor4build/` (`cli/`, `api/`, `icetank.py`, `dxcoil.py`, `system.py`, `run.py`, `database.py`, `schema.py`), `measures/` (19 OpenStudio measures), `plugins/`, `models/` (24 prototypes), `weather/`, `schema/`, `examples/examples.json`, `regression_tests/` (golden CSV results to compare against), `tests/`, `docs/`. [KNOWN: repo tree]
@@ -47,7 +47,7 @@ A Python package, command line tool and small web API for testing building-integ
 | 2025-11-16 | first PyPI release, 0.3.0 | https://pypi.org/project/stor4build/#history | [KNOWN] |
 | 2026-09-30 / 2026-10-01 | v1.0.0 tag, then PyPI 1.0.0 | GitHub; PyPI | [KNOWN] |
 
-Commits per year: 109 in 2024, 119 in 2025, 90 in 2026 so far, by committer date. By author date: 109, 136 and 114. [KNOWN: git log, fresh clone 2026-10-29] (corrected in a fact-check pass, 2026-10-29)
+Commits per year: 109 in 2024, 119 in 2025, 90 in 2026 so far, on the default branch (318 in all, the same by author or committer date). Across all branches: 109, 136 and 114. [KNOWN: git log, fresh clone 2026-12-22] (corrected 2026-12-22: the second set was mislabelled as author-date counts)
 
 ## Who uses it / why it matters
 No outside users or citing papers found yet. [UNKNOWN; see verification/not-found.md] It just hit 1.0, so outside use may simply not have shown up. [INFERRED] It matters because TES is one of the cheaper ways to cut building peak demand, and a reproducible open tool lets anyone test it on standard buildings. [INFERRED from README "About"]
@@ -57,7 +57,7 @@ Filled by the connections pass, matching connections/map.md.
 | Related item | Relationship | Source | Tag |
 |---|---|---|---|
 | OpenStudio / EnergyPlus | uses (outside DOE projects) | README; `run.py` | [KNOWN] |
-| [EnergyPlus](energyplus.md) | uses (simulation engine); map link 59 | https://github.com/ORNL/Stor4Build README | [KNOWN] |
+| [EnergyPlus](energyplus.md) | uses (simulation engine); map link 59 | https://github.com/Stor4Build/stor4build README | [KNOWN] |
 | NREL | co-developer (OSTI research orgs); map link 60 | OSTI record per map link 60 | [KNOWN] |
 
 ## What stands out
@@ -71,7 +71,7 @@ This is the most "product-shaped" brief in group two: tests, CI on six Python ve
 5. Alive: yes, with steady commits and a v1.0.0 in September 2026. [KNOWN]
 6. Outside users: none found. [UNKNOWN]
 7. Connections: upstream OpenStudio, EnergyPlus and DOE prototype buildings; downstream UNKNOWN.
-8. What it teaches: multi-lab tools can live in their own GitHub org. [KNOWN]
+8. What it teaches: multi-lab tools can live in their own GitHub org. [KNOWN for this one; INFERRED as a lesson]
 9. Student path: doable. `pip install stor4build` plus OpenStudio 3.11 (it has a Mac installer) should run the CLI. [INFERRED; not run here] Good first contributions would be the "TBD" coverage rows.
 10. Still unknown: users and results from real studies. Searched without result: outside citations.
 

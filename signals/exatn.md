@@ -4,7 +4,7 @@
 
 ### What the outside tells us that the inside doesn't
 - ExaTN had a big burst and then a slow fade. 501 commits in 2019, then 350, 238, 106 and 25 in 2023, and nothing after 2023-07-19. [KNOWN: git log --all] Read: dormant, not formally archived. [INFERRED, medium]
-- It's mostly one person's code. The top author has 73% of commits and the next has 16%, out of 9 emails. No more than 5 people were active in any year. [KNOWN] Read: a high bus-factor risk, which may explain why it stopped. [INFERRED, low]
+- It's mostly one person's code. The top author email has 73% of commits and the next has 16%, out of 9 emails. No more than 5 emails were active in any year. [KNOWN] Read: a high bus-factor risk, which may explain why it stopped. [INFERRED, low]
 - It was built for Summit, ORNL's previous supercomputer with NVIDIA V100 GPUs. The README gives a Summit build example with CUDA architecture 70 (V100), and test comments size problems for Summit nodes. Nothing mentions Frontier. [KNOWN: README, NumServerTester.cpp] Read: it never got moved to the AMD machine. [INFERRED, medium]
 - There's a `.gitlab-ci.yml` beside the GitHub workflow, so a non-public pipeline exists, out of scope (rule 16). [KNOWN that the file exists]
 
@@ -13,7 +13,7 @@
 |---|---|---|---|
 | History | First commit 2018-11-01, last 2023-07-19. 1,235 commits on all branches, 1,202 on devel | git | [KNOWN] |
 | Commits per year | 15, 501, 350, 238, 106, 25 (2018 to 2023) | git log --all | [KNOWN] |
-| Active authors per year | 2, 5, 3, 2, 3, 3. 9 emails. Top two 73%, 16% | git log | [KNOWN] |
+| Active author emails per year | 2, 5, 3, 2, 3, 3. 9 emails. Top two 73%, 16% | git log | [KNOWN] |
 | Tags | None | git | [KNOWN] |
 | CI | ci-linux on ubuntu-latest, plus a .gitlab-ci.yml (out of scope) | repo | [KNOWN] |
 | Build targets | Summit example with CUDA arch 70. SYCL hits are all inside the bundled Eigen library | README, tpls/eigen | [KNOWN] |

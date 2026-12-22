@@ -4,13 +4,13 @@ Short brief (RULES 21): built from an ORNL news story and an OSTI software recor
 
 - Official page: https://www.ornl.gov/news/ornl-researchers-enable-real-time-forensic-analysis-new-cybersecurity-tool (ORNL news, 2018-08-28) [KNOWN: fetched 2026-10-29]
 - OSTI: https://www.osti.gov/biblio/1419663 ("Akatosh: Automated Cyber Incident Verification and Impact Analysis", 2016-10-06, ORNL, USDOE) [KNOWN: OSTI API, accessed 2026-10-29]
-- Repo / Docs: none public [KNOWN]
+- Repo / Docs: none found [UNKNOWN: searched the OSTI record, DOE CODE and GitHub, 2026-12-22]
 - License: UNKNOWN
 - Status: unknown
 
 ## Walkthrough
 Akatosh helps security teams tell a real break-in from a false alarm. [KNOWN: news story]
-The problem: an intrusion detection system (IDS), software that watches a network and raises alerts on odd activity, throws off thousands of alerts a day, and many are false. Analysts waste hours checking machines by hand. [KNOWN: news story]
+The problem: an intrusion detection system (IDS), software that watches a network and raises alerts on odd activity, can throw off thousands of alerts a day and tends to raise false ones. Staff then have to search machines by hand. [KNOWN: news story]
 What goes in: IDS alerts, plus regular snapshots of each computer's state. [KNOWN: news story]
 What happens: Akatosh snapshots computers during normal work to get a baseline. When an alert fires, it takes another snapshot and compares the two. [KNOWN: news story]
 What comes out: a summary of what changed around the alert, such as files copied or passwords pulled, sent to the administrator. [KNOWN: news story]
@@ -36,10 +36,10 @@ No public repo, so layout, languages, build, contributors and releases are all [
 |---|---|---|---|
 | 2015 | work began (per the story, from an internship) | news story | [KNOWN] |
 | 2016-10-06 | OSTI software record 1419663 | https://www.osti.gov/biblio/1419663 | [KNOWN] |
-| 2018 | selected for DHS S&T's Transition to Practice (TTP) program, 5th cohort; demoed at RSA and TTP Demo Days | news story | [KNOWN] |
+| by 2018-08 | selected for DHS S&T's Transition to Practice (TTP) program, 5th cohort; demoed at RSA and TTP Demo Days | news story | [KNOWN] |
 | 2018-08-28 | news story; "several companies" interested in licensing | news story | [KNOWN] |
 
-A demo paper at ACM CCS 2017 showed up in a search but wasn't refetched. [UNKNOWN until fetched]
+A demo paper with the same title as the OSTI record appeared at ACM CCS 2017 (doi 10.1145/3133956.3138854, ORNL-affiliated authors). [KNOWN: Crossref record; paper not read]
 
 ## Who uses it / why it matters
 UNKNOWN beyond the 2018 licensing interest. [KNOWN: news] Alert fatigue is one of the biggest day-to-day problems in a security operations center, so it targets a real pain point. [INFERRED from the story]
@@ -59,7 +59,7 @@ For a cyber student this is a very readable idea: "diff the machine before and a
 2. Place in the tree: the story places it in a cyber and information security research group within computing sciences in 2017-18. [KNOWN: news]
 3. Who pays: USDOE per OSTI; TTP is a DHS program. [KNOWN] Specific funding is UNKNOWN.
 4. Code: UNKNOWN.
-5. Alive: last public sign is 2018. [KNOWN]
+5. Alive: the latest public sign we found is from 2018. [UNKNOWN whether it is still in use]
 6. Outside users: UNKNOWN.
 7. Connections: works with existing IDS tools. [KNOWN]
 8. What it teaches: interns can start projects that become lab tools. [KNOWN for this case]

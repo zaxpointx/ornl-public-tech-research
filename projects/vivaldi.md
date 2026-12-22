@@ -3,18 +3,19 @@
 - Official page: DOE CODE record https://www.osti.gov/doecode/biblio/126052 (DOI 10.11578/dc.20240416.1) [KNOWN]
 - Repo: https://github.com/ORNL/vivaldi [KNOWN: GitHub API, accessed 2026-10-28]. The DOE CODE record's repo link points to a personal GitHub account instead of the ORNL org; that account is not named or followed here. [KNOWN: DOE CODE page, accessed 2026-10-24]
 - Docs: the README only (no docs folder) [KNOWN: repo tree]
-- License: UT-Battelle 2024 BSD-style open source license in `LICENSE.txt`; GitHub shows it as "Other" [KNOWN: LICENSE.txt line 1; GitHub API]
-- Status: unknown (not archived on GitHub, but every commit is from one day, 2024-04-19) [KNOWN: GitHub API and git log]
+- License: a custom UT-Battelle 2024 open source license, BSD-like, in `LICENSE.txt`. It has no standard short name; GitHub shows it as "Other" [KNOWN: LICENSE.txt line 1; GitHub API]
+- Status: quiet, last commit or release 2024-04-19 [KNOWN: GitHub API, 2026-12-22]. Not archived, and every commit is from one day, 2024-04-19 [KNOWN: GitHub API and git log]
 
 ## Walkthrough
-Vivaldi is a small machine-learning script that guesses how tall a building is from the shape of its outline seen from above. The problem: maps of building footprints (2D outlines) cover the whole country, but heights (the third dimension) are missing for most buildings, and energy and population models need them. [KNOWN: README "Getting started"; the "why" is INFERRED from the related Gauntlet and AutoBEM briefs]
+Vivaldi is a small machine-learning script that guesses how tall a building is from the shape of its outline seen from above. The problem: maps of building footprints (2D outlines) cover the whole country, but heights (the third dimension) are missing for most buildings, and energy and population models need them. [KNOWN: README "Getting started" for the 2D-to-3D goal; INFERRED: the missing heights and who needs them, from the related Gauntlet and AutoBEM briefs]
 What goes in: a table with one row per building, holding about 65 shape measures made by ORNL's Gauntlet tool (things like area, perimeter and how compact the outline is), plus a known height for the training rows. [KNOWN: README "Data"]
 What happens: a first script trims the list of measures down to the useful ones (recursive feature elimination), then a second script tunes and trains an XGBoost model and predicts heights building by building. [KNOWN: README steps; `src/rfe.py`, `src/vivaldi_bh.py`]
-What comes out: printed error scores, plots, a saved data scaler (`my_standard_scaler.pkl`) and height predictions. [KNOWN: code; the exact prediction file is UNKNOWN]
+What comes out: printed error scores and a saved data scaler (`my_standard_scaler.pkl`). The code predicts heights to score itself but doesn't save them or draw any plots. [KNOWN: `src/vivaldi_bh.py`]
 Where humans act: someone has to get the Gauntlet table first. The README says that data sits in a PostgreSQL database and access is by request to the team, so it is not public. [KNOWN: README "Data"]
 What it is not: not a mapping product or a dataset. No heights ship with the repo. [KNOWN: repo tree]
 Example: give it a suburban block's outlines plus Gauntlet measures, and it would estimate that a long, narrow 1,200 sq ft outline is a single-storey house around 4 m tall. (Illustrative example, not from a source.)
-Unknown: how accurate it is, which areas it was trained on, and whether ORNL still uses it.
+Training area: comments in the code point to all US states in FEMA's USA Structures data, about 31 million rows. [KNOWN: `src/rfe.py` comments, `src/vivaldi_bh.py` print text]
+Unknown: how accurate it is, and whether ORNL still uses it.
 
 ## What it is (plain English, 2-4 sentences)
 A two-script Python pipeline that predicts building heights from 2D footprint shape measures. It uses XGBoost, a popular "gradient boosted trees" model, which builds hundreds of small decision trees, each one fixing the last one's mistakes. [KNOWN: `src/requirements.txt`, README] It is the height step that sits after Gauntlet, ORNL's footprint shape tool. [KNOWN: README]
@@ -24,7 +25,7 @@ A two-script Python pipeline that predicts building heights from 2D footprint sh
 2. Clean-up: drop buildings shorter than 2 m and compute a "just guess the median" baseline score to beat. [KNOWN: `filter_and_evaluate` in `vivaldi_bh.py`]
 3. Feature trimming: `rfe.py` runs recursive feature elimination, meaning it repeatedly trains a model and throws away the least useful column until only the strong ones are left. [KNOWN: `rfe.py` lines 183-194]
 4. Tuning: `hyperopt` runs Bayesian optimization, a smart search that tries model settings and learns which ones score better. In the public code the search is set to a single try (`max_evals=1`), with a comment saying to raise it. [KNOWN: `vivaldi_bh.py` line 220]
-5. Training and scoring: XGBoost is trained, scored with mean absolute error, RMSE and R², checked with k-fold cross-validation, and explained with SHAP (a method that shows how much each feature pushed a prediction up or down). [KNOWN: imports and functions `ml`, `cross_val` in `vivaldi_bh.py`; `shap` in requirements]
+5. Training and scoring: XGBoost is trained, scored with mean absolute error, RMSE and R², checked with k-fold cross-validation and compared with a plain linear regression. [KNOWN: functions `ml` and `cross_val` in `vivaldi_bh.py`] SHAP, a method that shows how much each feature pushed a prediction up or down, is in the requirements list, but the public scripts never use it. [KNOWN: `src/requirements.txt`; code]
 6. Where a person acts: choosing the area, supplying the data, and reading the scores. [INFERRED: no automation around the scripts]
 
 Reading-pass note: as published, the scripts don't actually load a file. `vivaldi_bh.py` line 32 reads `df = df_us.csv` and `rfe.py` line 36 sets `df` to the string `'all_states.csv'`, so neither calls a CSV reader. Running them would fail until a user adds a `pd.read_csv(...)` line. [KNOWN: code, read 2026-10-28; not run, because the input data is not public]
@@ -57,7 +58,7 @@ Filled by the connections pass, matching connections/map.md.
 | LandScan, URBAN-NET-TOOLKIT | related topic (geospatial); map link 87 | https://landscan.ornl.gov/ | [INFERRED] |
 
 ## What stands out
-It reads like a research snapshot uploaded in one sitting rather than a maintained tool: one day of commits, a one-try tuning setting and scripts that don't load their own data yet. The interesting part for a student is the method (feature trimming, then boosted trees, then SHAP to explain the model), which is a textbook tabular ML pipeline.
+It reads like a research snapshot uploaded in one sitting rather than a maintained tool: one day of commits, a one-try tuning setting and scripts that don't load their own data yet. The interesting part for a student is the method (feature trimming, then tuned boosted trees, checked against simple baselines), which is a textbook tabular ML pipeline.
 
 ## Ten questions (GOAL.md)
 1. Problem and audience: estimating building heights where only outlines exist, for researchers modeling buildings at scale. [KNOWN: README]
@@ -67,9 +68,9 @@ It reads like a research snapshot uploaded in one sitting rather than a maintain
 5. Alive: one day of commits in April 2024 and nothing since. [KNOWN]
 6. Outside users: none found. [UNKNOWN]
 7. Connections: upstream Gauntlet features in PostgreSQL; downstream is UNKNOWN.
-8. What it teaches: ORNL registers even small research scripts on DOE CODE with a DOI. [KNOWN: record exists]
+8. What it teaches: even a small research script can get a DOE CODE record and a DOI. [KNOWN: this record; INFERRED: how common that is]
 9. Student path: yes, with basic pandas and scikit-learn. They'd need to fix the data-loading lines and find a public footprint-plus-height dataset to stand in for the Gauntlet data. [INFERRED]
-10. Still unknown: accuracy, training area and current use. Searched without result: outside citations (see verification/not-found.md).
+10. Still unknown: accuracy and current use. Searched without result: outside citations (see verification/not-found.md).
 
 ## Known / Inferred / Unknown
 - KNOWN: the ORNL org repo, the DOE CODE record and DOI, UT-Battelle license, the pipeline steps, the requirements, and the data-loading lines.

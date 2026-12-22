@@ -4,7 +4,7 @@
 - License: a custom UT-Battelle open-source license, a BSD-like grant. The conditions are to keep notices, mark your changes, not use the names for endorsement, and include a fixed DOE contract acknowledgment. It also has a disclaimer, and GitHub reports NOASSERTION. The earlier v1.6.0 license is kept as `LICENSE-1.6.0`. [KNOWN: LICENSE, repo tree, GitHub API]
 - Copyright: "Copyright (c) 2026, UT-Battelle." It also carries "Copyright (c) 2020-2025, Battelle Memorial Institute" for the reused ExaGO v1.6.0 code. Battelle Memorial Institute operates PNNL. [KNOWN: LICENSE lines 1-5; INFERRED: the PNNL operator link, general knowledge]
 - Trademark: the README writes ExaGO™. [KNOWN]
-- Status: active. v2.1.0 came out 2026-10-09 UTC and v2.0.0 on 2026-05-21 UTC. The last commit was 2026-10-19 ET (2026-10-20 00:05 UTC), and CMake says version 2.1.0. [KNOWN: GitHub releases, git log, CMakeLists.txt line 9]
+- Status: active. v2.1.0 came out 2026-10-09 UTC and v2.0.0 on 2026-05-21 UTC. The last commit on `develop` was 2026-12-11, and v2.1.0 is still the latest release as of 2026-12-22. [KNOWN: GitHub releases, git log, CMakeLists.txt line 9]
 - Scope (rule 13): CORROBORATED. ORNL owns the repo, UT-Battelle holds the copyright, and DOE CODE code-176348 "ExaGO v2" lists ORNL as research org. [KNOWN: GitHub, LICENSE, OSTI check in the discovery pass]
 
 ## Plain-language walkthrough
@@ -15,7 +15,7 @@
   - *Contingency* or *security-constrained* means the plan must still work if any one listed component fails.
   - *Stochastic* means planning across several possible scenarios, like different wind forecasts.
   - *Multi-period* means planning over a sequence of time steps, respecting how fast plants can ramp up or down. [KNOWN: README; INFERRED: the definitions]
-- **What goes in:** a grid model file in MATPOWER format (`.m`, a common power-systems case format), plus optional contingency lists and scenario files and an options file or command-line flags. [KNOWN: `datafiles/` such as `case118.m`, `case118.cont` and `10_scenarios_ACTIVSg200.csv`; README "Options"]
+- **What goes in:** a grid model file in MATPOWER format (`.m`, a common power-systems case format) or PSS/E RAW format, plus optional contingency lists and scenario files and an options file or command-line flags. [KNOWN: `datafiles/` such as `case118.m`, `case118.cont` and `10_scenarios_ACTIVSg200.csv`; README "Options"; CHANGELOG 2.0 and DOE CODE code-176348 for RAW]
 - **What happens:**
   1. ExaGO reads the network.
   2. It builds the optimization problem for the chosen application.
@@ -47,22 +47,22 @@
 - Python bindings and front ends: `interfaces/python`, `launcher/`, `viz/` and `agentigrid/`.
 - Inputs, docs and tutorials: `datafiles/` (test grids), `docs/`, `tutorials/` (Jupyter demos) and `references/`.
 - Build and test: `buildsystem/` (bash and Spack scripts, Spack being an HPC package manager), `performance_analysis/`, `tests/` and `tpl/` (bundled pybind11, spdlog, toml11 and Spack files). [KNOWN: repo tree, README]
-- Languages: Python about 48.5% and C++ about 41.4% by bytes, then HTML, Shell, C and CMake. [KNOWN: GitHub languages API] The Python share is high because of the newer AgentiGrid, launcher and viz code. [INFERRED]
+- Languages: Python about 51% and C++ about 39% by bytes, then HTML, Shell, C and CMake. [KNOWN: GitHub languages API, 2026-12-22] The Python share is high because of the newer AgentiGrid, launcher and viz code. [INFERRED]
 - Build: CMake 3.18 or newer. CI uses GitHub Actions (`pre_commit.yaml`, `spack_cpu_build.yaml` and `file_naming.yaml`), and the README also mentions GitLab CI. [KNOWN] The README offers prebuilt binaries only to developers "with access". We didn't look for them (rule 1).
-- History: git history starts 2019-04-26, carried over from the PNNL repo. The ORNL repo was created 2026-01-08. There are 1,207 commits and 3 tags, of which two are releases. [KNOWN: git log, GitHub API]
-- Contributors: 38 including anonymous commit authors, 22 GitHub accounts without them. 17 stars and 11 forks. [KNOWN: GitHub API]
+- History: git history starts 2019-04-26, carried over from the PNNL repo. The ORNL repo was created 2026-01-08. As of 2026-12-22 there are 1,210 commits on `develop` and 4 tags, of which two are releases. [KNOWN: git log, GitHub API]
+- Contributors: 39 including anonymous commit authors, 23 GitHub accounts without them. 18 stars and 10 forks. [KNOWN: GitHub API, 2026-12-22]
 
 ## Who uses it / why it matters
 Power-grid planning with lots of renewables and failure scenarios gets huge fast. ExaGO aims those problems at GPU supercomputers, and the README links a configuration doc for ORNL's Frontier. [KNOWN: README; INFERRED: the significance] For usage evidence, see the usage section in `signals/exago.md`.
 
 ## Related projects
-- GridKit (`gridkit`, in our catalog): another ORNL power-grid code. [INFERRED: same domain; I didn't find a direct dependency, so this is for the connections pass to check]
+- GridKit (`gridkit`, in our catalog): another ORNL power-grid code. AgentiGrid can now run GridKit for transient-stability studies (`--tool gridkit`), and can start them from an ExaGO steady state. That was added after v2.1.0. [KNOWN: agentigrid/README.md "Transient Stability (GridKit)", read 2026-12-22] The core ExaGO solvers don't need GridKit. [INFERRED: README dependency list]
 - HiOp (LLNL) and PETSc: outside dependencies (rule 13).
 - pnnl/ExaGO: the archived predecessor.
 
 ## Known / Inferred / Unknown
 - KNOWN: license and copyrights, move from PNNL, DOE CODE, releases, applications, solver table, dependencies, layout, counts.
-- INFERRED: the definitions, what DCOPFLOW means, the "offline research" framing, any GridKit relation.
+- INFERRED: the definitions, what DCOPFLOW means, the "offline research" framing.
 - UNKNOWN: outside adoption, Frontier performance results, why development moved to ORNL.
 
 ## Sources (accessed 2026-10-24)
@@ -80,6 +80,6 @@ Power-grid planning with lots of renewables and failure scenarios gets huge fast
 ## GOAL.md questions (added 2026-10-24)
 - **Who pays (Q3):** DOE CODE code-176348 lists USDOE generically. [KNOWN, per signals] The program is [UNKNOWN].
 - **Where in the tree (Q2):** ORNL, then the power grid, as a grid optimization tool next to GridKit and ReSolve. [KNOWN per map]
-- **What it teaches about ORNL (Q8):** code moves between labs. PNNL archived its repo and pointed to ORNL's, and active authors at ORNL jumped from 5 to 24 in 2026. [KNOWN: archived README, signals; INFERRED: a funded handoff]
-- **Student angle (Q9):** there's no CONTRIBUTING file at the root. CI covers pre-commit, file naming and Spack builds. [KNOWN: tree, workflows] It's heavy C and C++ with optimization solvers, so it's hard for a beginner. [INFERRED]
+- **What it teaches about ORNL (Q8):** code moves between labs. PNNL archived its repo and pointed to ORNL's. Commit authors across all branches went from 5 to 24 in 2026 (11 on `develop` alone), and not all of them are ORNL staff. [KNOWN: archived README, signals, git log] That may mean a funded handoff. [INFERRED]
+- **Student angle (Q9):** there's no CONTRIBUTING file at the root, but the README points contributors to `docs/developer_guidelines.md`. CI covers pre-commit, file naming and Spack builds. [KNOWN: tree, workflows] It's heavy C and C++ with optimization solvers, so it's hard for a beginner. [INFERRED]
 - **Searched without result (Q10):** sponsor program, any reference to ReSolve (logged in not-found).

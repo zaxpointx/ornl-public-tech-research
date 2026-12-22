@@ -60,7 +60,7 @@ The [cyber atlas](cyber/README.md) (added 2026-11-21) maps ORNL's public cyberse
 
 ## Y-12 atlas
 
-The [Y-12 atlas](y12/README.md) (added 2026-11-22) covers the Y-12 National Security Complex, ORNL's Oak Ridge neighbor run by Consolidated Nuclear Security for NNSA: how it relates to ORNL, ORAU and NNSA, 13 briefs on public cyber and software items, two deep dives, [signals](y12/signals.md), a [learn-and-build page](y12/learn-and-build.md) and [verification notes](y12/verification.md). No public Y-12 code was found.
+The [Y-12 atlas](https://github.com/zaxpointx/national-labs-atlas/blob/main/y12/README.md) (added 2026-11-22) covers the Y-12 National Security Complex, ORNL's Oak Ridge neighbor run by Consolidated Nuclear Security for NNSA: how it relates to ORNL, ORAU and NNSA, 13 briefs on public cyber and software items, two deep dives, [signals](https://github.com/zaxpointx/national-labs-atlas/blob/main/y12/signals.md), a [learn-and-build page](https://github.com/zaxpointx/national-labs-atlas/blob/main/y12/learn-and-build.md) and [verification notes](https://github.com/zaxpointx/national-labs-atlas/blob/main/y12/verification.md). No public Y-12 code was found.
 
 ## Workflow software research and local experiment
 

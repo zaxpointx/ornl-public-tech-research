@@ -9,7 +9,7 @@
 - Who pays is mostly hidden. 46 of 59 records just say "USDOE". The named ones are the Office of Science and BER, LDRD (the lab's own seed money), and CESER, DOE's energy security office. [KNOWN] The brief's licensing page covers who can use it, not who funds it. [KNOWN: projects/landscan.md] Who actually funds it is [UNKNOWN] from public records here.
 - LandScan feeds other ORNL datasets. The EAGLE-I power outage county dataset turns up in the same search, under CESER money. [KNOWN: OSTI 3022751; the link is INFERRED from the shared search, low]
 - No Wayback check this round. The archive's API kept failing. [UNKNOWN]
-- Source: OSTI API (osti.gov/api/v1), ORNL-filtered by research_org. Word searches can pull namesakes, so counts are rough. No public code exists, so there are no commit or build-target signals. [KNOWN scope limit]
+- Source: OSTI API (osti.gov/api/v1), ORNL-filtered by research_org. Word searches can pull namesakes, so counts are rough. We found no public code, so there are no commit or build-target signals. [UNKNOWN: whether any exists]
 
 ### Signal ledger
 | Signal | Value | Source | Tag |

@@ -19,7 +19,7 @@
 | HPC keywords (files) | frontier 6, perlmutter 2, aurora 2, gfx90a 1, rocm 1, hip 1, cuda 2, a100 1, slurm 0, summit 0 | grep -rliw of working tree | [KNOWN]; hits are build docs and the README, not code paths [KNOWN] |
 | GPU mechanism | PETSc Kokkos back end (`mat_type mpiaijkokkos`, `vec_type kokkos`) via petsc4Foam | `tests/gpuTests/.../fvSolution_gpu` L28-L37 | [KNOWN] |
 | Funding | EERE AMMTO; contract AC05-00OR22725 | OSTI API code-186894 | [KNOWN] |
-| Archive DOI | Zenodo 10.5281/zenodo.21708850, gpl-3.0-or-later, creators affiliated ORNL | Zenodo API record 21708850 | [KNOWN] |
+| Archive DOI | Zenodo 10.5281/zenodo.21708850, gpl-3.0-or-later, creators: nine from ORNL, one from Argonne | Zenodo API record 21708850 | [KNOWN] |
 | Repo stats | 5 stars, 2 forks, 0 open issues | GitHub API | [KNOWN] |
 | Wayback | Not checked this round | n/a | [UNKNOWN] |
 | Job postings | Not searched this round | n/a | [UNKNOWN] |
@@ -29,7 +29,7 @@
 |---|---|---|---|
 | PyPI / conda-forge / Spack | No `dedfoam` package on any (404). Not expected for an OpenFOAM solver | [KNOWN] | pypi.org/pypi/dedfoam/json; github.com/conda-forge/dedfoam-feedstock; spack-packages builtin `dedfoam`, `py_dedfoam` (control: `openfoam` package.py returns 200) |
 | GitHub "used by" | 0 repositories | [KNOWN] | https://github.com/ORNL/DEDFOAM/network/dependents |
-| Citations | OpenAlex: one work matches "DEDFoam", the Zenodo release itself, 0 citations; institutions ORNL and Argonne | [KNOWN] | api.openalex.org search=DEDFoam; doi:10.5281/zenodo.21708850 |
-| Paper | No OSTI paper about DEDFoam found; OSTI "DEDFoam" returns only the code record | [KNOWN] bounded negative | OSTI API q=DEDFoam |
+| Citations | OpenAlex: one work matches "DEDFoam", the Zenodo release itself, 0 citations on 2026-11-11; institutions ORNL and Argonne. By 2026-12-22 it had 1, a steel 3D-printing paper from Hunan University | [KNOWN] | api.openalex.org search=DEDFoam; doi:10.5281/zenodo.21708850 |
+| Paper | No OSTI paper about DEDFoam found; OSTI "DEDFoam" returns only the code record (same on 2026-12-22) | [UNKNOWN] whether one exists | OSTI API q=DEDFoam |
 
-Reasoning: three months after release there is no visible outside use or citation, which is normal for a new solver with no paper yet; the signal says "too early", not "unused" [INFERRED, medium confidence].
+Reasoning: three months after release there was no visible outside use or citation (one outside citation had appeared by 2026-12-22), which is normal for a new solver with no paper yet; the signal says "too early", not "unused" [INFERRED, medium confidence].

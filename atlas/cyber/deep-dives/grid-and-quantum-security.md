@@ -42,7 +42,7 @@ Boxes and their inputs and outputs are KNOWN from the briefs; there is no public
 | 2016-10 to 2019-05 | TASQC repo activity (14 commits, 5 author names) | GitHub API | KNOWN |
 | 2018 | CyTRICS conceived | CyTRICS one-pager | KNOWN |
 | 2022-07-26 | QKD authentication of smart grid messages published | Scientific Reports | KNOWN |
-| 2022-09 | AVUD report (R&D 100, commercialized) | ORNL publication page | KNOWN |
+| 2022-07 | AVUD report, ORNL/TM-2022/2524. AVUD was renamed Hyperion; the awards and the license belong to that name | OSTI 1885303 | KNOWN |
 | 2022-11-18 | ORNL delivers its first CyTRICS bill of materials | ORNL news | KNOWN |
 | 2024-07-22 | AI-PhyX launched | ORNL news | KNOWN |
 | 2025-01-13 | No-downtime entangled signal on EPB network | ORNL news | KNOWN |
@@ -51,7 +51,7 @@ Boxes and their inputs and outputs are KNOWN from the briefs; there is no public
 
 ## What the outside tells us
 1. **CyTRICS is widening.** The 2026 report covers consumer mobile apps for home batteries, not just control-room hardware. [KNOWN: OSTI abstract] The program's definition of "energy device" is growing toward connected consumer products. [INFERRED]
-2. **Commercialization is the exit path.** Cyber Grid Guard (2026) and AVUD (2022) both went to companies; neither has public code. [KNOWN]
+2. **Commercialization is the exit path.** Cyber Grid Guard (2026) and AVUD, licensed as Hyperion (exclusive license 2017), both went to companies; neither has public code. [KNOWN]
 3. **EPB in Chattanooga is the recurring real-world partner** for both the QKD work and AI-PhyX's planned demonstration. [KNOWN: briefs] For an East Tennessee student, this is the closest real grid-security testbed in the public record. [INFERRED]
 
 ## Claim boundary

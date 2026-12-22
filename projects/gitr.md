@@ -1,8 +1,8 @@
 # GITR (Global Impurity Transport code)
 - Official page / Repo: https://github.com/ORNL-Fusion/GITR (legacy archive: https://github.com/ORNL-Fusion/GITR_legacy)
-- Docs: README only. There's no separate docs site. [KNOWN: repo homepage field is empty]
+- Docs: README only. We found no separate docs site: the repo homepage field is empty and the README links none. [KNOWN: what we checked; UNKNOWN: whether one exists]
 - License: GPL-2.0 [KNOWN: https://github.com/ORNL-Fusion/GITR/blob/main/LICENSE]
-- Status: active but slow-moving [KNOWN: last push 2025-11-21, last release v1.3.0 on 2022-12-06, GitHub API]
+- Status: quiet, last commit or release 2025-03-07 [KNOWN: GitHub API, 2026-12-22]. GitHub shows a last push on 2025-11-21, but the newest commit on any branch today is from 2025-06-11 (`multiGeomHash`). Last release v1.3.0 on 2022-12-06 [KNOWN: GitHub API].
 
 
 ## Plain-language walkthrough

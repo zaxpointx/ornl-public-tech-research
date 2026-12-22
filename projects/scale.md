@@ -1,19 +1,19 @@
 # SCALE
 - Official page: https://www.ornl.gov/scale
-- Repo: none public; not openly distributed. [KNOWN: no public repo listed on https://www.ornl.gov/scale]
+- Repo: none public found. [UNKNOWN: looked on https://www.ornl.gov/scale, which lists no repo and sends people to an ordering page instead, 2026-12-22]
 - Docs: the public SCALE 6.3 validation reports on OSTI (listed under Sources)
 - License: not open source. SCALE is distributed under license; ORNL's public SCALE datasets say reproducing their results requires a SCALE license [KNOWN: OSTI 2572299, 2583965]. The license terms themselves are [UNKNOWN].
-- Status: active [KNOWN: SCALE 6.3 validation reports came out 2024-2025, and SCALE benchmark datasets were posted to OSTI in 2026, see Sources]
+- Status: active [KNOWN: the SCALE 6.3.4 User Manual is dated September 2026, https://www.osti.gov/biblio/17076292, checked 2026-12-22]
 
 
 ## Plain-language walkthrough
 - **What it is:** a large ORNL software suite for nuclear safety and design calculations. [KNOWN: https://www.ornl.gov/scale]
 - **The problem:** engineers have to prove that a reactor core, a fuel storage cask or a shipping package is safe: that it won't start an uncontrolled chain reaction, and that radiation shielding is enough.
-- **What goes in:** a text input file describing materials, geometry and the calculation "sequence" to run, plus nuclear data libraries (ENDF/B-VII.1 based). [KNOWN: SCALE manual and ornl.gov/scale; INFERRED: the general input style]
+- **What goes in:** a text input file describing materials, geometry and the calculation "sequence" to run, plus nuclear data libraries, such as ones based on ENDF/B-VII.1 and ENDF/B-VIII.0. [KNOWN: OSTI 2583839; INFERRED: the general input style]
 - **What happens:** modules like KENO (Monte Carlo criticality), Polaris (lattice physics) and Shift solve the physics. [KNOWN: OSTI 2575336, 2583839, 3007184]
 - **What comes out:** numbers like k-effective (whether a chain reaction sustains itself), dose rates and spent-fuel isotope inventories. [INFERRED: from the four stated areas]
 - **Where humans act:** analysts build the models, choose the sequences and judge the results against validation data.
-- **What it is not:** it's not open-source software. It's not openly distributed. [KNOWN: ornl.gov/scale]
+- **What it is not:** it's not openly distributed: you need a license. [KNOWN: OSTI 2572299; ornl.gov/scale has an ordering page]
 - **What's unknown:** the license terms.
 - **Example:** to check a spent-fuel storage design for criticality safety, an analyst runs a KENO calculation and checks that k-effective stays well below 1. [INFERRED: a typical use within the stated criticality-safety area]
 
@@ -27,27 +27,27 @@ The overview page names four jobs: [KNOWN: https://www.ornl.gov/scale]
 - **Radiation shielding** means working out how much radiation gets through walls, casks or containers.
 - **Spent fuel characterization** means working out what's inside used fuel (which isotopes, how much heat, how radioactive) after it leaves a reactor.
 
-SCALE is a suite, meaning several modules that each handle one part of the job. Public ORNL reports name some of them. KENO does criticality calculations and has been in use since the 1960s. [KNOWN: OSTI 2575336] Polaris does reactor-physics lattice calculations and is paired with the PARCS core simulator. [KNOWN: OSTI 2583839] Shift is a Monte Carlo transport engine. Monte Carlo means following huge numbers of simulated random neutrons and averaging the results. [CORROBORATED: SCALE 6.3.3 manual, CSAS-Shift section 2.2.1, "Shift is a massively parallel Monte Carlo radiation transport package in the Exnihilo radiation transport code suite" (https://scale-manual.ornl.gov/6.3.3/CSAS-Shift.html); OSTI 1237627 (J. Comput. Phys.) describes Shift the same way] Results depend on nuclear-data libraries, which are tables of how likely each atom is to absorb or scatter neutrons. The 6.3 validation uses ENDF/B-VII.1 libraries. [KNOWN: OSTI 2587031]
+SCALE is a suite, meaning several modules that each handle one part of the job. Public ORNL reports name some of them. KENO does criticality calculations and has been in use since the 1960s. [KNOWN: OSTI 2575336] Polaris does reactor-physics lattice calculations and is paired with the PARCS core simulator. [KNOWN: OSTI 2583839] Shift is a Monte Carlo transport engine. Monte Carlo means following huge numbers of simulated random neutrons and averaging the results. [KNOWN, in two ORNL sources, so not independent: SCALE 6.3.3 manual, CSAS-Shift section 2.2.1, "Shift is a massively parallel Monte Carlo radiation transport package in the Exnihilo radiation transport code suite" (https://scale-manual.ornl.gov/6.3.3/CSAS-Shift.html); OSTI 1237627 (J. Comput. Phys.) describes Shift the same way] Results depend on nuclear-data libraries, which are tables of how likely each atom is to absorb or scatter neutrons. The 6.3 spent-fuel validation uses ENDF/B-VII.1 libraries, and the reactor-physics report also covers ENDF/B-VIII.0. [KNOWN: OSTI 2587031, 2583839]
 
 "Validation" means comparing the code's predictions against real measurements to show how accurate it is. SCALE 6.3 has a public multi-volume validation set covering reactor physics, criticality safety, spent fuel and shielding. [KNOWN: https://www.ornl.gov/scale; OSTI 2575336, 2587031, 2583839] OSTI calls the spent-fuel report "the fifth volume", while the ORNL page lists four volumes. [KNOWN: OSTI 2587031 vs https://www.ornl.gov/scale] The likely reason is that the series numbering counts a separate overview volume. The previous 6.2.4 series had a "Validation Overview" report (OSTI 1902803) alongside the four topic reports, and its reactor-physics report called itself the third volume (OSTI 1902818). [INFERRED: from the 6.2.4 pattern; no 6.3 overview record found on OSTI]
 
 ## How the project is organized
 - Source layout, languages and build system: [UNKNOWN]. There's no public code to inspect.
 - Owner: ORNL develops and maintains it. [KNOWN: https://www.ornl.gov/scale] The specific ORNL division or group isn't named on the overview page. [UNKNOWN]
-- Versions: 6.3 is the version currently being validated, and 6.2.4 was the previous validated release. [KNOWN: OSTI 2587031]
+- Versions: the 2024-2025 validation reports cover 6.3 and update the 6.2.4 ones. [KNOWN: OSTI 2587031] The newest manual found is for 6.3.4 (September 2026). [KNOWN: OSTI 17076292, checked 2026-12-22]
 - Parallel computing: an ORNL paper says SCALE added limited support for threads, OpenMP and MPI, and evaluates hybrid approaches for SCALE-Shift. [KNOWN: OSTI 3007184] (OpenMP shares work across the cores of one computer, and MPI splits work across many computers.)
 
 ## Who uses it / why it matters
 OSTI's description says it's widely used by researchers, industry and regulators for criticality safety, reactor physics, shielding, source terms and inventory analysis. [KNOWN: OSTI 3007184] ORNL has published SCALE models of advanced (non-light-water) reactors for the NRC. [KNOWN: OSTI 2572299, 2583965] It's safety-critical software, so validation against real measurements matters as much as the code itself. [INFERRED]
 
 ## Related projects
-- VERA (`vera`): also ORNL reactor simulation. Both are tied to the Shift transport code. [INFERRED: Shift appears in both SCALE-Shift (OSTI 3007184) and the discovery-pass VERA component list, needs verification]
+- VERA (`vera`): also ORNL reactor simulation. Both are tied to the Shift transport code. [KNOWN: SCALE-Shift, OSTI 3007184; VERA 4.3 catalog page, https://rsicc.ornl.gov/codes/ccc/ccc8/ccc-855.html]
 - Thermochimica (`thermochimica`): nuclear fuel chemistry, a different layer of the same field. [INFERRED]
 
 ## Known / Inferred / Unknown
 - KNOWN: four application areas and the NRC/DOE/NNSA sponsors (ornl.gov/scale); 6.3 validation reports; the KENO, Polaris and SCALE-Shift module names (OSTI); not openly distributed.
-- CORROBORATED: Shift is a Monte Carlo transport package used through SCALE's CSAS-Shift sequence (SCALE manual + OSTI 1237627).
-- INFERRED: the overlap with VERA.
+- KNOWN from two ORNL sources: Shift is a Monte Carlo transport package (SCALE manual, OSTI 1237627), used through SCALE's CSAS-Shift sequence (SCALE manual). VERA uses Shift too (RSICC page).
+- INFERRED: why the validation series counts five volumes.
 - UNKNOWN: code layout, languages, owning division, license terms, whether a 6.3 overview volume exists (see the volume note above).
 
 ## Sources (accessed 2026-10-24)

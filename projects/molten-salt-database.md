@@ -5,7 +5,7 @@ Short brief (RULES 21): built from the database's public about and access pages 
 - Official page: https://mstdb.ornl.gov/about/ [KNOWN: fetched 2026-10-29]
 - Access page: https://msd.ornl.gov/access-instructions/ [KNOWN: fetched 2026-10-29]
 - Repo: the files sit on ORNL's GitLab server, which needs an account plus MSD membership; not opened (team rule: don't follow code.ornl.gov) [KNOWN: access page]
-- License: MSD-TC is copyrighted but available license-free and cannot be sold in whole or in part [KNOWN: about page]
+- License: MSD-TC is copyrighted but available license-free and cannot be sold in whole or in part [KNOWN: about page]. I looked for a license on MSD-TP and found none stated [UNKNOWN]
 - Status: unknown
 
 ## Walkthrough
@@ -13,7 +13,7 @@ MSD is a reference book of numbers for molten salt reactors (MSRs, reactors that
 The problem: to model an MSR you need to know how salt mixtures behave: when they melt, what compounds form, and how dense, thick (viscous) and heat-conducting they are at each temperature. That data is scattered across decades of papers. [INFERRED from the about page's description of what's collected]
 What's inside: two parts. [KNOWN: about page]
 - MSD-TC (thermochemical): Gibbs energy models (the math that predicts which chemical phases are stable) for chloride and fluoride salt systems, in the ChemSage .dat format. That format works with the commercial FactSage software and the open Thermochimica code.
-- MSD-TP (thermophysical): a CSV of density, thermal conductivity, viscosity and heat capacity, with uncertainties and literature references. It also has an API called Saline for other NEAMS codes, and a GUI for browsing.
+- MSD-TP (thermophysical): a table of density, thermal conductivity, viscosity and heat capacity, with uncertainties and literature references. The about page calls it a CSV. The version 4.0 report (September 2025) says the main format is now JSON, with the older CSV still kept up to date, and that surface tension was added. [KNOWN: https://www.osti.gov/biblio/3002157] It also has an API called Saline for other NEAMS codes, and a GUI for browsing.
 What happens: a researcher downloads the files and loads them into Thermochimica, FactSage or a NEAMS code. [KNOWN: about page]
 What comes out: phase predictions and property values for their salt. [INFERRED]
 Where humans act: requesting access, then choosing the salt system and checking results against the included published phase diagrams. [KNOWN: about page mentions companion diagrams for comparison]
@@ -30,13 +30,14 @@ A pair of public-use databases of molten salt properties for MSR research, hoste
 3. Use them in Thermochimica, FactSage or through the Saline API. [KNOWN]
 
 ## How the project is organized
-Data files plus docs, source-tracing files and a phase diagram library on a gated server. [KNOWN: about page] Layout, versions and update history are [UNKNOWN] (not opened). The catalog notes the thermophysical part is managed by ORNL and the thermochemical part by the University of South Carolina, per an ORNL report. [KNOWN: catalog row, not re-read here]
+Data files plus docs, source-tracing files and a phase diagram library on a gated server. [KNOWN: about page] Layout, versions and update history are [UNKNOWN] (not opened). A 2023 ORNL report says ORNL manages the thermophysical part and the University of South Carolina manages the thermochemical part. [KNOWN: https://www.osti.gov/biblio/1988348]
 
 ## Timeline
 | Date | Event | Source | Tag |
 |---|---|---|---|
-| UNKNOWN | renamed from MSTDB to MSD | site title | [KNOWN] name; date [UNKNOWN] |
-| 2026 | ORNL news: new uranium-salt measurements added | catalog row (https://www.ornl.gov/news/new-measurements-advance-molten-salt-reactor-technologies) | [KNOWN], not re-read here |
+| UNKNOWN | renamed from MSTDB to MSD | https://mstdb.ornl.gov/about/ ; https://www.osti.gov/biblio/3002157 (still "MSTDB" in 2025) | [KNOWN] name; date [UNKNOWN] |
+| 2025-09 | Report on MSTDB-TP version 4.0 | https://www.osti.gov/biblio/3002157 | [KNOWN] |
+| 2026-05-11 | ORNL news: a new way to measure uranium-bearing salts, with work under way to expand the database | https://www.ornl.gov/news/new-measurements-advance-molten-salt-reactor-technologies | [KNOWN] |
 
 ## Who uses it / why it matters
 MSR modelers using Thermochimica, FactSage and NEAMS codes. [KNOWN: about page names the tools] Our Thermochimica test build (on a Linux test machine, not a Mac) hit this: the 4 MSTDB tests failed because their data file isn't in the public Thermochimica repo. That file is most likely part of this gated database. [KNOWN: test failures, thermochimica.md; INFERRED link] Public repo evidence, checked 2026-10-29: the four `test/daily/TestMSTDB0*.F90` tests load `LiBeUPuThF_T1.dat`, which is not in the repo's `data/` folder, and an example input names a file called `MSTDB-TC_V1.3_Fluorides_8-0.dat`. That supports the link but no public page states it, so it stays INFERRED.
@@ -50,17 +51,17 @@ Filled by the connections pass, matching connections/map.md.
 | Molten Salt Reactor Experiment | no public software tie shown; map link 220 | discovery/nuclear-reactor-scan-2026-10-28.md | [UNKNOWN] |
 
 ## What stands out
-"Public use" and "freely downloadable" aren't the same thing. Anyone can apply, but the data sits behind an identity check, so Cayden would have to sign up himself if he wants it.
+"Public use" and "freely downloadable" aren't the same thing. Anyone can apply, but the data sits behind an identity check, so you would have to sign up yourself to get it.
 
 ## Ten questions (GOAL.md)
 1. Problem and audience: salt property data, for MSR modelers. [KNOWN]
 2. Place in the tree: nuclear energy, MSR and NEAMS programs. [KNOWN]
 3. Who pays: DOE-NE MSR Campaign, NEAMS and NEUP for MSD-TC; DOE MSR-related programs for MSD-TP. [KNOWN] (corrected in a fact-check pass, 2026-10-29)
 4. Code: data, plus the Saline API and a GUI. [KNOWN] Details are UNKNOWN.
-5. Alive: 2026 news of new data, per the catalog. [KNOWN, not re-read]
+5. Alive: version 4.0 of MSD-TP was described in September 2025, and May 2026 news says work to expand the database continues. [KNOWN: https://www.osti.gov/biblio/3002157 ; https://www.ornl.gov/news/new-measurements-advance-molten-salt-reactor-technologies]
 6. Outside users: UNKNOWN.
 7. Connections: Thermochimica, FactSage and NEAMS codes. [KNOWN]
-8. What it teaches: ORNL gates even public-use data behind accounts. [KNOWN]
+8. What it teaches: ORNL gates even public-use data behind accounts. [KNOWN: access page for this database; INFERRED: as a wider habit]
 9. Student path: apply yourself, then use it with Thermochimica. [KNOWN steps]
 10. Still unknown: contents and versions. Not searched further, because it needs an account.
 

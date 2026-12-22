@@ -2,12 +2,12 @@
 - Official page: none found. The README is the documentation, and `docs/doxygen.cfg` configures API docs that are built locally. [KNOWN: repo tree]
 - Repo: https://github.com/ORNL/MatRIS (default branch `main`). Its GitHub description is "MatRIS: A heterogenous Math library using IRIS run-time". [KNOWN: GitHub API]
 - License: BSD 3-Clause, "Copyright (c) 2025, UT-Battelle, LLC". The GitHub API also says BSD-3-Clause. [KNOWN: LICENSE lines 1-3, GitHub API]
-- Status: unknown (borderline, rule 14).
-  - The last commit and push were 2025-10-23, exactly 12 months before access.
+- Status: quiet, last commit or release 2025-10-23 [KNOWN: GitHub API, 2026-12-22].
+  - The last commit and push were 2025-10-23, and nothing newer had appeared by 2026-12-22.
   - There are no GitHub releases or tags, but CHANGELOG states version "[1.0.0] - 2025-07-21". That is a stated version, not a tagged release. [KNOWN: git log, GitHub API, CHANGELOG.md]
-  - I chose unknown over active because there has been no activity for a year, per rule 10. Status unknown was confirmed by editorial decision on 2026-10-24.
+  - An earlier version of this page said "unknown". With no commit in the 12 months before 2026-12-22, rule 14 makes it quiet.
 - Maturity: the README describes its GEMM demo as a "proof of concept", and the brief keeps that wording (rule 10). [KNOWN: README]
-- Scope (rule 13): passes. ORNL owns the repo and UT-Battelle holds the copyright. OSTI 2441045 and 2439841 list ORNL as research org. [KNOWN: repo; OSTI check in the discovery pass] That's the repo plus OSTI, so I'm marking it CORROBORATED pending the fact-check pass.
+- Scope (rule 13): passes. ORNL owns the repo and UT-Battelle holds the copyright. OSTI 2441045 and 2439841 list ORNL as research org. [KNOWN: repo; https://www.osti.gov/biblio/2441045 and https://www.osti.gov/biblio/2439841] The repo plus OSTI makes ORNL ownership CORROBORATED. Both papers come from the MatRIS team, so they do not count as an outside check on how well it works.
 
 ## Plain-language walkthrough
 - **What it is:** a C/C++ math library that does the standard heavy matrix operations scientific and AI codes depend on. It picks at run time whether each piece runs on a CPU, an NVIDIA GPU, an AMD GPU or other chips, using ORNL's IRIS runtime to schedule the work. [KNOWN: README]

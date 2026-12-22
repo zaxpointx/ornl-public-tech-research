@@ -2,7 +2,7 @@
 - Official page: none live yet. The README links user and developer docs on GitHub Pages, but both are marked "(coming soon)". [KNOWN: README]
 - Repo: https://github.com/ORNL-QCI/qiree (default branch `main`)
 - Docs: RST files in `doc/` plus Doxygen comments in the source, which you can build yourself with `-DQIREE_BUILD_DOCS=ON`. [KNOWN: README]
-- Paper: "A Cross-Platform Execution Engine for the Quantum Intermediate Representation", Journal of Supercomputing 81, 1521 (2025), https://doi.org/10.1007/s11227-025-07969-2 [KNOWN: README; author affiliations not checked]
+- Paper: "A Cross-Platform Execution Engine for the Quantum Intermediate Representation", Journal of Supercomputing 81, 1521 (2025), https://doi.org/10.1007/s11227-025-07969-2 [KNOWN: README] OSTI's record for it lists ORNL, Georgia Tech and UT Knoxville. [KNOWN: https://www.osti.gov/biblio/3001783]
 - DOE CODE: https://www.osti.gov/doecode/biblio/149694 lists ORNL as research org. The README says the code went public on GitHub 2024-06-24 and was released to DOE CODE 2025-01-15. [KNOWN: catalog row, README]
 - License: Apache-2.0 WITH LLVM-exception, or MIT, at the user's option, per `COPYRIGHT`. Individual files carry SPDX tags (short machine-readable license labels). The LICENSE-APACHE and LICENSE-MIT files it mentions aren't in the repo root, and GitHub's API shows NOASSERTION. OSTI's GPL-3.0 conflicts with the repo, and the fact-check pass ruled to trust the repo. [KNOWN: COPYRIGHT file, GitHub API, catalog fact-check note]
 - Copyright: `COPYRIGHT` says rights "are retained by contributors". Source file headers read "Copyright 2024 UT-Battelle, LLC, and other QIR-EE developers" (51 files under `src/` and `app/`). [KNOWN: `COPYRIGHT`, `src/qiree/Executor.cc` line 2]
@@ -24,7 +24,7 @@
 - **Backends:**
   - `qirqsim`: Google's qsim simulator, which handles measurements in the middle of a circuit. [KNOWN: README]
   - `qirxacc`: XACC, ORNL-QCI's framework that reaches many simulators and vendor machines. The README lists tested targets including aer, qpp, Quantinuum and IonQ devices. [KNOWN: README]
-  - `qirlightning`: "Lightning", likely PennyLane Lightning, a fast state-vector simulator. [KNOWN: folder and `app/qir-lightning.cc`; INFERRED: which Lightning it is]
+  - `qirlightning`: PennyLane Lightning, a fast state-vector simulator. [KNOWN: `CMakeLists.txt` line 41, "Build Pennylane Lightning backend"; INFERRED: the short description]
 - **Core library (`src/qiree/`):** `Module` loads the LLVM code, `Executor` runs it, and `QuantumInterface` is the contract each backend implements. `ResultDistribution` and `RecordedResult` gather the outcomes. [KNOWN: file names; INFERRED: roles]
 - **C interface (`src/cqiree/`):** lets other languages and tools call QIR-EE through plain C. [INFERRED: from `CQiree.h`] IRIS (`iris`) references qiree in its runtime build, matching the DeviceQIREE backend noted in the IRIS brief. [KNOWN: https://github.com/ORNL/iris/blob/main/src/runtime/CMakeLists.txt]
 
@@ -36,7 +36,7 @@
 - Contributors: 8 including anonymous commit authors, and also 8 GitHub accounts without them. Created on GitHub 2024-06-20 UTC. [KNOWN: GitHub API]
 
 ## Who uses it / why it matters
-Quantum hardware is fragmented, so a layer that runs one standard program format on many machines lowers the cost of trying each one. [INFERRED] The `unitaryhack2025` examples folder suggests outside contributions through the unitaryHACK open-source event. [INFERRED: folder name only] Real-world users are [UNKNOWN]. Example result data lives in a separate personal repo, which I didn't review. [KNOWN: README link]
+Quantum hardware is fragmented, so a layer that runs one standard program format on many machines lowers the cost of trying each one. [INFERRED] The `unitaryhack2025` examples folder suggests outside contributions through the unitaryHACK open-source event. [INFERRED: the folder name and a "unitaryHACK2025" issue label] Real-world users are [UNKNOWN]. Example result data lives in a separate personal repo, which I didn't review. [KNOWN: README link]
 
 ## Related projects
 - XACC (ORNL-QCI): an optional backend. The discovery pass has it queued. [KNOWN: README]
@@ -44,7 +44,7 @@ Quantum hardware is fragmented, so a layer that runs one standard program format
 
 ## Known / Inferred / Unknown
 - KNOWN: purpose, license wording, copyright headers, backends, layout, CI, release, counts, paper, DOE CODE dates.
-- INFERRED: internal class roles, Lightning's identity, the unitaryHACK tie, the example outcome.
+- INFERRED: internal class roles, the unitaryHACK tie, the example outcome.
 - UNKNOWN: users, hosted docs date, why the license files are missing from the root.
 
 ## Sources (accessed 2026-10-24)

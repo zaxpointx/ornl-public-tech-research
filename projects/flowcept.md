@@ -3,13 +3,13 @@
 - Repo: https://github.com/ORNL/flowcept
 - Docs: https://flowcept.readthedocs.io/ (built from `docs/` in the repo)
 - License: MIT. Quote: "Copyright (c) 2022 Oak Ridge National Laboratory" [KNOWN: https://github.com/ORNL/flowcept/blob/main/LICENSE, line 3; GitHub API spdx MIT]
-- Status: active [KNOWN: last push 2026-08-12 UTC, release v1.0.3 on 2026-07-20 UTC, not archived, GitHub API]
+- Status: active. The last commit on `main` and the newest release, v1.0.3, are both from 2026-07-20. The last push, 2026-08-12, went to a side branch (`authz`). Not archived. [KNOWN: git log, GitHub API, checked 2026-12-22]
 - Scope (rule 13): ORNL is the copyright holder and the repo owner. [KNOWN: LICENSE, github.com/ORNL]
 
 ## Plain-language walkthrough
 - **What it is:** a Python library and service that records the history of a computing job while it runs: what ran, which data went in and came out, where, how long it took and what resources it used. That history is called *provenance*. The README calls it a "lightweight runtime provenance data management and data observability system". [KNOWN: README]
 - **The problem:** big science and AI jobs spread across many machines (laptops, cloud, supercomputers) and many steps. Afterward it's hard to answer "which data and settings produced this model?" Flowcept keeps that record automatically. [KNOWN: README "hard to inspect after the fact"]
-- **What goes in:** events from your code (you mark functions with a decorator, a tag above a Python function) or from tools you already use, such as PyTorch, Dask, MLflow and TensorBoard, through "adapters" that watch them without code changes. [KNOWN: README, docs/architecture.rst]
+- **What goes in:** events from your code (you mark functions with a decorator, a tag above a Python function) or from tools you already use, such as PyTorch, Dask, MLflow and TensorBoard. For some of those, like MLflow, "adapters" just watch with no code changes. PyTorch models and Dask tasks need small hooks in your code. [KNOWN: README, docs/architecture.rst]
 - **What happens:** records are buffered in memory and streamed through a message queue (Redis by default; RabbitMQ, Kafka or Mofka are options) to "Provenance Keeper" services that store them. [KNOWN: docs/architecture.rst]
 - **What comes out:** stored provenance in a JSONL file, LMDB or MongoDB, plus a web UI, reports ("workflow cards") and a query API. [KNOWN: README]
 - **Where humans act:** scientists add decorators or turn on adapters, pick a storage setup, then browse the UI or ask questions. An optional "Flowcept Agent" lets people query the records in plain language through an LLM (large language model, the kind of AI behind chatbots). [KNOWN: README]
@@ -22,7 +22,7 @@
 - **Two ways to capture:** passive adapters that watch outside services, and direct code hooks like decorators. [KNOWN: docs/architecture.rst "Capture Mechanisms"]
 - **Publish-subscribe hub:** a message queue sits between the job and storage. The job "publishes" records and keepers "subscribe" to them, so a slow database doesn't slow the science job. The docs say buffering is meant "To minimize interference with HPC applications". [KNOWN: docs/architecture.rst, quote under 25 words]
 - **Storage tiers:** JSONL for small demos, LMDB (a fast file-based key-value store) for file-only runs, and MongoDB (a document database) for querying and the UI. [KNOWN: README]
-- **Agent layer:** `src/flowcept/agents/` holds LLM chat, query tools and an MCP folder. MCP (Model Context Protocol) is a standard way for AI assistants to call tools. [KNOWN: repo tree; INFERRED: the MCP folder's purpose from its name and the README's "MCP agents" mention]
+- **Agent layer:** `src/flowcept/agents/` holds LLM chat, query tools and an MCP folder. MCP (Model Context Protocol) is a standard way for AI assistants to call tools. The README says the MCP server lets outside assistants use the same provenance tools. [KNOWN: repo tree, README "Flowcept Agent"]
 
 ## How the project is organized
 - `src/flowcept/` has `flowceptor/` (adapters, consumers, telemetry capture), `instrumentation/` (decorators and hooks), `commons/` (data access, buffers, settings), `flowcept_api/` (the controller and database API), `webservice/`, `report/` and `agents/`. `ui/` is a separate TypeScript web app built with Vite and tested with Playwright. `deployment/` holds Docker Compose files for each broker and database. `docs/`, `examples/`, `notebooks/` and `tests/` round it out. [KNOWN: repo tree]
@@ -33,7 +33,7 @@
 - Owning division or group: not stated in what I read. [UNKNOWN]
 
 ## Who uses it / why it matters
-The project says it targets ML training, agent workflows, HPC jobs and edge-to-cloud-to-HPC pipelines. [KNOWN: README] Update 2026-11-04: a [2025 conference paper](https://dl.acm.org/doi/10.1145/3731599.3767592) describes Flowcept in an INTERSECT additive-manufacturing software demonstration; the printer and sensing service were simulated. This is one documented research use, not proof of broad external adoption. [KNOWN: evidence H02 in ../docs/public-research-sources.md] For a security student, provenance is close to audit logging: a trustworthy record of who ran what on which data. That's the same idea behind forensic timelines and software supply-chain records. [INFERRED]
+The project says it targets ML training, agent workflows, HPC jobs and edge-to-cloud-to-HPC pipelines. [KNOWN: README] Update 2026-11-04: a [2025 conference paper](https://dl.acm.org/doi/10.1145/3731599.3767592) describes Flowcept in an INTERSECT additive-manufacturing software demonstration; the printer and sensing service were simulated. This is one documented research use, not proof of broad external adoption. [KNOWN: evidence H02 in ../docs/public-research-sources.md, read 2026-11-04; [ORNL's page for the paper](https://impact.ornl.gov/en/publications/ai-agents-for-enabling-autonomous-experiments-at-ornls-hpc-and-ma/) also says it used "a simulated version of the manufacturing facility"] For a security student, provenance is close to audit logging: a trustworthy record of who ran what on which data. That's the same idea behind forensic timelines and software supply-chain records. [INFERRED]
 
 ## Related projects
 - DataFed (`datafed`): same domain (both are ORNL scientific-data tools), but no public source shows them working together. No DataFed or Globus mention was found in the Flowcept repo. [UNKNOWN: map link 19]
@@ -41,7 +41,7 @@ The project says it targets ML training, agent workflows, HPC jobs and edge-to-c
 
 ## Known / Inferred / Unknown
 - KNOWN: MIT license with ORNL copyright, purpose, capture and streaming design, storage options, layout, languages, CI coverage, release history.
-- INFERRED: it doesn't schedule workflows; the MCP folder's role; the security relevance.
+- INFERRED: it doesn't schedule workflows; the security relevance.
 - UNKNOWN: owning group and outside users. The 2025 study above identifies use in its particular research demonstration; it does not establish use on every ORNL computing system.
 
 ## Sources (accessed 2026-10-24)

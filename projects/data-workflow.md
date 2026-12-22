@@ -2,10 +2,10 @@
 - Official page / Docs: https://data-workflow.readthedocs.io [KNOWN: GitHub API homepage, README badge]
 - Repo: https://github.com/neutrons/data_workflow
 - License: BSD 3-Clause, copyright 2022 Oak Ridge National Laboratory [KNOWN: LICENSE file, https://github.com/neutrons/data_workflow/blob/next/LICENSE]
-- Status: active, last push 2026-10-23, release 3.12.0 on 2026-10-19 [KNOWN: GitHub API]
+- Status: active. The last commit on the default branch (`next`) was 2026-12-04 and the newest release is 3.12.1 (2026-11-06), checked 2026-12-22 [KNOWN: git log, GitHub API]
 
 ## What it is (plain English, 2-4 sentences)
-This is the behind-the-scenes plumbing that watches every experiment at ORNL's neutron facilities and automatically kicks off data processing when a run finishes [KNOWN: README describes it as the "SNS data workflow manager and reporting app"]. It also runs the status website, WebMon, where staff and users can check what each instrument is doing and whether automatic processing ("autoreduction") worked [KNOWN: docs glossary]. The glossary says it covers both SNS (the Spallation Neutron Source) and HFIR (the High Flux Isotope Reactor) [KNOWN: docs/glossary.rst]. The production site is https://monitor.sns.gov [KNOWN: docs/developer/index.rst].
+This is the behind-the-scenes plumbing that takes experiment runs at ORNL's neutron facilities through data processing after they finish [KNOWN: README describes it as the "SNS data workflow manager and reporting app"; docs/glossary.rst]. The processing can be triggered automatically once a run's data file is ready, and each instrument's scientist sets up how it works there [KNOWN: docs/glossary.rst]. It also runs the status website, WebMon, where staff and users can check what each instrument is doing and whether automatic processing ("autoreduction") worked [KNOWN: docs glossary]. The glossary says it covers both SNS (the Spallation Neutron Source) and HFIR (the High Flux Isotope Reactor) [KNOWN: docs/glossary.rst]. The production site is https://monitor.sns.gov [KNOWN: docs/developer/index.rst].
 
 ## How it works (plain English, no jargon without definition)
 - It's built from three Django apps (Django is a popular Python web framework) deployed together with Docker Compose [KNOWN: README, developer docs].
@@ -20,7 +20,7 @@ This is the behind-the-scenes plumbing that watches every experiment at ORNL's n
 - `src/workflow_app`, `src/webmon_app` (the `reporting` module) and `src/dasmon_app` are the three apps. There are separate Dockerfiles for autoreducer, dasmon, oncat, webmon, webmonchow and workflow, plus `nginx/` (web server config), `config/`, `tests/` and `docs/` (Sphinx/ReadTheDocs, with user, developer and admin sections) [KNOWN: repo tree].
 - Build: `pyproject.toml` with pixi for environments, and Docker Compose for deployment [KNOWN: repo root].
 - Quality: CI on GitHub Actions, code coverage through Codecov, and an OpenSSF/CII Best Practices badge (project 5504) [KNOWN: README badges].
-- Releases: frequent, about every 1 to 3 months in 2026. Recent ones are 3.10.0 (2026-07-16), 3.11.0 (2026-08-04) and 3.12.0 (2026-10-19), with release candidates [KNOWN: GitHub releases API]. The repo dates from 2012-08-15 [KNOWN].
+- Releases: six in 2026 from February to November, with gaps from about two weeks to five months. Recent ones are 3.10.0 (2026-07-16), 3.11.0 (2026-08-04), 3.12.0 (2026-10-19) and 3.12.1 (2026-11-06), with release candidates [KNOWN: GitHub releases API]. The repo dates from 2012-08-15 [KNOWN].
 - Contributors: about 35 per the GitHub API, counting anonymous ones [KNOWN].
 - Org unit: the `neutrons` GitHub org, serving SNS and HFIR [KNOWN: docs]. The specific ORNL division isn't stated [UNKNOWN]. It's likely the Neutron Sciences Directorate, given what it serves [INFERRED].
 
@@ -31,9 +31,9 @@ This is the behind-the-scenes plumbing that watches every experiment at ORNL's n
 
 ## Related projects
 - Mantid, through livereduce and autoreduction [KNOWN: see above].
-- ONCat, the neutron experiment data catalog at https://oncat.ornl.gov, has its own Dockerfile here [KNOWN: glossary and Dockerfile.oncat].
+- ONCat, the neutron experiment data catalog at https://oncat.ornl.gov, receives cataloged runs from this pipeline [KNOWN: glossary]. `Dockerfile.oncat` here only builds a small stand-in ONCat server for testing, not ONCat itself [KNOWN: Dockerfile.oncat copies `tests/oncat_server.py`].
 - SNAPRed and PyRS are from the same `neutrons` org [KNOWN: catalog].
-- post_processing_agent and live_data_server are sibling repos not yet in the catalog [KNOWN: developer docs], and could be candidates for batch 3.
+- post_processing_agent and live_data_server are sibling repos [KNOWN: developer docs]. Both now have catalog rows (`post-processing-agent` and `live-data-server`).
 
 ## Known / Inferred / Unknown
 - [KNOWN] BSD-3, the three-app Django design, ActiveMQ/STOMP, PostgreSQL, serving SNS and HFIR, the monitor.sns.gov production site, frequent 2026 releases, about 35 contributors.

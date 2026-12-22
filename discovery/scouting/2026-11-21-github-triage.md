@@ -14,14 +14,14 @@ Attribution convention (RULES 13). A repo under the main `ORNL` org counts as ow
 | ebpf-communityid | eBPF Community ID Calculation | https://github.com/stefanmaerz/eBPF_communityID | GitHub (personal account), DOE CODE 45872 | same flag table; `gh api repos/stefanmaerz/eBPF_communityID` | cybersecurity, linux-infra | lead | Go Community ID flow hashing without the libpcap dependency, so host eBPF logs can be joined to network forensic logs | [KNOWN] DOE CODE 45872 research org "Oak Ridge National Laboratory (ORNL)"; README: "This is a fork of https://github.com/satta/gommunityid" | small code (22 KB), DOE CODE record |
 | pkpass | PKPass PKI password manager | https://github.com/olcf/pkpass | GitHub (olcf side org), DOE CODE 5882 | same flag table; `gh api repos/olcf/pkpass` | cybersecurity, linux-infra | deep | Encrypts each shared secret separately to every recipient's x509/PIV certificate, validates recipient certs against a CA bundle, and stores the ciphertexts in a git repo that holds the history | [KNOWN] DOE CODE 5882 research org ORNL; description: "adopted internally by the NCCS systems administration staff" | code (Python), readthedocs, CI with CodeQL, PyPI and Homebrew packages, DOE CODE record |
 | oidc-utils | OIDC Utils (PAM module and run-as-user) | https://github.com/PaNGalaxy/oidc-utils | GitHub (PaNGalaxy side org), DOE CODE 122349 | same flag table; `gh api repos/PaNGalaxy/oidc-utils` | cybersecurity, linux-infra | deep | PAM keyboard-interactive module that accepts an OIDC JWT split across several prompts (to fit PAM_MAX_RESP_SIZE), plus a setuid utility that verifies a token and switches to the token user's uid | [KNOWN] DOE CODE 122349 research org "Oak Ridge National Laboratory (ORNL), Oak Ridge, TN (United States)", DOI 10.11578/dc.20240215.1 | code (C, vendored cjwt), Dockerfiles, sshd/PAM configs, DOE CODE record |
-| s3m-cli | s3m-cli (OLCF Secure Scientific Service Mesh client) | https://github.com/olcf/s3m-cli | GitHub (olcf side org), DOE CODE 183272 | same flag table; `gh api repos/olcf/s3m-cli` | ai-agents, software-engineering, linux-infra, cybersecurity | deep | Walks a protobuf descriptor set at startup and generates CLI subcommands, MCP tools and an OpenAPI spec from every RPC, exposing only the RPCs the stored token's introspected scopes allow | [KNOWN] LICENSE-MIT "Copyright (c) 2026 UT-Battelle, LLC"; README: "programmatic access to HPC resources at the Oak Ridge Leadership Computing Facility" | code (Go, with tests), README, DOE CODE record |
+| s3m-cli | s3m-cli (OLCF Secure Scientific Service Mesh client) | https://github.com/olcf/s3m-cli | GitHub (olcf side org), DOE CODE 183272 | same flag table; `gh api repos/olcf/s3m-cli` | ai-agents, software-engineering, linux-infra, cybersecurity | deep | Walks a protobuf descriptor set at startup and generates CLI subcommands, MCP tools and an OpenAPI spec from every non-streaming RPC, normally exposing only the RPCs the stored token's introspected scopes allow (it shows every RPC if introspection fails or with `--ignore-permissions`, and the gateway does the rejecting; corrected 2026-12-22) | [KNOWN] LICENSE-MIT "Copyright (c) 2026 UT-Battelle, LLC"; README: "programmatic access to HPC resources at the Oak Ridge Leadership Computing Facility" | code (Go, with tests), README, DOE CODE record |
 | nv | nv Nessus vulnerability visualization | https://github.com/ornl-sava/nv | GitHub (ornl-sava side org), DOE CODE 2281 | same flag table; `gh api repos/ornl-sava/nv` | cybersecurity | lead | Browser treemap of Nessus scan results, with a drag-to-reorder hierarchy and histogram filters, sized and colored by CVSS, machine criticality or vulnerability count | [KNOWN] README "Copyright (c) UT-Battelle, LLC"; DOE CODE 2281 research org "Oak Ridge National Laboratory" | code (JavaScript, dormant since 2016), README, DOE CODE record |
 | presto | PRESTO privacy recommendation and security optimization | https://github.com/ORNL/PRESTO | GitHub (ORNL org), DOE CODE 156362 | same flag table; `gh api repos/ORNL/PRESTO` | cybersecurity, ai-agents | deep | Runs Bayesian optimization over privacy mechanisms and their parameters on a given dataset, and ranks the top algorithms with confidence intervals and reliability and similarity scores | [KNOWN] main ORNL org repo; package name `ornl_presto`; README DOI badge 10.11578/dc.20261015.1 (LICENSE copyright names an individual, not UT-Battelle) | code, notebooks, CI (81% coverage badge), CITATION.cff, DOE CODE record |
 | petina | PETINA privacy preservation algorithms | https://github.com/ORNL/PETINA | GitHub (ORNL org), DOE CODE 149859 | same flag table; `gh api repos/ORNL/PETINA` | cybersecurity, ai-agents | lead | General DP toolkit (Laplace, Gaussian, Renyi-Gaussian, exponential, pruning, adaptive clipping, unary encoding, Count Sketch) with federated MNIST examples using the Opacus accountant | [KNOWN] main ORNL org repo; README DOI badge 10.11578/dc.20250116.1 | code (Python), PyPI package, examples, DOE CODE record |
 | privacy-algorithms-streaming | Privacy Algorithms for Streaming Data | https://github.com/OKotevska/PrivacyAlgorithms | GitHub (personal account), DOE CODE 70226 | same flag table; `gh api repos/OKotevska/PrivacyAlgorithms` | cybersecurity | pool | Local differential privacy for chunked streams (RAPPOR with Bloom filters and memoization, Count Sketch, Johnson-Lindenstrauss, k-anonymity, l-diversity, t-closeness), shown on smart-meter data | [KNOWN] README: "Research sponsored by the Laboratory Directed Research and Development Program of Oak Ridge National Laboratory" | notebooks (Python), README, DOE CODE record (no research org) |
 | route-sanitizer | Route Sanitizer connected-vehicle de-identification | https://github.com/jmcarter9t/route-sanitizer | GitHub (personal account), DOE CODE 5339 | same flag table; `gh api repos/jmcarter9t/route-sanitizer` | cybersecurity | lead | Redacts the privacy-sensitive segments of connected-vehicle BSM trajectories (record suppression, with retained records unaltered) to meet open-data rules | [KNOWN] DOE CODE 5339 research org ORNL; description: "Route Sanitizer is ORNL's connected vehicle moving object database de-identification tool" | README only (repo 5 KB, no language detected), DOE CODE record |
 | velocity | Velocity container build manager | https://github.com/olcf/velocity | GitHub (olcf side org), DOE CODE 182523 | same flag table; `gh api repos/olcf/velocity`; docs https://olcf.github.io/velocity/ (linked from README) | linux-infra, software-engineering | lead | Templates container build scripts (VTMP plus specs.yaml) once, then renders them for several systems, distros and backends (podman, apptainer) into hash-named build directories | [KNOWN] DOE CODE 182523 research org ORNL, sponsor ASCR ACT; docs footer "© Copyright 2026, OLCF" | code (Python), docs site, PyPI and Spack packages, CI, DOE CODE record |
-| mcr-container-tools | MCR Container Tools | https://github.com/ORNL/mcr-container-tools | GitHub (ORNL org), DOE CODE 45620 | same flag table; `gh api repos/ORNL/mcr-container-tools` | linux-infra | lead | Docker image for running MATLAB Compiler Runtime binaries on CentOS 7, plus scripts that work out the shared-object dependencies MathWorks doesn't document | [KNOWN] README: "developed at Oak Ridge National Laboratory (ORNL)"; main ORNL org repo | small code (6 KB, one commit), DOE CODE record |
+| mcr-container-tools | MCR Container Tools | https://github.com/ORNL/mcr-container-tools | GitHub (ORNL org), DOE CODE 45620 | same flag table; `gh api repos/ORNL/mcr-container-tools` | linux-infra | lead | Docker image for running MATLAB Compiler Runtime binaries on CentOS 7, plus scripts that work out the shared-object dependencies MathWorks doesn't document | [KNOWN] README: "developed at Oak Ridge National Laboratory (ORNL)"; main ORNL org repo | small code (6 KB, two commits), DOE CODE record |
 | ddntool-v2 | DDNTool_v2 DDN SFA controller monitor | https://github.com/ORNL-TechInt/DDNTool_v2 | GitHub (ORNL-TechInt side org), DOE CODE 3957 | same flag table; `gh api repos/ORNL-TechInt/DDNTool_v2` | linux-infra | lead | Polls many DDN SFA disk controllers at once through DDN's client library, collates performance stats, and writes them to MySQL or InfluxDB | [KNOWN] README: "supported by the Oak Ridge Leadership Computing Facility at the Oak Ridge National Laboratory"; DOE CODE 3957 research org ORNL | code (Python, needs proprietary DDN library), README, DOE CODE record |
 
 15 candidates, 0 updates. None of the 15 had a prior catalog, lanes or leads row.
@@ -69,11 +69,11 @@ All GitHub values were fetched 2026-11-21. "Size" is the GitHub API `size` field
 ### 5. pkpass (DOE CODE 5882)
 - Problem: sysadmins on shared on-call rotations need shared secrets, and DOE's PIV rollout supplied per-person certificates and keys (DOE CODE description).
 - Mechanism: each password is encrypted once per recipient with that recipient's x509 certificate. Recipient certs come from a trusted, git-managed cert repo and are validated against a configured CA bundle. Ciphertexts live in a git "password database", which supplies history and distributed backup. Users decrypt with their PIV/smartcard. [KNOWN: README]
-- License: GitHub NOASSERTION, DOE CODE "Other"; terms not read [UNKNOWN]. Archived: false.
+- License: GPL-3.0-or-later (LICENSE.md, "Copyright (C) 2017 UT-Battelle, LLC", read 2026-12-22). GitHub shows NOASSERTION and DOE CODE says "Other". Archived: false.
 - HEAD: `eafef3886d576964dcc5f817dcf4b9027fa04173`, 2026-05-11T18:10:45Z; last push 2026-08-04. Created 2017-10-09. Size 6,844 KB. Python, 17 stars, CodeQL and unit-test CI, readthedocs, `pip install pkpass-olcf`, Homebrew tap.
 - Org unit: NCCS sysadmin staff are named as adopters [KNOWN: DOE CODE description]; NCCS as owner is [INFERRED].
 - T4: **pass, narrow**. Atlas has no secrets-management or smartcard work. Per-recipient envelope encryption with CA-validated recipients and git as the audit log is a reusable ops-security design, and eight years of maintained code are public. It's less novel than certified or Systemd_Snapshot.
-- Unknowns: the license text; how password "hierarchies" map to recipient groups; how removing a recipient triggers re-encryption or rotation.
+- Unknowns: how password "hierarchies" map to recipient groups; how removing a recipient triggers re-encryption or rotation.
 
 ### 6. oidc-utils (DOE CODE 122349)
 - Problem: SSH login and delegated command execution on servers using OIDC tokens instead of keys or passwords.
@@ -86,12 +86,12 @@ All GitHub values were fetched 2026-11-21. "Size" is the GitHub API `size` field
 
 ### 7. s3m-cli (DOE CODE 183272)
 - Problem: scripted and agent access to OLCF facility APIs (Slurm, storage) without hand-writing a client for every RPC.
-- Mechanism: at startup the CLI walks a protobuf descriptor set from olcf/s3m-apis and turns every non-streaming RPC into a subcommand with `field=value` and `@file` arguments. The same reflection serves MCP tools (stdio or HTTP) and an OpenAPI spec. Token introspection learns the project, enclave and scopes, and only RPCs the token can access are exposed. A shared-deployment mode takes per-request Authorization headers, with a token cache. [KNOWN: README, tree]
-- License: Apache-2.0 and MIT (LICENSE-MIT "Copyright (c) 2026 UT-Battelle, LLC"). Archived: false.
+- Mechanism: at startup the CLI walks a protobuf descriptor set from olcf/s3m-apis and turns every non-streaming RPC into a subcommand with `field=value` and `@file` arguments. The same reflection serves MCP tools (stdio or HTTP) and an OpenAPI spec. Token introspection learns the project, enclave and scopes, and normally only RPCs the token can access are exposed. If introspection can't reach S3M, or with `--ignore-permissions`, every RPC is shown and the gateway rejects what the token isn't authorized for (corrected 2026-12-22). A shared-deployment mode takes per-request Authorization headers, with a token cache. [KNOWN: README, tree]
+- License: Apache-2.0 or MIT, at the user's choice (LICENSE-MIT "Copyright (c) 2026 UT-Battelle, LLC"). Archived: false.
 - HEAD: `8017e712a9dc97da283e3e79b80165443f200726`, 2026-09-30T13:23:04Z ("bump version to 0.2.0"); last push 2026-10-19. Created 2026-04-10. Size 3,983 KB. Go, with paired `_test.go` files for auth, exec, server, tokencache and storage.
 - Org unit: OLCF [KNOWN: README names the S3M service at the Oak Ridge Leadership Computing Facility].
 - T4: **pass**. Atlas has MCP only as an agent folder inside flowcept. Descriptor-driven generation of CLI, MCP and OpenAPI surfaces, with scope-filtered tool exposure, is unusual and directly useful for agent security and SWE. The Go code is well tested and can be read offline. Exercising it against the live service needs a facility token and is out of bounds.
-- Unknowns: whether the scope filter is enforced client-side only (server enforcement not visible); how tool descriptions for agents are derived from proto comments; the release status of OIDC login ("coming soon").
+- Unknowns: how the gateway enforces scopes (the README says it rejects unauthorized calls, but that code isn't in this repo); how tool descriptions for agents are derived from proto comments; the release status of OIDC login ("coming soon").
 
 ### 8. nv (DOE CODE 2281)
 - Problem: making sense of large Nessus scan outputs across a network.
@@ -122,7 +122,7 @@ All GitHub values were fetched 2026-11-21. "Size" is the GitHub API `size` field
 
 ### 11. privacy-algorithms-streaming (DOE CODE 70226)
 - Problem: local DP for data arriving in chunks, such as smart-meter readings.
-- Mechanism: a notebook collection of RAPPOR variants, sketch and JL methods, distribution-based perturbation and k-anonymity family methods, evaluated by relative error and privacy spending. [KNOWN: README]
+- Mechanism: a notebook collection of RAPPOR variants, sketch and JL methods, distribution-based perturbation and k-anonymity family methods, evaluated by relative error and privacy spending. [KNOWN: README for the methods, DOE CODE 70226 description for the evaluation]
 - License: MIT. Archived: false.
 - HEAD: `10ad09bc816fd7005129ed049b2013fd539c80de`, 2024-03-17T01:03:31Z. Size 88,513 KB. Jupyter Notebook. It's a personal account, credited through the README's ORNL LDRD acknowledgement.
 - Org unit: UNKNOWN.
@@ -131,39 +131,39 @@ All GitHub values were fetched 2026-11-21. "Size" is the GitHub API `size` field
 
 ### 12. route-sanitizer (DOE CODE 5339)
 - Problem: publishing connected-vehicle trajectory databases without exposing sensitive locations.
-- Mechanism: suppressing segments that look private, without altering kept records (DOE CODE description). The algorithm itself isn't in the repo. [KNOWN: README, repo size]
+- Mechanism: suppressing segments that look private, without altering kept records (DOE CODE description). The algorithm itself isn't in the repo. [KNOWN: DOE CODE 5339 description; tree listing, 2026-12-22: only LICENSE and README.md]
 - License: Apache-2.0. Archived: false.
-- HEAD: `42938046883af25a9abbc850a11ed159bcf6f3e5`, 2017-04-07T14:31:00Z. Size 5 KB, no language detected, and the README is the only substantive content [INFERRED from size and language; tree not listed].
+- HEAD: `42938046883af25a9abbc850a11ed159bcf6f3e5`, 2017-04-07T14:31:00Z. Size 5 KB, no language detected, and the README is the only substantive content [KNOWN: tree listing, 2026-12-22].
 - Org unit: UNKNOWN. The README calls it a USDOT JPO connected-vehicle data project.
 - T4: **fail**. There's no public code to take apart.
-- Unknowns: where the code lives (a USDOT JPO repository is plausible [INFERRED], not searched); a paper describing the "custom techniques"; whether the tree has more than the README.
+- Unknowns: where the code lives (a USDOT JPO repository is plausible [INFERRED], not searched); a paper describing the "custom techniques".
 
 ### 13. velocity (DOE CODE 182523)
 - Problem: maintaining container build scripts across many systems, distros and backends without copying and editing each script.
-- Mechanism: VTMP templates plus specs.yaml. After selecting and ordering the images, it creates `<name>-<version>-<hash>` build directories and copies files. It renders the template to `script`, prepends any prolog to make `build`, runs it and writes `log`, then produces a `.sif` named by the hash. [KNOWN: docs build page] How images are selected and ordered isn't described on that page [KNOWN absence].
+- Mechanism: VTMP templates plus specs.yaml. After selecting and ordering the images, it creates `<name>-<version>-<hash>` build directories and copies files. It renders the template to `script`, prepends any prolog to make `build`, runs it and writes `log`, then produces a `.sif` named by the hash. [KNOWN: docs build page] We looked for how images are selected and ordered and did not find it on that page [UNKNOWN from the docs]. The code answers part of it: `src/velocity/_graph.py` at the HEAD below holds a dependency graph with version constraints and a `solve_build` step [KNOWN: file read 2026-12-22].
 - License: MIT. Archived: false.
 - HEAD (default branch `develop`): `9adba4307bf3434d7e8dc68a21eae918aeddada3`, 2026-09-29T12:39:20Z ("Moved to hatchling."). Created 2024-08-16. Size 3,207 KB. Python, PyPI `olcf-velocity`, Spack `py-olcf-velocity`, four CI workflows.
 - Org unit: OLCF [KNOWN: docs footer "© Copyright 2026, OLCF"].
-- T4: **fail for now**. Two fetches didn't show anything unusual beyond templated multi-backend builds. It's close to the existing gitlab-executor-podman lead and to catalog smithy. Re-test if the selection logic turns out to be constraint solving.
-- Unknowns: the dependency selection and ordering algorithm; whether the hash is a cache key that skips rebuilds; how backend differences are abstracted.
+- T4: **fail for now**. Two fetches didn't show anything unusual beyond templated multi-backend builds. It's close to the existing gitlab-executor-podman lead and to catalog smithy. Re-test if the selection logic turns out to be constraint solving. (It is; the later re-test is in the velocity row of [leads.csv](../leads.csv), which keeps it at tier lead.)
+- Unknowns: whether the hash is a cache key that skips rebuilds; how backend differences are abstracted.
 
 ### 14. mcr-container-tools (DOE CODE 45620)
 - Problem: the MATLAB Runtime's Linux shared-library dependencies are undocumented, so containers break across MCR versions.
-- Mechanism: a CentOS 7 Docker image for R2016a MCR, plus `util` scripts that work out shared-object dependencies so the image can be rebuilt for other versions. [KNOWN: README]
+- Mechanism: a CentOS 7 Docker image for R2016a MCR, plus `util` scripts that work out shared-object dependencies so the image can be rebuilt for other versions. `util/discoverDeps.sh` does this statically, by reading each binary's needed libraries with `readelf -d`. [KNOWN: README; script read 2026-12-22]
 - License: MIT. Archived: false.
 - HEAD: `03ccf6dd5542e603dda86ca70e7b96a785adbde8`, 2018-04-20T15:42:51Z ("initial commit"). Size 6 KB. Shell.
 - Org unit: UNKNOWN.
 - T4: **fail**. It's small and old, and ldd-style dependency discovery is common.
-- Unknowns: the dependency-discovery method (static ldd versus runtime tracing); whether newer MCR versions were ever supported; which ORNL project used it.
+- Unknowns: whether newer MCR versions were ever supported; which ORNL project used it.
 
 ### 15. ddntool-v2 (DOE CODE 3957)
 - Problem: the vendor's monitoring didn't scale to all controllers behind OLCF's Atlas 1 and 2 file systems (DOE CODE description).
-- Mechanism: one process polls many DDN SFA controllers through DDN's client library, collates stats and writes them to MySQL or InfluxDB. [KNOWN: README]
+- Mechanism: the tool monitors many DDN SFA controllers at the same time through DDN's client library, collates stats and writes them to MySQL or InfluxDB. [KNOWN: README] It starts a separate process for each controller. [KNOWN: `src/DDNTool.py`, read 2026-12-22; an earlier version of this line said one process polls them all]
 - License: "UT-Battelle Permissive Open Source License" per README (GitHub NOASSERTION). Archived: false.
 - HEAD: `7cb5d7f795741c8114693f941a375bbc96833ea3`, 2018-08-17T14:52:08Z. Created 2013-04-26. Size 280 KB. Python.
-- Org unit: OLCF [KNOWN: README credit to the Oak Ridge Leadership Computing Facility].
+- Org unit: OLCF [INFERRED: the README says the work was supported by the Oak Ridge Leadership Computing Facility, not that OLCF owns it].
 - T4: **fail**. It's a straightforward poller that depends on a proprietary library, so it can't be run or meaningfully taken apart for cyber or SWE.
-- Unknowns: the sampling design (how polling of many controllers is parallelized); the successor tool after Atlas retired; the license text (License.pdf not read).
+- Unknowns: the successor tool after Atlas retired; the license text (License.pdf not read).
 
 ## Empty or failed searches (for verification/not-found.md)
 
@@ -172,7 +172,7 @@ All GitHub values were fetched 2026-11-21. "Size" is the GitHub API `size` field
 | 2026-11-21 | systemd-snapshot | LICENSE file in default-branch tree (`gh api repos/ORNL/Systemd_Snapshot/git/trees/1772980a...?recursive=1`) | GitHub API | No LICENSE file; GitHub license null. DOE CODE 126373 states GPL-3.0. Conflict unresolved |
 | 2026-11-21 | route-sanitizer | source code in https://github.com/jmcarter9t/route-sanitizer | GitHub API (`repos/...`, README) | Repo is 5 KB, with no detected language and only a README; the algorithm code isn't public there. No other location searched |
 | 2026-11-21 | velocity | image selection and ordering logic on https://olcf.github.io/velocity/reference/build.html | WebFetch | The page states selection and ordering happen before Setup but doesn't describe them |
-| 2026-11-21 | pkpass | license terms (GitHub NOASSERTION, DOE CODE "Other") | GitHub API repo metadata | LICENSE text not fetched, to stay near the bound; terms UNKNOWN |
+| 2026-11-21 | pkpass | license terms (GitHub NOASSERTION, DOE CODE "Other") | GitHub API repo metadata | LICENSE text not fetched that day, to stay near the bound. Read on 2026-12-22: GPL-3.0-or-later |
 | 2026-11-21 | (5 records) research org in DOE CODE snapshot | `research_organizations` for 126373, 183272, 156362, 149859, 70226 | local snapshot doecode-2026-11-11.json | Empty, `affiliation: unverified_search_hit`. Attribution rests on repo-side evidence instead |
 | 2026-11-21 | presto | UT-Battelle copyright line | `gh api repos/ORNL/PRESTO/contents/LICENSE` | LICENSE copyright names an individual author, not UT-Battelle; ORNL attribution rests on the main ORNL org and the `ornl_presto` package |
 

@@ -40,7 +40,7 @@ Each tool's inputs and outputs are KNOWN from its brief. Arranging them as one S
 | 2022-05-09 | pcapmunger released from ORCA's training pipeline | GitHub API | KNOWN |
 
 ## What the outside tells us
-1. **DHS S&T was the steady customer.** The Stucco report was written for DHS S&T's Cyber Security Division; Akatosh went through DHS S&T's Transition to Practice; a DHS archive page lists STUCCO. [KNOWN: Stucco report, Akatosh brief; DHS page from search result]
+1. **DHS S&T was the steady customer.** The Stucco report was written for DHS S&T's Cyber Security Division; Akatosh went through DHS S&T's Transition to Practice; a DHS archive page lists STUCCO. [KNOWN: Stucco report, Akatosh brief; https://www.dhs.gov/archive/science-and-technology/anms]
 2. **The team's code moved homes.** `ornl-situ` points to `ornl-sava`, which holds the stream libraries and NV. [KNOWN: GitHub API]
 3. **Why it stopped is not public.** Possible reasons include funding ending, the work moving to non-public projects, or staff moving on. [UNKNOWN; listed as possibilities, not findings]
 4. **Licensing took over.** Situ and Heartbeat were licensed to a company (atlas dossier on AI security), and later tools (AMIGO, Cyber Grid Guard, AVUD) went the same way. [KNOWN per source; INFERRED: the trend]

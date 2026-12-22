@@ -8,7 +8,7 @@
 - The money comes from several places. EERE, mostly its Building Technologies Office, is the biggest, and the Office of Electricity shows up too. The 2021 "Model America" dataset of every US building also lists NNSA's nonproliferation R&D office and the Office of Science. [KNOWN: OSTI sponsor fields] Newer 2025 Model America outputs are funded by BER's earth systems program. [KNOWN] Read: it started as a buildings tool and is drifting toward climate and grid uses. [INFERRED, medium]
 - The 2026 AutoBEM framework paper (OSTI 3740812) only lists "USDOE". [KNOWN]
 - No Wayback check this round. The archive's API kept failing. [UNKNOWN]
-- Source: OSTI API (osti.gov/api/v1), ORNL-filtered by research_org. Word searches can pull namesakes, so counts are rough. No public code exists, so there are no commit or build-target signals. [KNOWN scope limit]
+- Source: OSTI API (osti.gov/api/v1), ORNL-filtered by research_org. Word searches can pull namesakes, so counts are rough. We found no public code, so there are no commit or build-target signals. [UNKNOWN: whether any exists]
 
 ### Signal ledger
 | Signal | Value | Source | Tag |

@@ -5,7 +5,7 @@
 Scope: the three grid deep-dive tools. Question: does their activity line up with a program start, end, handoff or funding change? Sources are public git history (subject lines and dates only), GitHub tags, OSTI and DOE CODE records via the OSTI API, repo READMEs, and the public ECP site. Commit counts are from signals/gridkit.md and signals/exago.md (both swept) plus a fresh ReSolve clone.
 
 ### Outside milestones
-- The Exascale Computing Project (ECP) "ran from 2016–2024". [KNOWN: https://www.exascaleproject.org/] ExaSGD, its power-grid application, shows up in ORNL-tagged OSTI records from 2020 to 2024 (for example 1738891, 2020-03-25; 2441467, 2024-05-29, which lists ECP as a sponsor). [KNOWN: OSTI API] ExaGO is ExaSGD's grid optimization code. [INFERRED, medium: OSTI hits for "ExaGO" and "ExaSGD" are largely the same records]
+- The Exascale Computing Project (ECP) "ran from 2016–2024". [KNOWN: https://www.exascaleproject.org/] ExaSGD, its power-grid application, shows up in ORNL-tagged OSTI records from 2020 to 2024 (for example 1738891, 2020-03-25; 2441467, 2024-05-29, which lists ECP as a sponsor). [KNOWN: OSTI API] ExaGO was "originally developed as a part of ExaSGD project". [KNOWN: [ExaGO README](https://github.com/ORNL/ExaGO), Acknowledgement]
 - ReSolve's README says its development "was supported by the Exascale Computing Project (ECP)". [KNOWN: github.com/ORNL/ReSolve README, Support section]
 - OSTI 3385022, "Execution Plan for 'Next Generation Grid Simulations' Project", dated 2025-04-01, ORNL research org, sponsor Office of Science ASCR (its computing research program). Its abstract proposes large-scale dynamic grid simulations with many inverter-based resources (solar, wind and batteries tied in through power electronics) and says it builds on SciDAC institutes. [KNOWN: OSTI API 3385022] It does not name GridKit or ReSolve. [KNOWN: abstract read]
 - ExaGO moved from PNNL to ORNL: the ORNL repo was created 2026-01-08 and pnnl/ExaGO is archived. [KNOWN: signals/exago.md, GitHub API]
@@ -19,7 +19,7 @@ Scope: the three grid deep-dive tools. Question: does their activity line up wit
 | ExaGO | 2019-04-26 | 2019 280, 2020 265, 2021 375, 2022 185, 2023 205, 2024 33, 2025 9, 2026 255 | kpp2 2023-08-17, v2.0.0 2026-05-21, v2.1.0 2026-10-08 |
 [KNOWN: git log and git tag on public clones]
 
-Monthly detail: GridKit's climb starts around Dec 2024 (10) and Jan to Feb 2025 (17, 26), then peaks in Apr to May 2025 (42, 105), the same weeks as its v0.1.0 tag and right after the 3385022 execution plan date. ExaGO's 2026 work ramps Feb to Apr (37, 49, 53) right after the ORNL repo appeared. ExaGO's last busy stretch before that was Sep to Nov 2023 (18, 32, 54 across all branches; 9, 8, 14 on the default branch), a few months after its kpp2 tag. [KNOWN: git log by month]
+Monthly detail: GridKit's climb starts around Dec 2024 (10) and Jan to Feb 2025 (17, 26), then peaks in Apr to May 2025 (42, 105), counting all branches (the default branch alone shows 8, then 8 and 2, then 9 and 16), the same weeks as its v0.1.0 tag and right after the 3385022 execution plan date. ExaGO's 2026 work ramps Feb to Apr (37, 49, 53) right after the ORNL repo appeared. ExaGO's last busy stretch before that was Sep to Nov 2023 (18, 32, 54 across all branches; 9, 8, 14 on the default branch), a few months after its kpp2 tag. [KNOWN: git log by month]
 
 ### Software records and who pays
 - GridKit: DOE CODE code-152622 (2025-03-14), sponsor just "USDOE". [KNOWN: OSTI API]

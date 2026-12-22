@@ -4,12 +4,12 @@ Conservative by rule: authorship proves participation, not ownership or leadersh
 ## Who appears where
 | Person (as credited) | DOE CODE code-134699 developer | ACM 2024 paper author (OSTI 2478356) | LDRD 11049 team line (OSTI 3025007 p. 13) | Other public credit |
 |---|---|---|---|---|
-| Credited developer A | yes | yes (first listed) | yes (first listed) | no |
-| Credited developer B | yes | yes | yes | no |
-| Credited developer C | yes | yes | yes | author of the last commit, 2025-08-26 |
-| an individual developer (named in the LICENSE) | yes | yes | no | LICENSE copyright holder "2024 an individual developer (named in the LICENSE)" |
-| Credited developer E | yes | yes | no | no |
-| Credited developer F | yes | yes | no | no |
+| Credited developer A | yes | yes (first listed) | yes (first listed) | README contacts, `pyproject.toml` author |
+| Credited developer B | yes | yes | yes | README contacts, `pyproject.toml` author |
+| Credited developer C | yes | yes | yes | author of the last commit, 2025-08-26; README contacts, `pyproject.toml` author |
+| an individual developer (named in the LICENSE) | yes | yes | no | LICENSE copyright holder "2024 an individual developer (named in the LICENSE)"; README contacts, `pyproject.toml` author |
+| Credited developer E | yes | yes | no | README contacts, `pyproject.toml` author |
+| Credited developer F | yes | yes | no | README contacts, `pyproject.toml` author |
 | Paper co-author G | no | yes | no | no |
 | Paper co-author H | no | yes | no | no |
 

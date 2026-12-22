@@ -1,12 +1,13 @@
 Short brief, public code. Independent research, not affiliated with ORNL. People by role only. Last checked: 2026-11-21.
+Second fact-check: 2026-12-22. License corrected: the source files are marked Apache-2.0. Authorship corrected too; the tool description held up.
 
 # Systemd Snapshot
 
 - Repo: https://github.com/ORNL/Systemd_Snapshot [1]
-- License: UNKNOWN. The repo has no LICENSE file and GitHub reports none. [KNOWN: GitHub contents API, 1] Without a license, reuse rights are not granted by default. [INFERRED: general copyright rule]
-- Status: quiet: 3 commits, 2025-03-04 to 2025-08-25, one author name. [KNOWN: GitHub API]
+- License: Apache-2.0, stated in the header of 12 of the 13 Python files (all but `unit_tests/graph_test.py`). [KNOWN: file headers, 1, read 2026-12-22] There is no LICENSE file, so GitHub reports none. [KNOWN: GitHub API, 1]
+- Status: quiet: 3 commits, 2025-03-04 to 2025-08-25, one author name in git, two in the file headers (checked 2026-12-22). [KNOWN: GitHub API, 1]
 - ORNL relationship (RULES 13): KNOWN: the repo is in the main ORNL GitHub org (counts under RULES 13).
-- Years visible in public sources: 2024 (repo created) to 2025
+- Years visible in public sources: 2023 (file header date) to 2025
 
 ## Walkthrough (plain language)
 - **What it is:** A Linux forensics helper that reads every systemd unit file on a disk image or mounted file system and maps what starts what. [KNOWN: README, 1]
@@ -17,31 +18,31 @@ Short brief, public code. Independent research, not affiliated with ORNL. People
 - **Where humans act:** The analyst picks the start unit, reads the graph and compares snapshots. [KNOWN]
 - **What it is not:** Not a live monitoring agent and not a malware detector by itself. [INFERRED from README scope]
 - **Example:** Snapshot a clean server image, snapshot it again after an incident, run `diff`, and spot a new service wired into `multi-user.target`. (Illustrative. Persistence through systemd units is a well-known attacker technique.)
-- **Unknown:** Which ORNL project it came from, and why there is no license.
+- **Unknown:** Which ORNL project it came from.
 
 ## How it works
 1. `-a master -p /mnt/image` builds the master struct. [KNOWN: README]
 2. `-a deps` builds the dependency map and `-a graph` writes the graph. [KNOWN: README]
 3. `-a diff` compares two snapshots. [KNOWN: README]
-4. Pure Python, with tests in `unit_tests/`. [KNOWN: repo tree]
+4. All Python, with tests in `unit_tests/`. [KNOWN: repo tree] It also calls the system tools `objdump` and `strings` to list the libraries and text inside executables. [KNOWN: `systemd_mapping.py`] Graphing needs py4cytoscape and Cytoscape. [KNOWN: README]
 
 ## Outside-in signals
-- One author name across 3 commits points to a one-person tool released as-is. [INFERRED]
-- The missing license is a real gap for reuse. Asking upstream counts as outreach and needs Cayden's OK first (AGENTS.md).
+- Three commits from one git name, with two authors in the file headers, point to a very small team releasing finished work. [INFERRED]
+- GitHub's license field missed the Apache-2.0 headers, so check source files before calling a repo unlicensed.
 
 ## What stands out (interpretation)
-Probably the best ORNL repo for a Linux-minded cyber student to read and run this week: small, pure Python, and about a real forensics problem (boot persistence).
+Probably the best ORNL repo for a Linux-minded cyber student to read and run this week: small, all Python, and about a real forensics problem (boot persistence).
 
 ## Related
 - [Akatosh](../../../projects/akatosh.md): the same before-and-after snapshot idea, for whole hosts. [INFERRED: same idea, no code tie]
 
 ## Known / Inferred / Unknown
-- KNOWN: What it does, inputs and outputs, commit history.
+- KNOWN: What it does, inputs and outputs, commit history, license, forensic baseline comparison as a listed use.
 - INFERRED: Its use for spotting persistence.
-- UNKNOWN: Source project, license intent, users.
+- UNKNOWN: Source project, users.
 
 ## Sources (accessed 2026-11-21 unless noted)
 1. https://github.com/ORNL/Systemd_Snapshot (GitHub repo, README and API); supports: everything above
 
 ## Verification
-Sweep 1 done on 2026-11-21: each load-bearing source above was fetched that day unless it is marked as seen in a search result. Sweep 2 (an independent re-read) has not been done, so this brief is not yet promoted to `discovery/catalog.csv`. See the [cyber atlas verification notes](../verification.md).
+Sweep 1 done on 2026-11-21: each load-bearing source above was fetched that day unless it is marked as seen in a search result. Sweep 2 (an independent re-read) was done on 2026-12-22; the line at the top says what could not be reopened. This project is listed in [cyber-catalog.csv](../cyber-catalog.csv). See the [cyber atlas verification notes](../verification.md).

@@ -14,7 +14,7 @@ Projects: 74 cataloged, 63 full briefs plus 7 short briefs linked (all 70 verifi
 - [Flowcept](projects/flowcept.md): records what happened during AI and science workflow runs (provenance), MIT licensed. Batch 06. Verified (two sweeps done 2026-10-24; DataFed tie set back to unknown 2026-10-29 to match the map, re-checked 2026-11-02). [Signals](signals/flowcept.md).
 - [Vivaldi](projects/vivaldi.md): machine learning that estimates building heights. Stale. Group B. Verified, two sweeps (2026-10-29: one person under two author names; its DOE CODE record names only a developer affiliation, the ORNL tie rests on the GitHub home and copyright line).
 - [Mind the Gap](projects/mind-the-gap.md): finds areas missing from building-footprint datasets; paid for by the National Geospatial-Intelligence Agency, per its software record. Group A (new template). Verified (two sweeps, 2026-10-24).
-- [ChatHPC](projects/chathpc.md): small HPC coding assistants made by LoRA fine-tuning Code Llama 7B on curated expert examples, with a reproducible SC25 Kokkos artifact. Note: its training-time evaluation reuses the training file. Batch 13. Verified (two sweeps, 2026-11-11). [Signals](signals/chathpc.md).
+- [ChatHPC](projects/chathpc.md): small HPC coding assistants made by LoRA fine-tuning Code Llama 7B on curated expert examples, with a public, scripted SC25 Kokkos artifact. Note: its training-time evaluation reuses the training file. Batch 13. Verified (two sweeps, 2026-11-11). [Signals](signals/chathpc.md).
 - [MATEY](projects/matey.md): transformer foundation models for physical fields that refine tokens where variance is high, scaled to 32,768 GPUs on Frontier (paper). Seeded from an outside MIT project. Batch 13. Verified (two sweeps, 2026-11-11). [Signals](signals/matey.md).
 
 ## HPC
@@ -82,15 +82,15 @@ Projects: 74 cataloged, 63 full briefs plus 7 short briefs linked (all 70 verifi
 - [XACC](projects/xacc.md): framework for programming quantum computers and simulators from C++ or Python; UT-Battelle copyright plus DOE CODE code-5041 (ORNL tie CORROBORATED); EPL-1.0 or EDL-1.0. Batch 07-08. Status unknown (last default-branch commit 2023-08-01); no successor named in public sources. Verified (two sweeps, 2026-10-24). [Signals](signals/xacc.md).
 
 ## Cyber
-See also the [ORNL cyber atlas](atlas/cyber/README.md): 35 projects by lane, including 24 not yet in the catalog (one fact-check sweep so far, listed in [atlas/cyber/cyber-catalog.csv](atlas/cyber/cyber-catalog.csv)).
-Outside ORNL: the [Y-12 atlas](atlas/y12/README.md) maps the public cyber and software work of the Y-12 National Security Complex (an NNSA plant run by Consolidated Nuclear Security, not part of ORNL): 13 briefs, 2 deep dives, signals and a student [learn-and-build page](atlas/y12/learn-and-build.md). One fact-check sweep so far; rows in [atlas/y12/y12-catalog.csv](atlas/y12/y12-catalog.csv).
-- [Cyberwheel](projects/cyberwheel.md): a reinforcement-learning simulator for training AI agents that defend networks. Verified (two sweeps; second sweep 2026-10-29), borderline active (whether it's still developed is unverifiable).
+See also the [ORNL cyber atlas](atlas/cyber/README.md): 35 projects by lane, including 24 with their own list (both fact-check sweeps done 2026-12-22; see [atlas/cyber/cyber-catalog.csv](atlas/cyber/cyber-catalog.csv)).
+Outside ORNL: the [Y-12 atlas](https://github.com/zaxpointx/national-labs-atlas/blob/main/y12/README.md) maps the public cyber and software work of the Y-12 National Security Complex (an NNSA plant run by Consolidated Nuclear Security, not part of ORNL): 13 briefs, 2 deep dives, signals and a student [learn-and-build page](https://github.com/zaxpointx/national-labs-atlas/blob/main/y12/learn-and-build.md). One fact-check sweep so far; rows in [Y-12 catalog](https://github.com/zaxpointx/national-labs-atlas/blob/main/y12/y12-catalog.csv).
+- [Cyberwheel](projects/cyberwheel.md): a reinforcement-learning simulator for training AI agents that defend networks. Verified (two sweeps; second sweep 2026-10-29), quiet since 2025-08-26 (whether it's still developed is unverifiable).
 - [TASQC](projects/tasqc.md): uses quantum correlations to authenticate grid timing signals. Group B. Verified, two sweeps (2026-10-29).
 - [Akatosh](projects/akatosh.md): pairs intrusion-detection alerts with automated forensic checks to cut false alarms. Short brief (group C), no public code. Verified, two sweeps (2026-10-29).
 - [CAN-D](projects/can-d.md): works out what the signals in raw vehicle CAN bus logs mean. Short brief (group C), no public code. Verified, two sweeps (2026-10-29).
 - [Time-Based CAN IDS Benchmark](projects/can-time-ids-benchmark.md): ORNL code comparing four timing-based detectors for attacks on a car network. Promoted from leads 2026-11-15; [deep dive](deep-dives/can-time-ids/reconstruction.md) and [lab run](atlas/labs/can-time-ids-road/README.md) reproduced its results and measured its masquerade blind spot. Refereed once (2026-11-15).
 - [Signal Clustering Similarity CAN Masquerade Detector](projects/can-signal-clustering-masquerade.md): flags masquerade attacks by comparing how a capture's signals cluster against benign drives. Short brief (RULES 21), closed ORNL code.
-- [Online CAN Masquerade IDS Benchmark](projects/can-online-ids-benchmark.md): ORNL code comparing four sliding-window masquerade detectors on ROAD. Added 2026-11-21 from DOE CODE 141444; [reconstruction](deep-dives/can-online-benchmark/reconstruction.md) and [lab](atlas/labs/can-online-benchmark-road/README.md): Table 2 reproduces exactly, and clean driving scores about the same. Promoted from leads 2026-11-15; [artifact study](deep-dives/can-signal-clustering/artifact-study.md) and [independent rebuild](atlas/labs/can-signal-clustering-rebuild/README.md), which did not reproduce the paper on ROAD. Refereed once (2026-11-15).
+- [Online CAN Masquerade IDS Benchmark](projects/can-online-ids-benchmark.md): ORNL code comparing four sliding-window masquerade detectors on ROAD. Added 2026-11-21 from DOE CODE 141444; [reconstruction](deep-dives/can-online-benchmark/reconstruction.md) and [lab](atlas/labs/can-online-benchmark-road/README.md): the clustering detector's published numbers reproduce exactly, and for four of five attack types they fall inside the range that attack-free driving gets. Promoted from leads 2026-11-15; [artifact study](deep-dives/can-signal-clustering/artifact-study.md) and [independent rebuild](atlas/labs/can-signal-clustering-rebuild/README.md), which did not reproduce the paper on ROAD. Refereed once (2026-11-15).
 - Cincinnatus: flags changes in binary data that may mean a breach or fraud. OSTI-only stub.
 - [Heartbeat Malware Detection](projects/heartbeat-malware.md): spots operating-system tampering from a computer's power draw during a timed test routine, a side channel that signature tools don't watch. Short brief (group C), no public code. Verified, two sweeps (2026-10-29).
 - CPAD: spots attacks by learning the physical relationships in sensor data. OSTI-only stub.
@@ -124,7 +124,7 @@ Older briefs (written before the template) gain the ten-question section when ne
 
 ## Focus lanes and the atlas lab layer
 - [discovery/lanes.csv](discovery/lanes.csv) (2026-11-11): every catalog project tagged by lane (cybersecurity, software engineering, AI/agents, Linux/infra) and tier (6 deep, 20 lead, 48 pool). The audit keeps it in step with the catalog.
-- [atlas/](atlas/README.md): the former ornl-atlas repository, merged 2026-11-11. It holds the [operating-model guide](atlas/guide/README.md), a [JSON registry](atlas/registry/README.md) with verified, lead and blocked states, an [agent entry point](atlas/guide/agent-entrypoint.md) and the [labs](atlas/labs/), including the [Flowcept failure study](atlas/labs/flowcept-failure-study/README.md), the first experiment here to run ORNL software.
+- [atlas/](atlas/README.md): the former ornl-atlas repository, merged 2026-11-11. It holds the [operating-model guide](atlas/guide/README.md), a [JSON registry](atlas/registry/README.md) with verified, lead and blocked states, an [agent entry point](atlas/guide/agent-entrypoint.md) and the [labs](atlas/labs), including the [Flowcept failure study](atlas/labs/flowcept-failure-study/README.md), the first experiment here to run ORNL software.
 
 ## Engineering patterns
 - [Engineering patterns in ORNL's public code](lessons/engineering-patterns.md) (2026-11-11): 16 reusable design moves, each tied to pinned code lines with tagged reasons and pitfalls, plus a "what are you building" lookup table for people and coding agents. It complements [How ORNL works](lessons/how-ornl-works.md), which covers the organization rather than the code.
@@ -160,9 +160,9 @@ These failed the scope rule (no primary source names ORNL) and live in [connecti
 - [verification/log.md](verification/log.md): source checks
 - [connections/map.md](connections/map.md): how projects relate
 - [verification/not-found.md](verification/not-found.md): searches that came up empty
-- [deep-dives/](deep-dives/): full project reconstructions
-- [signals/](signals/): outside-in signals per project (RULES.md items 15-16)
-- [batches/](batches/): per-batch summaries
+- [deep-dives/](deep-dives): full project reconstructions
+- [signals/](signals): outside-in signals per project (RULES.md items 15-16)
+- [batches/](batches): per-batch summaries
 
 Last updated: 2026-11-11. The catalog currently contains 74 projects, 72 verified briefs (including 2 OSTI-only drafts), 45 signals files, and 2 OSTI-only stubs without briefs (Cincinnatus, CPAD). See [the Book Plan](docs/book-plan.md) for the canonical manuscript structure and [the publication workflow](docs/publication-workflow.md) for edition status.
 

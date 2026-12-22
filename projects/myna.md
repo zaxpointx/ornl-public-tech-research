@@ -2,7 +2,7 @@
 - Official page / Docs: https://ornl-mdf.github.io/Myna/ [KNOWN: GitHub API homepage]. The README shows the text ornl-mdf.github.io/myna-docs/ but its link goes to /Myna/, and a separate getting-started link uses the myna-docs address; that address returned 404 on 2026-10-29, so /Myna/ is the working docs site. [KNOWN: README lines 9 and 30; HTTP check] (corrected in a fact-check pass, 2026-10-29)
 - Repo: https://github.com/ORNL-MDF/Myna
 - License: BSD 3-Clause, copyright 2024 Oak Ridge National Laboratory [KNOWN: LICENSE.md, https://github.com/ORNL-MDF/Myna/blob/main/LICENSE.md]
-- Status: active, last push 2026-10-13 [KNOWN: GitHub API]. The README warns that ongoing development may change directory layouts and outputs [KNOWN].
+- Status: active, last commit and push 2026-12-09 [KNOWN: git log and GitHub API, checked 2026-12-22]. The README warns that ongoing development may change directory layouts and outputs [KNOWN].
 
 ## What it is (plain English, 2-4 sentences)
 Myna is a Python tool that connects real 3D-printing build records to computer simulations of that print [KNOWN: README, ARCHITECTURE.md]. It targets metal "powder bed fusion" printing, where a laser melts thin layers of metal powder one at a time [KNOWN: paper title in CITATION.bib names powder bed fusion; process description is general background]. Myna reads what actually happened during a build from a database and automatically sets up and runs a chain of simulations, for example temperature, then melt pool shape, then the metal's microscopic grain structure. The goal is "digital twins", virtual copies of a real printed part [KNOWN: paper title "...for digital twin applications"].
@@ -16,15 +16,15 @@ Myna is a Python tool that connects real 3D-printing build records to computer s
 ## How the project is organized (repo structure, languages, build, maintainers/org unit, release cadence)
 - Languages: about 99% Python [KNOWN: GitHub languages API]. Requires Python 3.10 or newer [KNOWN: README]. The 1.1.0 changelog mentions a 3.9 baseline, so the minimum version has moved up since [KNOWN: CHANGELOG].
 - `src/myna/` has `core` (workflow engine, components, file types, metadata), `application` (tool wrappers), `database` (database readers), `cli` and packaged material data. The repo also has `tests/` (pytest), `examples/cases/` (about 20 runnable cases such as melt_pool_geometry_part and microstructure_region), `examples/databases/` and `docs/` (MkDocs) [KNOWN: repo tree, ARCHITECTURE.md].
-- Build: `pyproject.toml` plus a `uv.lock` lockfile, using uv (a fast Python package manager) or pip. It isn't on PyPI yet [KNOWN: README].
+- Build: `pyproject.toml` plus a `uv.lock` lockfile, using uv (a fast Python package manager) or pip. It isn't on PyPI yet [KNOWN: README]. PyPI does list a `myna` 0.1 with a blank description, so don't assume it is this tool [KNOWN: https://pypi.org/project/myna/, checked 2026-12-22].
 - Releases: 1.0.0 (2024-08-19) and 1.1.0 (2025-04-09) [KNOWN: GitHub releases API]. The repo was created 2024-02-23 [KNOWN].
-- Contributors: about 9 per the GitHub API, counting anonymous ones [KNOWN]. The paper has seven authors [KNOWN: CITATION.bib].
+- Contributors: 10 per the GitHub API, counting anonymous ones [KNOWN: checked 2026-12-22]. The paper has seven authors [KNOWN: CITATION.bib].
 - Paper: "Myna: Connecting powder bed fusion build data to simulation tools for digital twin applications", Computational Materials Science, https://doi.org/10.1016/j.commatsci.2025.114094. [KNOWN: [manuscript](https://www.osti.gov/pages/servlets/purl/3002570), accessed 2026-11-07; details Y01 in ../docs/public-research-sources.md]
 - Org unit: the ORNL-MDF GitHub org [KNOWN]. The README ties it to "ORNL MDF" [KNOWN].
-- The repo includes an AGENTS.md file for AI coding agents [KNOWN: repo root]. It's a small sign of how the team works.
+- The repo includes an AGENTS.md file for AI coding agents [KNOWN: repo root]. That hints the team uses such agents [INFERRED].
 
 ## Who uses it / why it matters
-**Research update, 2026-11-07:** The 2025 paper uses Myna v1.1 and the public Peregrine v2023-10 dataset for 54 3DThesis, 78 AdditiveFOAM and three ExaCA simulations. The authors manually chose regions, then compared simulated grain structure with electron backscatter diffraction measurements. Their simulated trends differed from the limited variation observed in the measured parts; a proposed two-phase explanation needs further testing. The paper credits Gerald Knapp, Samuel Reeve, John Coleman, Matthew Rolchigo, Benjamin Stump, Stephen DeWitt and Alex Plotkowski as authors, not necessarily current project leads. [KNOWN: Y01; accessed 2026-11-07]
+**Research update, 2026-11-07:** The 2025 paper uses Myna v1.1 and the public Peregrine v2023-10 dataset for 54 3DThesis, 78 AdditiveFOAM and three ExaCA simulations. The authors manually chose regions, then compared simulated grain structure with electron backscatter diffraction measurements. Their simulated trends differed from the limited variation observed in the measured parts; a proposed two-phase explanation needs further testing. The paper has seven authors, who are not necessarily the current project leads. [KNOWN: Y01; accessed 2026-11-07]
 - Metal 3D-printing researchers who want to predict defects and material properties of a specific printed part instead of a generic one [INFERRED: purpose plus the example cases].
 - Matters for aerospace and energy parts made by additive manufacturing [INFERRED: general context].
 

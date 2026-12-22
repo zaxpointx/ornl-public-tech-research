@@ -1,9 +1,9 @@
 # EnergyPlus
 - Official page: https://energyplus.net/
 - Repo: https://github.com/NatLabRockies/EnergyPlus
-- Docs: https://energyplus.net/ (developer wiki: https://github.com/NatLabRockies/EnergyPlus/wiki)
+- Docs: https://energyplus.readthedocs.io/en/latest/ and https://energyplus.net/ (developer wiki: https://github.com/NatLabRockies/EnergyPlus/wiki)
 - License: custom BSD-3-style with a US Government rights notice. The copyright holders are the University of Illinois, the University of California through LBNL, ORNL (managed by UT-Battelle), Alliance for Energy Innovation, LLC, "and other contributors". [KNOWN: https://github.com/NatLabRockies/EnergyPlus/blob/develop/LICENSE.txt]
-- Status: active [KNOWN: v26.2.0 released 2026-09-30, last push 2026-10-24, GitHub API]
+- Status: active [KNOWN: v26.2.0 released 2026-09-30 and still the latest full release, last push 2026-12-22, GitHub API, checked 2026-12-22]
 
 
 ## Plain-language walkthrough
@@ -32,8 +32,8 @@ EnergyPlus simulates how much energy and water a building uses (heating, cooling
 - Build: CMake. [KNOWN: CMakeLists.txt]
 - Releases: twice a year, usually March and September. Pre-release candidates come first, such as v26.2.0-RC1 to RC3 (2026-09-21 to 2026-09-29) before v26.2.0. [KNOWN: README; GitHub releases API]
 - Testing: unit, integration, API and regression tests on every commit, through Decent CI and GitHub Actions. [KNOWN: README]
-- Scale: about 144 contributors, about 1,600 stars, created 2013-11-22. [KNOWN: GitHub API]
-- Lead institution: the repo is under the NatLabRockies GitHub org, whose profile name is National Laboratory of the Rockies (nlr.gov) [KNOWN: https://api.github.com/orgs/NatLabRockies]. That NLR is the renamed NREL and leads development is [INFERRED: the discovery-pass note and Alliance for Energy Innovation, LLC in the copyright line; nlr.gov's homepage doesn't say "formerly NREL"]. ORNL is a named copyright holder, and the OSTI software record for EnergyPlus lists ORNL as research org. [KNOWN: LICENSE.txt; OSTI 1395245] ORNL's specific role (which modules, which group) is [UNKNOWN].
+- Scale: about 155 contributors, about 1,650 stars, created 2013-11-22. [KNOWN: GitHub API, 2026-12-22]
+- Lead institution: the repo is under the NatLabRockies GitHub org, whose profile name is National Laboratory of the Rockies (nlr.gov) [KNOWN: https://api.github.com/orgs/NatLabRockies]. That NLR is the renamed NREL and leads development is [INFERRED: the discovery-pass note and Alliance for Energy Innovation, LLC in the copyright line; nlr.gov's homepage doesn't say "formerly NREL"]. ORNL is a named copyright holder, and an OSTI software record for EnergyPlus dated 2012 lists ORNL as the only research org. A newer DOE CODE record for v23.2.0 (2023) lists NREL and Berkeley Lab, not ORNL. [KNOWN: LICENSE.txt; OSTI 1395245; https://www.osti.gov/doecode/biblio/122866] ORNL's specific role (which modules, which group) is [UNKNOWN].
 
 ## Who uses it / why it matters
 It's widely described as DOE's flagship building-energy engine [INFERRED: no fetched source says "flagship"]. Many users and developers are active on the Unmet Hours Q&A forum. [KNOWN: README] Buildings use a large share of US energy, so better design tools mean real savings. [INFERRED: general fact, no number cited]

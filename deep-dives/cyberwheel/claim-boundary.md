@@ -22,7 +22,7 @@ Written in the reading pass, 2026-10-24. This page separates three things: what 
 | 9 | Attack content | Code docstrings name Atomic Red Team as the source of attack techniques. [KNOWN: repo code] | | Which ART version: UNKNOWN. |
 | 10 | Activity | Last commit 2025-08-26; LDRD 11049 listed as completed in FY2025. [KNOWN: GitHub API; OSTI 3025007] | Development likely stopped when the LDRD ended. [INFERRED from dates] | No source says it's abandoned or archived. Status in the catalog stays what the repo shows, not "dead". |
 | 11 | Private before public | First commit 2024-01-02, repo created 2024-07-08. [KNOWN: GitHub API] | Built privately, then published. [INFERRED] | |
-| 12 | Outside use | Three papers say in their abstracts that they run or extend Cyberwheel (arXiv 2610.00590, arXiv 2610.00557, Entropy 10.3390/e27060622). [KNOWN, verified by the fact-check pass] One more (ISDFS 2025) only describes it. | | Whether those authors are outside ORNL: UNKNOWN. Don't say "adopted by industry" or "used by other labs". 29 other citing abstracts don't name it; they may or may not use it. |
+| 12 | Outside use | Three papers say in their abstracts that they run or extend Cyberwheel (arXiv 2610.00590, arXiv 2610.00557, Entropy 10.3390/e27060622). [KNOWN, verified by the fact-check pass] One more (ISDFS 2025) only describes it. All four list author affiliations outside ORNL. [KNOWN: arXiv PDFs, Crossref] On 2026-12-22, 7 of 43 citing abstracts named it and 6 used it. [KNOWN: Semantic Scholar] | | Don't say "adopted by industry" or "used by other labs"; these are university papers. The other citing abstracts don't name it; they may or may not use it. |
 | 13 | Dependencies | README installs with Poetry; requirements.txt is a fallback "If running into issues with poetry". [KNOWN: README] | requirements.txt is stale, exported from an older lock. [INFERRED] | |
 | 14 | Follow-on | | | Any FY2026 follow-on project or successor: not found. Don't claim one exists or doesn't. |
 | 15 | Security relevance | | It's a training ground for automated defenders, so it sits in the cyber-defense research area. [INFERRED from purpose] | Don't suggest it holds real attack data, ORNL network details or anything sensitive. It's public, simulated and emulated only. |
@@ -30,11 +30,11 @@ Written in the reading pass, 2026-10-24. This page separates three things: what 
 ## Where the boundary is most likely to slip
 1. **"Deploy"** appears in the result quote, about decoys. Readers skim it as "Cyberwheel was deployed". Keep rows 2 and 3 apart.
 2. **Funding vs. ownership.** LDRD funding plus an ORNL repo doesn't tell us which division owns it.
-3. **Citations vs. adoption.** 33 citing papers is not 33 users. Only 3 abstracts show use, and author affiliations aren't checked.
+3. **Citations vs. adoption.** 43 citing papers (2026-12-22) is not 43 users. Only 6 abstracts show use.
 4. **Quiet vs. dead.** No commits since August 2025 is a fact. Calling it abandoned is not.
 
 ## Would more public research move the boundary?
-Only at the edges. Reading the full citing papers could settle author affiliations (row 12). An FY2026 LDRD report could settle row 14. The core claims (rows 1 to 5) rest on sources that agree, and nothing we could reasonably find would flip them. [INFERRED]
+Only at the edges. Reading the full citing papers could show more use than the abstracts do (row 12). An FY2026 LDRD report could settle row 14. The core claims (rows 1 to 5) rest on sources that agree, and nothing we could reasonably find would flip them. [INFERRED]
 
 ## Fact-check notes (2026-10-24)
 - Spot-checked rows 2, 7, 8, 9, 10, 11 and 13 against primary sources. They're all right except row 7. The quote "a modified version" comes only from the LDRD report (p.13). The v2.0 release notes just say it "now supports emulation with FIREWHEEL". I fixed the attribution.

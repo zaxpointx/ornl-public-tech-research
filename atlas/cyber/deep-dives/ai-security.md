@@ -36,7 +36,7 @@ Every box is KNOWN from its brief. The dotted PETINA edge is INFERRED (privacy t
 ## Timeline
 | Date | Event | Source | Tag |
 |---|---|---|---|
-| 2019 | A SULI undergraduate intern writes AMIGO's binary instrumentation code | AMIGO news | KNOWN |
+| 2019 | A SULI undergraduate intern joins the AMIGO team and later writes its binary instrumentation code (timing not stated) | AMIGO news | KNOWN |
 | 2021-02 | Paper on the AI/ML cyber range, presented in Cookeville, TN | publication page | KNOWN |
 | 2022-06-01 | AMIGO DOE CODE record | DOE CODE 95906 | KNOWN |
 | 2023-03-23 | AMIGO licensed to a startup | ORNL news | KNOWN |
@@ -45,7 +45,7 @@ Every box is KNOWN from its brief. The dotted PETINA edge is INFERRED (privacy t
 | 2024-07-22 | AI-PhyX launch story (CESER) | ORNL news | KNOWN |
 | 2025-02 | Lantern paper | publication page | KNOWN |
 | 2025-03-10 / 2025-08-11 | Cyberwheel v1.1.0 / v2.0 releases | GitHub API | KNOWN |
-| 2025-06-05 | Trade press: Photon release expected "in the coming months" | GovCIO Media (search result) | KNOWN-from-search-result |
+| 2025-06-05 | Trade press: Photon release expected "in the coming months" | GovCIO Media, opened 2026-12-22; link in the [Photon brief](../briefs/photon.md) | KNOWN |
 | 2025-08-26 | Last Cyberwheel commit to date (352 total) | GitHub API | KNOWN |
 | 2026-03-24 | Photon announced | ORNL news | KNOWN |
 | 2026-11-04 | "AI Cyber Engineer" posting in the Emerging Cyber Technologies Research Group | jobs.ornl.gov, req. 17230 | KNOWN |
@@ -53,7 +53,7 @@ Every box is KNOWN from its brief. The dotted PETINA edge is INFERRED (privacy t
 ## What the outside tells us
 1. **Cyberwheel has gone quiet.** 352 commits, v2.0 in August 2025, no commits in the 15 months since, 57 stars and 11 forks (2 of them pushed after September 2025). [KNOWN: GitHub API] The project may have moved to non-public work or simply finished its funded phase. [INFERRED; the LDRD funding is recorded in the [Cyberwheel deep dive](../../../deep-dives/cyberwheel/synthesis.md)]
 2. **Photon reuses a public tool.** DeepHyper is open; Photon's change is the objective (find attacks instead of good hyperparameters). [KNOWN: Photon story]
-3. **Hiring wants ML plus packet-level basics.** The 2026 AI Cyber Engineer post asks for an MS, ML depth, "basics of cybersecurity such as file and network traffic analysis", and the ability to get a DOE clearance. [KNOWN: posting] Traffic analysis is a TCAT-level skill; the degree and clearance are the long-term gates. [INFERRED]
+3. **Hiring wants ML plus packet-level basics.** The 2026 AI Cyber Engineer post asks for an MS, ML depth, "basics of cybersecurity such as file and network traffic analysis", and the ability to get a DOE clearance. [KNOWN: posting] Traffic analysis can be learned at a technical college or at home; the degree and clearance are the long-term gates. [INFERRED]
 
 ## Claim boundary
 - Photon scale numbers (60,000 prompts per hour, more than 95% use of 1,920 GPUs) are ORNL's own claims, not independently checked. [KNOWN as claims]

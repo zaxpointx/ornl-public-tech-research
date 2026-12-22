@@ -3,18 +3,18 @@
 ## History, build targets, funding (discovery pass) (accessed 2026-10-24)
 
 ### What the outside tells us that the inside doesn't
-- Oak Ridge's hands-on coding share has faded to zero. Commits from ornl.gov addresses were 4 to 10% from 2014 to 2018, then 1% from 2019 to 2021, and 0% since 2022. [KNOWN: author email domains, aggregate] Read: ORNL is now a co-owner and user rather than a main code contributor. That fits the usage finding that it's mostly another lab's project now. [INFERRED, medium; lower bound since many commit from other addresses]
-- The project itself is very healthy. 2,400 to 6,400 commits a year, 30 to 43 active authors a year, 163 emails, and nobody above 15%. [KNOWN: git log]
+- Oak Ridge's visible coding share has faded to about zero. Commits from ornl.gov addresses were 5 to 10% a year from 2014 to 2018, then 1 to 2% from 2019 to 2021. The main branch has 5 such commits in 2022, 5 in 2023 and none since. [KNOWN: author email domains, aggregate] Read: ORNL is now a co-owner and user rather than a main code contributor. That fits the usage finding that it's mostly another lab's project now. [INFERRED, medium; lower bound since many commit from other addresses]
+- The project itself is busy. From 2015 on it had 2,400 to 6,400 commits a year and 30 to 43 active author emails a year, with 163 emails in all and no single one above 16%. [KNOWN: git log] Read: a healthy project. [INFERRED, high]
 - Releases come out twice a year with several release candidates each time. The latest is v26.2.0 (2026-09-30), with 306 tags in all. [KNOWN]
-- ORNL's own EnergyPlus-related software on DOE CODE is add-ons, not the engine, for example stor4build (code-170060), funded by EERE's Building Technologies Office. [KNOWN: OSTI API] ORNL papers that mention EnergyPlus on OSTI are mostly EERE-funded. [KNOWN]
+- The EnergyPlus-related ORNL software we found on DOE CODE is an add-on, not the engine: stor4build (code-170060, shared with the former NREL), funded by EERE's Building Technologies Office. [KNOWN: OSTI API] ORNL papers that mention EnergyPlus on OSTI are mostly EERE-funded. [KNOWN]
 
 ### Signal ledger
 | Signal | Value | Source | Tag |
 |---|---|---|---|
 | History | First commit 2014-03-12 (GitHub era), last 2026-10-23. 44,878 commits on default branch | git | [KNOWN] |
 | Commits per year | 1,369 (2014), peak 6,365 (2020), 2,560 (2025) | git log | [KNOWN] |
-| Active authors per year | 23 to 43. 163 emails. Top three 15%, 10%, 7% | git log | [KNOWN] |
-| ornl.gov commit share | 10% (2016), 1% (2019), 0% (2022 to 2026) | email domains, aggregate | [KNOWN], lower bound |
+| Active author emails per year | 30 to 43. 163 emails. Top three 16%, 10%, 8% | git log | [KNOWN] |
+| ornl.gov commit share | 10% (2016), 2% (2019), 0.1% (2022 and 2023), 0% (2024 to 2026) | email domains, aggregate | [KNOWN], lower bound |
 | Tags | 306. Latest v26.2.0 2026-09-30 | git | [KNOWN] |
 | ORNL add-on record | code-170060 stor4build, EERE Building Technologies Office | OSTI API | [KNOWN] |
 | Funding | ORNL OSTI hits mentioning EnergyPlus, EERE on most | OSTI API | [KNOWN] |

@@ -6,8 +6,8 @@ Public artifacts only (RULES 15-16). Contributor data is counts only. Source: a 
 ### What the outside tells us that the inside doesn't
 - The project behaves like a funded, time-boxed study, not a maintained product. Commits run from 2024-01-02 to 2025-08-26 and then stop: zero commits in the last 12 months. The stop lines up with the FY2025 LDRD completed-projects report. [KNOWN: git history; INFERRED: the link to the LDRD end, medium confidence]
 - It was never meant to be a package. pyproject.toml carries the classifier `Private :: Do not Upload`, which tells PyPI tooling to refuse uploads. [KNOWN: https://github.com/ORNL/cyberwheel/blob/main/pyproject.toml] So reuse means cloning, not `pip install`. [INFERRED, high confidence]
-- No supercomputer target shows up anywhere. [KNOWN] The only GPU reference is an optional PyTorch `--device cuda` switch. [KNOWN: cyberwheel/runners/rl_handler.py, utils/parse_override_args.py] Words like "summit" or "aurora" match only inside bundled MITRE ATT&CK JSON. [KNOWN] The self-described "high fidelity" claim therefore rests on Firewheel emulation, not leadership-class compute. [INFERRED, high confidence]
-- Outside attention has been light. The Wayback Machine's earliest capture of the repo page is 2024-10-01 and its latest is 2025-02-20. [KNOWN: archive.org availability API, see method note]
+- No supercomputer target shows up in the repo. [KNOWN: keyword search of the clone] The GPU references are an optional PyTorch `--device cuda` switch and a CUDA random-seed call. [KNOWN: cyberwheel/runners/rl_handler.py, utils/parse_override_args.py, utils/set_seed.py] Words like "summit" or "aurora" match only inside bundled MITRE ATT&CK data files. [KNOWN] The self-described "high fidelity" claim therefore rests on Firewheel emulation, not leadership-class compute. [INFERRED, high confidence]
+- The Wayback Machine's earliest capture of the repo page is 2024-10-01 and its latest is 2025-02-20. [KNOWN: archive.org capture index, checked again 2026-12-22] Read: light outside attention. [INFERRED, low]
 
 ### Signal ledger
 | Signal | What it suggests | Tag, source | Confidence |
@@ -15,10 +15,10 @@ Public artifacts only (RULES 15-16). Contributor data is counts only. Source: a 
 | 352 commits on the default branch, 398 across all branches. 246 commits in 2024, 152 in 2025, none after 2025-08-26 | Activity ended rather than tapering off. The reading-pass 352 counts the default branch only | [KNOWN: `git rev-list --count HEAD` and `git log --all` on a clone, 2026-10-24] | high |
 | 9 distinct author emails in total: 8 active in 2024, 5 in 2025, 1 new in 2025. 7 of the 9 use ornl.gov addresses | A small, stable in-house team with almost no outside contributors | [KNOWN: git log, counts only] | high |
 | Top author made 26% of commits, top three made 69% | Work concentrated in a few people, so the project depends on a handful of contributors | [KNOWN: git log] | medium |
-| Releases v1.0.0 2024-08-16, v1.1.0 2025-03-10, v2.0 2025-08-11. The last commit came 15 days after v2.0 | v2.0 reads as a wrap-up release | [KNOWN: git tags; INFERRED: wrap-up] | medium |
+| Tags v1.0.0 2024-08-16, v1.1.0 2025-03-10, v2.0 2025-08-11 (v1.0.0 is a tag only; the other two are also GitHub releases). The last commit came 15 days after v2.0 | v2.0 reads as a wrap-up release | [KNOWN: git tags; INFERRED: wrap-up] | medium |
 | No CI config (.github/workflows, GitLab CI, Jenkins or Travis are all absent) | Research-code practice, no automated testing in public | [KNOWN: repo tree at HEAD] | high |
 | Sponsor fields: DOE CODE code-134699 says "USDOE Laboratory Directed Research and Development (LDRD) Program". OSTI 2478356 lists only "USDOE" | Funding is lab-internal LDRD, which matches link 56 | [KNOWN: OSTI API, 2026-10-24] | high |
-| Job-posting search by project name found nothing | No public hiring tied to Cyberwheel, consistent with no follow-on build-out | [KNOWN: empty search, logged in not-found.md] | low (absence of evidence) |
+| Job-posting search by project name found nothing | No public hiring tied to Cyberwheel, consistent with no follow-on build-out | [UNKNOWN: we searched by project name and found none, logged in not-found.md] | low (absence of evidence) |
 
 ### Out of scope / not recorded
 - Nothing in this pilot pointed toward restricted work.

@@ -21,7 +21,7 @@ Scope: the five 3D-printing simulation tools in the catalog: adamantine, Additiv
 
 Monthly detail for 2024: Finch's work sat in Feb to May (36, 20, 14, 6) around its 0.1.0 tag, then nearly stopped. Myna climbed through mid-2024 and peaked in Aug and Sep (43, 32 on the default branch by author date; 34 in Sep across all branches) (corrected in a fact-check pass, 2026-10-29) around its 1.0.0 tag. 3DThesis went from almost nothing to a burst in Oct and Nov 2024 (37, 27). [KNOWN: git log by month]
 
-Authors per year by commit email: adamantine 1 to 3 through 2023, then 7, 8 and 6 in 2024 to 2026; Myna 9 in 2024; 3DThesis 7 in 2024 after years of 1. Email counts can overcount people. [KNOWN: git log] The ornl.gov email share is a lower bound: Myna 83 to 100% every year; Finch 73% in 2023; adamantine 0% in 2016 to 2017, then 21 to 51%; AdditiveFOAM 15% in 2023 and 0% since. [KNOWN: git log; lower bound because personal emails are common]
+Authors per year by commit email: adamantine 1 to 3 through 2023, then 7, 8 and 6 in 2024 to 2026; Myna 9 in 2024; 3DThesis 7 in 2024 after years of 1. Email counts can overcount people. [KNOWN: git log] The ornl.gov email share is a lower bound: Myna 83 to 100% every year; Finch 73% in 2023; adamantine 0% in 2016 to 2017, 7% in 2019, then 21 to 52% from 2020 on; AdditiveFOAM 15% in 2023 and 0% since. [KNOWN: git log; lower bound because personal emails are common]
 
 ### Software records and who pays
 - 3DThesis: DOE CODE code-26241 (2018-12-21), sponsor just "USDOE". [KNOWN: OSTI API]
@@ -32,10 +32,10 @@ Authors per year by commit email: adamantine 1 to 3 through 2023, then 7, 8 and 
 - Office of Science plus NNSA is the same sponsor pair as the ExaAM overview paper. [KNOWN: OSTI API] That the three 2023-24 software records were filed under ExaAM money is [INFERRED, medium] from the matching sponsor pair and timing; the records do not name ECP.
 
 ### What the timing suggests
-- Three tools (AdditiveFOAM, Finch, Myna) all got public repos within about seven weeks in spring 2023, the last full year of ECP. [KNOWN dates] Finch's activity collapsed after 2024, right as ECP ended. [KNOWN dates] That ECP's end caused the drop is [INFERRED, low to medium]; nothing public states it.
+- Three tools (AdditiveFOAM, Finch, Myna) all have first commits within about seven weeks in spring 2023, the last full year of ECP. Finch and Myna only got their GitHub repos on 2024-02-23, with the earlier history imported. [KNOWN: git log, GitHub API] Finch's activity collapsed after 2024, right as ECP ended. [KNOWN dates] That ECP's end caused the drop is [INFERRED, low to medium]; nothing public states it.
 - Myna and adamantine kept going past 2024, and their later papers list EERE/AMMTO and Nuclear Energy rather than NNSA. [KNOWN: OSTI sponsor fields] A shift from exascale money toward applied manufacturing and nuclear money is [INFERRED, medium] from the sponsor fields only.
 - adamantine is the one long-runner: an older solo project (2016 to 2017, no commits in 2018), then a steady team from 2020 on. Why it restarted in 2019 to 2020 is [UNKNOWN]; LDRD on its paper is the only funding clue.
-- Three of the four DOE CODE records (AdditiveFOAM, Finch, Myna) carry the same date as a release tag, so for the 2023-24 tools releases and lab software filings move together. [KNOWN dates] 3DThesis is the exception: its record (2018-12-21) predates the public repo's first commit and tag (2019-06-11), consistent with the brief's older GitLab home. [KNOWN dates; INFERRED: the GitLab link]
+- Three of the four DOE CODE records (AdditiveFOAM, Finch, Myna) carry the same date as a release tag, so for the 2023-24 tools releases and lab software filings move together. [KNOWN dates] 3DThesis is the exception: its record (2018-12-21) predates the public repo's first commit and tag (2019-06-11), consistent with the brief's older GitLab home. [KNOWN: dates, and DOE CODE 26241 gives a gitlab.com repository link]
 
 ### Searched without result
 - Any public statement linking these tools' start or slowdown to ECP or ExaAM funding: OSTI records, the four ORNL-MDF/ORNL repo READMEs, adamantine's README and the ECP home page checked, none says so. The only ECP trace is Finch's README listing Cabana, a library hosted in the ECP-copa GitHub org, as a dependency. (2026-10-24)

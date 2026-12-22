@@ -1,6 +1,6 @@
 # What a cybersecurity student can learn and build from ORNL's public cyber work
 
-Written for Cayden (17, cybersecurity student at TCAT, aiming at an ORNL internship). Independent research, not affiliated with ORNL. Last checked 2026-11-21.
+Written for a student who studies cybersecurity and wants an ORNL internship. Independent research, not affiliated with ORNL. Last checked 2026-11-21.
 
 ## The short answer
 You don't need ORNL's private code to practice ORNL-style work. Most of their public cyber projects boil down to ideas you can rebuild on your own gear: diff a system before and after, watch a CAN bus, make logs tamper-evident, authenticate messages, and attack your own toy model to make it stronger. **Pick two of the projects below, finish them, and write them up with sources the way this repo does.** That is the portfolio piece. [INFERRED: advice, based on the evidence below]
@@ -10,10 +10,10 @@ Ground rules for every project: your own machines, VMs or lab hardware only; no 
 ## What ORNL's own job posts ask for (public posts, November 2026)
 | Post | Skills named | Gate |
 |---|---|---|
-| AI Cyber Engineer, Emerging Cyber Technologies Research Group (req. 17230, 2026-11-04) | ML pipelines, evaluation and benchmarks, "file and network traffic analysis" | MS plus a DOE clearance [KNOWN] |
-| Senior R&D Professional, Resilient Communications Group (req. 17427, 2026-11-10) | embedded Linux, Python, embedded C/C++, Git, software-defined radio, signal analysis, ML | BS plus 15 years, DOE clearance [KNOWN] |
+| AI Cyber Engineer, Emerging Cyber Technologies Research Group (req. 17230, 2026-11-04) | ML pipelines, evaluation and benchmarks, "file and network traffic analysis" | MS plus a DOE clearance [KNOWN: read 2026-11-21; the post had closed by 2026-12-22] |
+| Senior R&D Professional, Resilient Communications Group (req. 17427, 2026-11-10) | embedded Linux, Python, embedded C/C++, Git, software-defined radio, signal analysis, ML | BS plus 15 years or equivalent, and the ability to get and keep a DOE clearance [KNOWN] |
 
-**What this means for you:** full-time research jobs want a degree and a clearance, so the near-term door is student programs, and the AMIGO story shows a SULI undergraduate intern wrote code that ended up in a licensed product. [KNOWN: job posts; AMIGO story] The skills that show up across posts and projects are Linux, Python, packet and file analysis, embedded systems and Git. [KNOWN: posts; INFERRED: the pattern] Those are all things TCAT and home projects can build.
+**What this means for you:** these two full-time research jobs want a degree (or equivalent) and a clearance, so the near-term door is student programs [INFERRED], and the AMIGO story shows that someone who started as a SULI undergraduate intern wrote code that ended up in a licensed product (the story does not say how much was written during the internship). [KNOWN: job posts; AMIGO story] The [internship plan](../../lessons/internship-plan.md) has the programs, dates and a skill order built from 24 current posts. The skills that show up across posts and projects are Linux, Python, packet and file analysis, embedded systems and Git. [KNOWN: posts; INFERRED: the pattern] Those are all things a technical college and home projects can build.
 
 Sources: https://jobs.ornl.gov/job/Oak-Ridge-AI-Cyber-Engineer-TN-37830/1437296400/ ; https://jobs.ornl.gov/job/Oak-Ridge-Senior-R&D-Professional-Secure-and-Resilient-Communications-TN-37830/1449333600/ ; [AMIGO brief](briefs/amigo.md)
 
@@ -23,7 +23,7 @@ Sources: https://jobs.ornl.gov/job/Oak-Ridge-AI-Cyber-Engineer-TN-37830/14372964
 - **ORNL piece:** [Systemd Snapshot](briefs/systemd-snapshot.md), a pure-Python tool that maps systemd boot dependencies and can diff two snapshots.
 - **Build:** spin up an Ubuntu VM, snapshot it, add a harmless test service of your own that starts at boot, snapshot again, run the `diff` action, and write up what changed and how a defender would spot it.
 - **Learn:** systemd internals, persistence, forensic diffing (the same idea as [Akatosh](../../projects/akatosh.md)).
-- **Watch out:** the repo has no license, so read and run it locally, but don't republish its code.
+- **Watch out:** the repo has no LICENSE file; its source files carry Apache-2.0 headers, so keep those headers if you reuse any of it.
 
 ### 2. CAN bus intrusion detector on real data (one to two weeks)
 - **ORNL pieces:** the [ROAD dataset](briefs/road-can-dataset.md) (CC BY 4.0), [CANRate](briefs/canrate.md), [SHIELD](briefs/shield-can.md)'s three detector types.

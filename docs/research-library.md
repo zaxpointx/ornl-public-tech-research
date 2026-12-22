@@ -4,7 +4,7 @@ The library connects readable guides, structured findings and an offline search 
 
 The owner's focus is exploration: discover capabilities and mechanisms that suggest things worth building. A few exceptional investigations matter more than a large inventory. The [research workflow](research-team.md) explains selection, experiments and independent verification. In Codex, invoke `$ornl-research` from this repo, or ask it to run an ORNL exploration round. Claude Code reads the same workflow through the root agent instructions.
 
-For how-to questions about building or securing software, use the separate [bookshelf](../library/README.md). It searches third-party guides, this repo and the Cyber Learning Atlas together. This page covers the ORNL evidence library only.
+For how-to questions about building or securing software, use the separate [bookshelf](https://github.com/zaxpointx/atlas-search/blob/main/README.md). It searches 48 outside guides and all four atlases together. This page covers the ORNL evidence library only.
 
 ## Read and explore
 

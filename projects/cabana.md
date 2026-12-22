@@ -10,7 +10,7 @@
 
 ## Plain-language walkthrough
 - **What it is:** a C++ toolkit for writing *particle simulations*, programs that model a system as huge numbers of moving points (atoms, plasma particles, chunks of material, galaxies). The same code runs fast on ordinary CPUs and on GPUs. [KNOWN: README]
-- **The problem:** supercomputers now mix CPU and GPU vendors (NVIDIA, AMD, Intel). Hand-writing particle code for each one is slow and error-prone. Cabana provides the shared plumbing once: data layouts, neighbor finding, sorting, and passing particles between machines. [KNOWN: README; INFERRED: the framing]
+- **The problem:** supercomputers now mix CPU and GPU vendors (NVIDIA, AMD, Intel). Hand-writing particle code for each one is slow and error-prone. Cabana provides the shared plumbing once: data layouts, neighbor finding, sorting, and passing particles between machines. [KNOWN: README for what Cabana provides; INFERRED: the vendor names and the framing]
 - **Key terms:**
   - *Performance portable* means one source code that runs well on different hardware. Cabana gets this from Kokkos, an outside library (not an ORNL catalog project, rule 13) that maps loops onto whatever hardware is present. [KNOWN: README "built on Kokkos", `find_package(Kokkos 4.1 REQUIRED)`]
   - *MPI* is the standard way separate computers in a cluster pass messages. [INFERRED: general definition]
@@ -39,7 +39,7 @@
 - Languages: C++ about 96.5% by bytes, plus CMake, Python, Dockerfile and C. [KNOWN: GitHub languages API]
 - Build: CMake 3.16 or newer, and Kokkos 4.1 or newer is required. Optional: MPI, ArborX, ALL, HYPRE 2.22.1+, heFFTe 2.3.0+, Silo and HDF5. Tests use GoogleTest. [KNOWN: CMakeLists.txt]
 - CI: GitHub Actions workflows `CI.yml`, `Nightly.yml`, `docker.yml` and `format-check.yml`. [KNOWN: `.github/workflows/`]
-- Contributors: 43 including anonymous commit authors, 33 GitHub accounts without them. Created 2018-09-24. 284 stars and 68 forks. [KNOWN: GitHub API]
+- Contributors: 43 including anonymous commit authors, 33 GitHub accounts without them. Created 2018-09-24. 284 stars and 68 forks on 2026-10-24. [KNOWN: GitHub API]
 - Citation: a JOSS paper (`CITATION.bib`) and a Zenodo DOI for releases. [KNOWN: README]
 
 ## Who uses it / why it matters

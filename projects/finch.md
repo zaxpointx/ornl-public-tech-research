@@ -23,7 +23,7 @@
 - **What comes out:** temperature fields at chosen output steps, plus solidification data files. One output format, `exaca`, is cut down to what ExaCA (a grain-growth code) needs. [KNOWN: examples README]
 - **Where humans act:** an AM researcher picks the material, the laser and the path, and decides what to sample. They also build Kokkos and Cabana first. [KNOWN: README build steps]
 - **What it is not:** it doesn't simulate fluid flow in the melt pool. AdditiveFOAM does that with OpenFOAM. Finch also doesn't predict grains itself; it feeds ExaCA. [KNOWN: the exaca output option; INFERRED: the contrast with AdditiveFOAM]
-- **What's unknown:** whether a 0.3 release is planned, and who runs it outside its own team. The newest commit (2026-10-05) adds "Optional coupling with stork for interpolation". 3DThesis also has a Stork mode, but no page I read says what stork is. [KNOWN: git log; UNKNOWN: what stork is]
+- **What's unknown:** whether a 0.3 release is planned, and who runs it outside its own team. The newest commit (2026-10-05) adds "Optional coupling with stork for interpolation". 3DThesis also has a Stork mode, and [ORNL/Stork](https://github.com/ORNL/Stork) (created 2026-09-20, BSD 3-Clause) is middleware that turns sparse thermal data into fine-grid data for a microstructure simulation. [KNOWN: git log; Stork README, checked 2026-12-22]
 - **Example:** the bundled `single_line` example melts one straight laser track on a small block and writes the solidification data along it. [KNOWN: `examples/single_line/`]
 
 ## How it works
@@ -40,9 +40,9 @@
 - Contributors: 4 including anonymous commit authors, 3 GitHub accounts. [KNOWN: GitHub API]
 
 ## Who uses it / why it matters
-**Research update, 2026-11-07:** A 2025 [ExaCA v2.0 paper](https://impact.ornl.gov/en/publications/exaca-v20-a-versatile-scalable-and-performance-portable-cellular-/) reports example studies with in-memory Finch coupling and credits the ORNL manufacturing facility and computing resources at Oak Ridge and Argonne. Sam Reeve, John Coleman and Matt Rolchigo are credited in the [Finch software record](https://www.osti.gov/doecode/biblio/122647) and as paper coauthors. Which facility ran each particular simulation and whether it was experimentally validated remain [UNKNOWN]. [KNOWN: Y02, X05 in ../docs/public-research-sources.md; accessed 2026-11-07]
+**Research update, 2026-11-07:** A 2025 [ExaCA v2.0 paper](https://impact.ornl.gov/en/publications/exaca-v20-a-versatile-scalable-and-performance-portable-cellular-/) reports example studies with in-memory Finch coupling and credits the ORNL manufacturing facility and computing resources at Oak Ridge and Argonne. All three developers listed on the [Finch software record](https://www.osti.gov/doecode/biblio/122647) are also coauthors of the paper. Which facility ran each particular simulation and whether it was experimentally validated remain [UNKNOWN]. [KNOWN: Y02, X05 in ../docs/public-research-sources.md; accessed 2026-11-07]
 
-Fast thermal models let AM researchers try many laser paths before printing real parts. Finch's GPU support is what makes it fast at full-part scale. [INFERRED] Its `exaca` output format shows it was built to feed microstructure prediction. [KNOWN: examples README] Usage evidence goes in `signals/finch.md` once it exists.
+Fast thermal models let AM researchers try many laser paths before printing real parts. Finch's GPU support is what makes it fast at full-part scale. [INFERRED] Its `exaca` output format writes only the data ExaCA needs for microstructure prediction. [KNOWN: examples README] That suggests it was built with that use in mind. [INFERRED] Usage evidence goes in `signals/finch.md` once it exists.
 
 ## Related projects
 - Cabana (`cabana`): Finch is built on it. [KNOWN: README]
@@ -69,6 +69,6 @@ Fast thermal models let AM researchers try many laser paths before printing real
 - **Where in the tree (Q2):** ORNL, then additive manufacturing, on the 3D-printing ladder. It's coupled with ExaCA and built on Cabana, from the exascale co-design center. [KNOWN, above]
 - **What it teaches about ORNL (Q8):** exascale-era libraries (Kokkos, Cabana) became the base for new applied codes after the Exascale Computing Project. [KNOWN: dependencies; INFERRED: the lesson]
 - **Student angle (Q9):** it has a CONTRIBUTING.md. [KNOWN: tree] To contribute you'd need modern C++, CMake, and Kokkos's way of writing code that runs on both CPUs and GPUs. [INFERRED]
-- **Searched without result (Q10):** the specific program inside the sponsoring offices, what Stork is.
+- **Searched without result (Q10):** the specific program inside the sponsoring offices.
 
 - Fact-check pass 2026-10-24 (GOAL questions): Q3 corrected. The OSTI API record code-122647 does fill sponsor_orgs (USDOE SC and NNSA); the earlier line said it was blank. Q9 CONTRIBUTING.md confirmed in a fresh clone.

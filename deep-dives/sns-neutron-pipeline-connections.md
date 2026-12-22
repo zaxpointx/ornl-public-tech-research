@@ -33,7 +33,7 @@ graph LR
   lds -->|embedded plots| webmon
   ppa -->|autoreduction with| mantid
   ppa -->|catalogs runs| oncat
-  ppa -.->|plots, uploader unconfirmed| lds
+  ppa -.->|reduction scripts upload plots| lds
   oldar -.->|predecessor| ppa
   oncat -.-|catalog for| sns
   oncat -.-|catalog for| hfir
@@ -55,7 +55,7 @@ Validated with mermaid-cli on 2026-10-24 (pass 25). Solid arrows are KNOWN from 
 - **Link 104, post-processing-agent to ONCat** [KNOWN]: an ONCat processor exists, and the integration test `test_cataloging.py` runs it against a mock ONCat container and expects a message on `CATALOG.ONCAT.COMPLETE` (pass 24). ONCat's own side is [UNKNOWN], since it needs credentials and was not touched.
 - **Link 105, predecessor** [KNOWN]: the agent's README points to `mantidproject/autoreduce` for the old version.
 - **Link 106, live-data-server to Django and Postgres** [KNOWN]: a Django app storing plots in Postgres; BSD-3, "Copyright (c) 2024, OAK RIDGE NATIONAL LABORATORY".
-- **Link 107, who uploads plots to live-data-server** [INFERRED] the agent, per the brief; [UNKNOWN] in code (pass 24): no upload call in a fresh clone of the agent, and live-data-server's README names no client.
+- **Link 107, who uploads plots to live-data-server** [KNOWN] Livereduce and the instruments' reduction scripts can publish plots there, per the data_workflow docs (docs/glossary.rst, docs/developer/architecture/communication_flows.rst). The agent runs those scripts but has no upload call of its own (corrected 2026-12-22).
 - **Links 129 and 130, ONCat** [KNOWN]: ONCat's front page calls itself "the catalog for neutron experiment data at SNS and HFIR", with no public source repo; its public client is PyPI `pyoncat` 2.7.
 - **Link 53, Mantid and ORNL Neutron Sciences** [KNOWN]: mantidproject.org's footer lists NScD Oak Ridge National Laboratory alongside ISIS, ESS and others.
 - **Links 2 and 4, SNAPRed to Mantid** [KNOWN]: Mantid is its core backend, with calls "routed through 'MantidSnapper'"; one maintainer is a top contributor to both. **Link 23, SNAPRed and SNS** [CORROBORATED]: the repo's SNAP data-mount test marker plus OSTI 3012509 (SoftwareX 2025), whose abstract places SNAP "at the Spallation Neutron Source operated by Oak Ridge National Laboratory".

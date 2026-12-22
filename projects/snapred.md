@@ -1,11 +1,11 @@
 # SNAPRed
 - Official docs: https://snapred.readthedocs.io/en/latest/ (Read the Docs). The front page notes "This project is under active development." [KNOWN: README, docs index]
-- Repo: https://github.com/neutrons/SNAPRed (default branch `next`). GitHub's description is "A desktop application for Lifecycle Managment of data collected from the SNAP instrument." [KNOWN: GitHub API]
+- Repo: https://github.com/neutrons/SNAPRed (default branch `next`). GitHub's description is "A desktop application for Lifecycle Managment of data collected from the SNAP instrument." and goes on to list reduction, calibration, data exploration and diagnosis as planned. [KNOWN: GitHub API]
 - License: GPL-3.0, per the LICENSE file and the GitHub API. The file is the standard GPL text and doesn't name a project copyright holder. [KNOWN: LICENSE, GitHub API]
 - Status: active (rule 14).
-  - The last commit was 2026-10-19 10:48 ET, and it isn't archived. [KNOWN: git log, GitHub API]
-  - GitHub Releases stop at v2.0.0 (2025-09-16). The git tags go further: v2.3.0 and v2.3.1 were both tagged 2026-04-07, and there's an experimental `v2.4.0exp1-cycle-aware-calib` tag. [KNOWN: GitHub API, git tags]
-- Scope (rule 13): CORROBORATED.
+  - The last commit was 2026-12-21 11:35 ET, and it isn't archived. [KNOWN: git log, GitHub API, checked 2026-12-22]
+  - GitHub Releases stop at v2.0.0 (2025-09-16). The git tags go further: v2.3.0 and v2.3.1 were both tagged 2026-04-07, and there are three experimental tags, the newest `v2.4.0exp3-cycle-aware-calib` (2026-11-13). [KNOWN: GitHub API, git tags, checked 2026-12-22]
+- Scope (rule 13): [KNOWN], from one OSTI record. No second independent source was found; a DOE CODE search for "SNAPRed" gave nothing on 2026-12-22.
   - OSTI 3012509, "SNAPRed: Reduction of multidimensional neutron time-of-flight diffraction data", is a SoftwareX journal article (2025-12-08, DOI 10.1016/j.softx.2025.102464).
   - It lists "Research Org.: Oak Ridge National Laboratory (ORNL)" and its sponsor is DOE Office of Science, Basic Energy Sciences, Scientific User Facilities.
   - Its abstract describes SNAP as a diffractometer "at the Spallation Neutron Source operated by Oak Ridge National Laboratory". [KNOWN: https://www.osti.gov/api/v1/records/3012509, accessed 2026-10-24]
@@ -20,7 +20,7 @@
   - *Data reduction* is the cleanup that turns millions of raw detector "events" into a usable pattern.
   - *Calibration* means measuring known reference samples so you can correct for exactly how the detectors sit.
   - A *vanadium* run is a standard reference measurement used to normalize the data. [KNOWN: OSTI abstract mentions detection events and reduction, recipe names such as `GenerateFocussedVanadiumRecipe`, `PixelDiffCalRecipe`; INFERRED: the explanations]
-- **The problem:** SNAP's detectors can be moved and reconfigured between experiments, so the right calibration depends on the instrument's "state". The datasets are also huge. The OSTI abstract says SNAPRed orchestrates reduction "while automatically managing the variable neutron instrumentation configuration". [KNOWN: OSTI abstract; `StateIdLookupService.py`]
+- **The problem:** SNAP's setup can change between experiments, so the right calibration depends on the instrument's "state". [INFERRED: from the abstract and the state code] The OSTI abstract says SNAPRed orchestrates reduction "while automatically managing the variable neutron instrumentation configuration". [KNOWN: OSTI abstract; `StateIdLookupService.py`]
 - **What goes in:** raw SNAP event data for a run, plus calibrant and vanadium runs, crystallographic info about the reference samples, and pixel grouping and masking choices. [KNOWN: service and recipe names such as `CalibrantSampleService`, `CrystallographicInfoService`, `GroupingService`; OSTI abstract on grouping and masking]
 - **What happens:**
   1. The program works out which instrument state the run belongs to.
@@ -46,9 +46,9 @@
 ## How the project is organized
 - Top level: `src/snapred/` (backend, ui, meta, resources), `tests/`, `docs/` (Sphinx), `pyproject.toml` (hatchling build with versioningit), and `pixi.lock` (Pixi, a conda-style environment manager). [KNOWN: tree]
 - Languages: Python 100%. Requires Python 3.10 or newer. [KNOWN: GitHub languages API, pyproject.toml]
-- Dependencies: Mantid and Mantid Workbench 6.16 or newer, from ORNL-specific conda channels (`mantid-ornl`) for QA and production builds. [KNOWN: pyproject.toml lines 144-149 and 285-304]
+- Dependencies: Mantid and Mantid Workbench 7.0.x, from the main Mantid conda channel (`mantid/label/main`), including QA and production builds. On 2026-10-24 it was 6.16 or newer from ORNL's `mantid-ornl` channels; the file says those have no 7.x build yet. [KNOWN: pyproject.toml, checked 2026-12-22]
 - CI: GitHub Actions (unittest, docs, package, automerge), Codecov coverage, and an OpenSSF (CII) Best Practices badge. [KNOWN: workflows, README badges]
-- History: 889 commits, the first on 2022-12-19 UTC. Created 2023-04-04. By year there are 4 in 2022, 281 in 2023, 412 in 2024, 156 in 2025 and 36 in 2026. 2 stars and 4 forks. [KNOWN: git log, GitHub API]
+- History: 895 commits by 2026-12-22, the first on 2022-12-19 UTC. Created 2023-04-04. By year there are 4 in 2022, 281 in 2023, 412 in 2024, 156 in 2025 and 42 in 2026. 2 stars and 4 forks. [KNOWN: git log, GitHub API]
 - Contributors: 20 including anonymous commit authors, 14 GitHub accounts. [KNOWN: GitHub API]
 
 ## Who uses it / why it matters
@@ -73,8 +73,8 @@ Facility users get beam time for only a few days, so turning raw data into resul
 ## GOAL.md questions (added 2026-10-24)
 - **Who pays (Q3):** DOE Office of Science, Basic Energy Sciences, Scientific User Facilities. [KNOWN: OSTI 3012509]
 - **Where in the tree (Q2):** ORNL, then the Spallation Neutron Source (a user facility), then the SNAP instrument. [KNOWN: OSTI abstract] It belongs with the SNS neutron data pipeline deep dive. [INFERRED]
-- **What it teaches about ORNL (Q8):** user facilities build instrument-specific apps on top of a shared engine (Mantid) and ship them through the lab's own conda channels with QA and production builds. That's an in-house release pipeline. [KNOWN: pyproject.toml channels; INFERRED: the pattern]
-- **Student angle (Q9):** there's no CONTRIBUTING file and no good-first-issue labels (15 open issues and PRs). The Sphinx docs do have a developer section covering architecture, implementation notes and deploy. [KNOWN: tree, GitHub API, accessed 2026-10-24] It's a good read for a Python student: clean layering, a GUI built on model-view-presenter, and unit tests in CI. Real contributions would need Mantid and test data hosted off GitHub. [INFERRED; docs usage page]
+- **What it teaches about ORNL (Q8):** user facilities build instrument-specific apps on top of a shared engine (Mantid) and set up separate QA and production builds. [KNOWN: pyproject.toml] That looks like an in-house release pipeline. [INFERRED]
+- **Student angle (Q9):** there's no CONTRIBUTING file, and no open issue carries the good-first-issue label (16 open issues and PRs, checked 2026-12-22). The Sphinx docs do have a developer section covering architecture, implementation notes and deploy. [KNOWN: tree, GitHub API, accessed 2026-10-24] It's a good read for a Python student: clean layering, a GUI built on model-view-presenter, and unit tests in CI. Real contributions would need Mantid and test data hosted off GitHub. [INFERRED; docs usage page]
 - **Searched without result (Q10):** why GitHub Releases stop at v2.0.0, and outside users.
 
 ## Sweep 2 notes (fact-check pass, 2026-10-24)

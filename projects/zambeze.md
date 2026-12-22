@@ -3,12 +3,12 @@
 - Repo: https://github.com/ORNL/zambeze (default branch `main`) [KNOWN]
 - Package: https://pypi.org/project/zambeze/. PyPI's latest is 0.1, while the repo's `pyproject.toml` says 0.2, which suggests 0.2 was never published. [KNOWN: PyPI JSON API, pyproject.toml; INFERRED: "never published"]
 - License: MIT, "Copyright (c) 2022 Oak Ridge National Laboratory". [KNOWN: LICENSE lines 1-3]
-- Status: unknown (rule 14). The last commit and last push were 2024-09-13, which is more than two years of quiet. It isn't archived. The releases are v0.0.1-devel (2023-01-25, marked pre-release) and v0.1-Yambeshe (2023-03-06). [KNOWN: git log, GitHub API] Quiet doesn't mean dead (rule 10).
-- Scope (rule 13): passes. ORNL owns the repo and holds the copyright, and `pyproject.toml` lists ORNL as author. OSTI 2483434 (PEARC 2024) names ORNL as research org. [KNOWN: repo; https://www.osti.gov/biblio/2483434, research org ORNL, abstract names Zambeze] That's an in-repo source plus OSTI, so I'm marking it CORROBORATED pending the fact-check pass.
+- Status: quiet, last commit or release 2024-09-13 [KNOWN: GitHub API, 2026-12-22]. The last commit and last push were 2024-09-13, which is more than two years of quiet. It isn't archived. The releases are v0.0.1-devel (2023-01-25, marked pre-release) and v0.1-Yambeshe (2023-03-06). [KNOWN: git log, GitHub API] Quiet doesn't mean dead (rule 10).
+- Scope (rule 13): passes. ORNL owns the repo and holds the copyright, and `pyproject.toml` lists ORNL as author. OSTI 2483434 (PEARC 2024) names ORNL as research org. [KNOWN: repo; https://www.osti.gov/biblio/2483434, research org ORNL, abstract names Zambeze] That's an in-repo source plus an OSTI record, both from ORNL.
 
 ## Plain-language walkthrough
 - **What it is:** a Python system for running a science "campaign", a chain of tasks like moving data then processing it, across different computers, from big supercomputers to small "edge" machines near instruments. The README calls it "a distributed task orchestration system". [KNOWN: README]
-- **The problem:** experiments often span facilities. Data comes off an instrument in one place, gets moved, and gets crunched somewhere else, and doing each step by hand is slow and error-prone. Zambeze lets you describe the steps once and have agents carry them out. [KNOWN: README purpose; INFERRED: the scenario] The discovery-pass OSTI records tie it to cross-facility workflow research (PEARC 2024) and an OLCF report on DOE's Integrated Research Infrastructure (IRI). [KNOWN: catalog row]
+- **The problem:** experiments often span facilities. Data comes off an instrument in one place, gets moved, and gets crunched somewhere else, and doing each step by hand is slow and error-prone. Zambeze lets you describe the steps once and have agents carry them out. [KNOWN: README purpose; INFERRED: the scenario] A PEARC 2024 paper presents it as a framework for workflows that cross facilities and shows it on an electron microscopy case. [KNOWN: https://www.osti.gov/biblio/2483434]
 - **Key terms:**
   - An *agent* is a background program running on each machine that waits for work.
   - A *message queue* (here RabbitMQ) is a post office that holds task messages until an agent picks them up.
@@ -26,7 +26,7 @@
 - **Example:** the README's demo has a shell activity run ImageMagick (an image tool) to turn a folder of images into an animated GIF. [KNOWN: README, the example's docstring]
 
 ## How it works
-- **Messaging:** messages travel over RabbitMQ (through the `pika` library), and ZeroMQ (`pyzmq`) is also a dependency. Docker Compose files spin up a RabbitMQ broker and two agent containers for testing. [KNOWN: pyproject dependencies, `compose.yaml`, `deployment/README.md`]
+- **Messaging:** messages travel over RabbitMQ (through the `pika` library), and ZeroMQ (`pyzmq`) is also a dependency. One Docker Compose file starts a RabbitMQ broker on its own, and `deployment/compose-rabbit.yml` starts a broker and an agent container. [KNOWN: pyproject dependencies, `compose.yaml`, `deployment/compose-rabbit.yml`]
 - **Plugins:** each action type is a plugin with a message validator and a template generator. The shipped plugin module is `shell`. [KNOWN: `orchestration/plugin_modules/`]
 - **Transfers:** `globus_sdk` is a dependency, and the tests have Globus-specific markers. Globus is a widely used research data-transfer service. [KNOWN: pyproject.toml]
 - **Provenance hook:** if Flowcept is turned on in settings, the agent loads Flowcept's `ZambezeInterceptor` to record what ran. Provenance means a record of where results came from. [KNOWN: `src/zambeze/orchestration/agent/message_handler.py` lines 69-76, `deployment/compose-flowcept.yml`] That's code-level evidence for the Flowcept pairing the connections pass already mapped (link 114).
@@ -44,7 +44,7 @@
   - Correction for the catalog: the discovery-pass row says "2 contributors". The API's contributor pages give 8 and 11. [KNOWN]
 
 ## Who uses it / why it matters
-It's an early ORNL attempt at the "connect instruments and supercomputers" problem that DOE's IRI effort targets. [INFERRED from the OSTI titles in the catalog row] For usage evidence, see the usage section in `signals/zambeze.md`.
+It's an early ORNL attempt at the "connect instruments and supercomputers" problem that DOE's IRI effort targets. [INFERRED from the PEARC 2024 abstract] For usage evidence, see the usage section in `signals/zambeze.md`.
 
 ## Related projects
 - Flowcept (`flowcept`): an optional provenance integration in the code. [KNOWN]

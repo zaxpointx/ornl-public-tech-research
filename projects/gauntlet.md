@@ -3,7 +3,7 @@
 - Repo: https://github.com/ORNL/gauntlet
 - Docs: README only
 - License: MIT, copyright 2025 Oak Ridge National Laboratory [KNOWN: https://github.com/ORNL/gauntlet/blob/main/LICENSE]
-- Status: active but quiet [KNOWN: created 2025-07-09, last push 2025-07-18, GitHub API]
+- Status: quiet, last commit or release 2025-07-18 [KNOWN: GitHub API, 2026-12-22]. Created 2025-07-09 [KNOWN: GitHub API].
 
 
 ## Plain-language walkthrough
@@ -63,6 +63,6 @@ FEMA sponsorship suggests disaster and emergency use, such as estimating which b
 ## Sweep 2 notes (fact-check pass, 2026-10-24)
 - Corrected: the walkthrough still listed buffers only to 500 m. The README feature table has 50, 100, 250, 500 and 1000 meter buffer rows, so the walkthrough now matches the body.
 - Re-fetched the GitHub API (MIT, created 2025-07-09, last push 2025-07-18, 0 releases), README, OSTI code-157761 and 3001779. No contradictions.
-- CORROBORATED: 65 features. README "Purpose: To generate 65 measurements from geospatial polygon data"; OSTI code-157761 "generates 65 measures of a building's morphology"; OSTI 3001779 (Scientific Data, 2025-11-07) "a set of 65 unique features for every building for more than 131 million buildings". The journal paper is an independent publication.
+- KNOWN, in three ORNL sources that agree (first tagged CORROBORATED; changed 2026-12-22 because all three come from the same ORNL team): 65 features. README "Purpose: To generate 65 measurements from geospatial polygon data"; OSTI code-157761 "generates 65 measures of a building's morphology"; OSTI 3001779 (Scientific Data, 2025-11-07) "a set of 65 unique features for every building for more than 131 million buildings". The journal paper is peer reviewed, but it isn't an independent count.
 - Sponsors, OSTI code-157761: FEMA and "USDOE Office of Federal Energy Management Programs (FEMP)".
 - Staff name still withheld. Walkthrough present.

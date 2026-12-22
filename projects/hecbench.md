@@ -1,10 +1,10 @@
 # HeCBench
 - Official page: none separate. The README is the main doc. [KNOWN: repo homepage field is empty, GitHub API]
 - Repo: https://github.com/ORNL/HeCBench (default branch `master`)
-- Docs: `README.md` (about 1,900 lines, mostly a per-benchmark reference), `CMAKE_BUILD.md`, `benchmarks.yaml`, `results/README.md`. [KNOWN: repo files]
+- Docs: `README.md` (about 2,000 lines, mostly a per-benchmark reference), `CMAKE_BUILD.md`, `benchmarks.yaml`, `results/README.md`. [KNOWN: repo files]
 - Paper: Z. Jin and J. S. Vetter, "A Benchmark Suite for Improving Performance Portability of the SYCL Programming Model", IEEE ISPASS 2023, pp. 325-327, doi:10.1109/ISPASS57527.2023.00041 [KNOWN: README; not read]
-- License: BSD-3-Clause, and GitHub's API agrees. [KNOWN: LICENSE, GitHub API] Copyright is listed as "(c) 2020, Argonne National Laboratory" and "(c) 2020-, Oak Ridge National Laboratory", each with the same developer named. [KNOWN: LICENSE lines 3 and 4] Individual benchmarks are ported from other suites and may carry their own terms. [INFERRED: the README reference notes each benchmark's origin, e.g. "(opencl)" or "(cuda)"; not checked per folder]
-- Status: active. The last commit was 2026-10-22, and the repo was created 2020-08-06 UTC. There are no GitHub releases, so it ships as a rolling repo. [KNOWN: GitHub API, git log]
+- License: BSD-3-Clause, and GitHub's API agrees. [KNOWN: LICENSE, GitHub API] Copyright is listed as "(c) 2020, Argonne National Laboratory" and "(c) 2020-, Oak Ridge National Laboratory", each with the same developer named. [KNOWN: LICENSE lines 3 and 4] The README says that license covers HeCBench's own code, while datasets keep their source project's license, which may be GPL, LGPL, MPL or another. [KNOWN: README "Data licensing"] Benchmark code ported from other suites may also carry its own terms. [INFERRED: the README lists each benchmark's origin; not checked per folder]
+- Status: active. The last commit was 2026-12-18 (checked 2026-12-22), and the repo was created 2020-08-06 UTC. There are no GitHub releases, so it ships as a rolling repo. [KNOWN: GitHub API, git log]
 - Scope (rule 13): ORNL is named as copyright holder in the LICENSE, and the repo sits under github.com/ORNL. [KNOWN] The discovery-pass OSTI search found no record, so ORNL as research org comes from the LICENSE only.
 
 ## Plain-language walkthrough
@@ -20,9 +20,9 @@
 - **Example:** you run the `black-scholes` (finance) benchmark in its CUDA version on an NVIDIA GPU and its HIP version on an AMD GPU, then compare times to see whether one model leaves speed on the table. [INFERRED: an illustrative use; black-scholes is a listed benchmark]
 
 ## How it works
-- **One folder per benchmark per model:** `src/<name>-<model>`, for example `aes-cuda` and `aes-sycl`. That gives 555 distinct benchmark names, with 554 CUDA, 551 HIP, 542 SYCL and 361 OpenMP folders. [KNOWN: counted from `src/` on 2026-10-24]
+- **One folder per benchmark per model:** `src/<name>-<model>`, for example `aes-cuda` and `aes-sycl`. That gives 579 distinct benchmark names, with 578 CUDA, 577 HIP, 567 SYCL and 371 OpenMP folders. [KNOWN: counted from `src/` on 2026-12-22]
 - **Categories:** 19, from automotive and bioinformatics to cryptography, finance, machine learning and robotics. The README admits the grouping "is not accurate" but works as a starting point. [KNOWN: README headings, short quote]
-- **Security-relevant kernels:** the Cryptography category includes AES, ChaCha20, SHA-style hashes, secp256k1 (the elliptic curve Bitcoin uses) and ECDH. [KNOWN: README reference entries; INFERRED: the curve's use]
+- **Security-relevant kernels:** the Cryptography category includes AES, ChaCha20, a Keccak tree hash (Keccak is the design behind SHA-3) and ECDH. secp256k1 (the elliptic curve Bitcoin uses) is there too, but the README files it under Math. [KNOWN: README categories; INFERRED: the Keccak and Bitcoin notes, general knowledge]
 - **Build:** each folder has its own Makefile, and there's a newer top-level CMake system with presets per GPU type. CUDA needs 12.2+, ROCm 7.0+ and CMake 3.21+. [KNOWN: `CMAKE_BUILD.md`]
 - **Dependencies:** a few benchmarks need Boost, Eigen, GDAL, MPI, GPU-aware MPI or vendor collective-communication libraries like NCCL. [KNOWN: README]
 - **Data:** large inputs live outside git and are fetched with `dvc pull`. Where they're stored isn't described here (rule 16). [KNOWN: README]
@@ -30,9 +30,9 @@
 ## How the project is organized
 - `src/` (all benchmarks, plus shared `include/` and `scripts/`), `tools/` (the `hecbench` command-line tool, a results helper, a metadata generator), `cmake/`, `results/` (an older notes page comparing SYCL, DPCT and OpenMP on Intel integrated GPUs), `benchmarks.yaml` (auto-generated metadata), `convert_benchmarks.py`. [KNOWN: repo tree]
 - Languages: C++ about 44% by bytes, CUDA 25%, C 22%, Makefile 6%, then small shares of others. [KNOWN: GitHub languages API]
-- Contributors: 113 including anonymous commit authors, 29 GitHub accounts without them. The gap is large, which suggests many one-off commits under unlinked emails. [KNOWN: GitHub API; INFERRED: the reason]
-- CI: no GitHub Actions workflow folder was found in the clone. [KNOWN: no `.github/workflows/`]
-- Stars: 310. That shows attention, not users. [KNOWN: GitHub API]
+- Contributors (2026-12-22): 116 including anonymous commit authors, 32 GitHub accounts without them. The gap is large, which suggests many one-off commits under unlinked emails. [KNOWN: GitHub API; INFERRED: the reason]
+- CI: one GitHub Actions workflow, `codeql.yml` (CodeQL is a code-scanning tool). It wasn't there on 2026-10-24. We saw no workflow that builds or runs the benchmarks. [KNOWN: `.github/workflows/`, 2026-12-22]
+- Stars: 311. [KNOWN: GitHub API, 2026-12-22] That shows attention, not users.
 
 ## Who uses it / why it matters
 Benchmark suites like this are how compiler teams and labs check whether a new GPU or toolchain is any good before trusting it with science codes. [INFERRED] Use beyond the ISPASS paper is [UNKNOWN]; the connections-pass usage section will cover public traces.

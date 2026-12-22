@@ -3,7 +3,7 @@
 - Repo: https://github.com/ORNL/ReSolve (default branch `develop`). GitHub's description is "Library of GPU-resident linear solvers". [KNOWN: GitHub API]
 - License: a custom permissive UT-Battelle LLC and Battelle Memorial Institute license, "Copyright (c) 2023, UT-Battelle, LLC and Battelle Memorial Institute." It requires an acknowledgment naming both DOE contracts. [KNOWN: LICENSE lines 1-34]
   - The README badge and the DOE CODE record both call it BSD 3-clause, and the README says "BSD-style". The GitHub API says NOASSERTION. Recorded as stated: the LICENSE text is BSD-like but is not the standard BSD-3 wording. [KNOWN: README, DOE CODE, GitHub API; INFERRED: the comparison]
-- Status: active (rule 14). Release v0.99.4 came out 2026-09-25, the last commit on `develop` was 2026-10-06 15:41 ET, and the last push was 2026-10-18 20:16 UTC (4:16 PM ET). Not archived. [KNOWN: GitHub API, git log]
+- Status: active (rule 14). Release v0.99.4 came out 2026-09-25, the last commit on `develop` was 2026-10-06 15:41 ET, and the last push was 2026-10-18 20:16 UTC (4:16 PM ET). Not archived. [KNOWN: GitHub API, git log, checked 2026-12-22]
 - Scope (rule 13): CORROBORATED. DOE CODE code-114681 (released 2023-10-16, DOI 10.11578/dc.20231013.1) lists "Research Org.: Oak Ridge National Laboratory (ORNL), Oak Ridge, TN" and developer affiliations of PNNL and ORNL. The repo sits in the ORNL GitHub org. [KNOWN: https://www.osti.gov/doecode/biblio/114681, accessed 2026-10-24]
   - Org unit: not stated on any page I read. [UNKNOWN]
 
@@ -34,9 +34,9 @@
 
 ## How the project is organized
 - Top level: `resolve/` (the library: matrix, vector, random, workspace, utilities, lusol, hykkt, and the device folders), `examples/` (including `experimental/`), `tests/` (unit and functionality), `docs/` (Sphinx and Doxygen), `buildsystem/`, `cmake/` and `scripts/`. [KNOWN: repo tree]
-- Languages: C++ about 72.3% by bytes, Fortran 14.2% (the bundled LUSOL), CMake 3.9%, HIP 3.1%, CUDA 2.8%, and small amounts of Shell and Python. [KNOWN: GitHub languages API; INFERRED: that the Fortran is LUSOL]
+- Languages: C++ about 72.3% by bytes, Fortran 14.2% (the bundled LUSOL, `resolve/lusol/lusol.f90`), CMake 3.9%, HIP 3.1%, CUDA 2.8%, and small amounts of Shell and Python. [KNOWN: GitHub languages API, repo tree]
 - Build: CMake 3.22 or newer. Optional: SuiteSparse 5.0+ (KLU, AMD, COLAMD), CUDA 11.4+, and HIP/ROCm 6.4+. It has CMake presets, including a "cluster" preset. [KNOWN: README]
-- CI: GitHub Actions for documentation, pre-commit, and a Spack CPU build. Workflows named "ORNL Ascent Mirror", "ORNL Crusher Mirror" and a PNNL mirror push to non-public pipelines, which are out of scope (rule 16). [KNOWN: `.github/workflows/` file names]
+- CI: GitHub Actions for documentation, pre-commit, and a Spack CPU build. Workflows named "ORNL Ascent Mirror", "ORNL Crusher Mirror" and a PNNL mirror are still in the repo but switched off: their triggers are commented out or point at placeholder branches. The README says testing runs on every merge request through GitLab pipelines, and the repo has a `.gitlab-ci.yml`. Those pipelines are out of scope (rule 16). [KNOWN: `.github/workflows/`, README, `.gitlab-ci.yml`, read 2026-12-22]
 - Releases: v0.99.1 (2023-12-20), v0.99.2 (2025-11-05), v0.99.3 (2026-08-19) and v0.99.4 (2026-09-25). The CHANGELOG also has unreleased notes after 0.99.4 and a HyKKT section. [KNOWN: GitHub API, CHANGELOG]
 - History: 283 commits on `develop`. The first commit is 2023-05-02 UTC, and by year there are 142 in 2023, 29 in 2024, 66 in 2025 and 46 in 2026 so far. The repo was created 2023-07-19. It has 85 stars and 14 forks. [KNOWN: git log, GitHub API]
 - Contributors: 19 including anonymous commit authors, 15 GitHub accounts. [KNOWN: GitHub API]
@@ -52,7 +52,7 @@ GPU supercomputers like Frontier are fast at math but slow at moving data back a
 
 ## Known / Inferred / Unknown
 - KNOWN: license text and its disagreement with the badges, DOE CODE record, releases, dates, solver list, build needs, layout, counts, ECP credit, GridKit option.
-- INFERRED: the solver explanations, the bottleneck story, the OPF example, the Fortran-is-LUSOL point.
+- INFERRED: the solver explanations, the bottleneck story, the OPF example.
 - UNKNOWN: org unit, real-world users beyond GridKit's optional hook, timing of a 1.0 release.
 
 ## Sources (accessed 2026-10-24)
@@ -69,6 +69,6 @@ GPU supercomputers like Frontier are fast at math but slow at moving data back a
 ## GOAL.md questions (added 2026-10-24)
 - **Who pays (Q3):** the README credits the Exascale Computing Project, and DOE CODE lists USDOE. [KNOWN, above]
 - **Where in the tree (Q2):** ORNL, then the power grid and math libraries, as a solver used by grid tools (an optional GridKit hookup). [KNOWN, above]
-- **What it teaches about ORNL (Q8):** it's a two-lab project (ORNL and PNNL) with CI wired to each lab's own machines. That shows how code is tested on hardware outsiders can't see, and we only note that those pipelines exist. [KNOWN: workflows; INFERRED]
+- **What it teaches about ORNL (Q8):** it's a two-lab project (ORNL and PNNL) with GitLab CI settings for each lab. [KNOWN: `.gitlab/ornl`, `.gitlab/pnnl`] That suggests code gets tested on hardware outsiders can't see, and we only note that those settings exist. [INFERRED]
 - **Student angle (Q9):** it has a CONTRIBUTING.md. [KNOWN: tree] You'd need C++, linear algebra, and some GPU (CUDA or HIP) basics. [INFERRED]
 - **Searched without result (Q10):** any ExaGO reference to ReSolve (logged in not-found).
