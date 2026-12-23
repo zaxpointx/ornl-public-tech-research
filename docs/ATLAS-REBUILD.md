@@ -2,7 +2,7 @@
 
 This is the only tracker for splitting the research into four atlases with one shared search. A new session starts here, then runs `python3 docs/atlas-rebuild/move_map.py check`.
 
-**Where it stands (2026-12-22):** all five phases have been worked through on this computer. Two targets were missed on the first scored tests: facts 94 of 100 (target 97) and sealed questions 19 of 30 (target 26). Every fact miss is fixed. Search has been changed since, and a new sealed set scored 26 of 30. Everything is committed with signatures. Only this repo's working branch is pushed. The Cyber Atlas branch and the three new repos stay local, because they hold the private guides and need Cayden's yes.
+**Where it stands (2026-12-23):** all five phases have been worked through on this computer. Two targets were missed on the first scored tests: facts 94 of 100 (target 97) and sealed questions 19 of 30 (target 26). Every fact miss is fixed. Search has been changed since, and a new sealed set scored 26 of 30. Everything is committed with signatures. The three new repos are public. The rebuild branches here and in the Cyber Atlas are pushed and wait to be merged.
 
 ## Goal
 
@@ -75,7 +75,7 @@ What made the difference: about 6,000 everyday questions, each tied to the secti
 
 - Every entry and page went where the map says, and old public pages became one-line pointers. `move_map.py after` confirms each file, entry and pointer is in place.
 - The Cyber Atlas work is on a new local branch, `claude/atlas-rebuild`, built from PR 20 plus the six branches that never reached `main`.
-- Three new folders exist locally: `national-labs-atlas`, `software-engineering-atlas` and `atlas-search`.
+- Three new public repos: `national-labs-atlas`, `software-engineering-atlas` and `atlas-search`.
 - Search covers the four atlases and 48 outside guides, can filter to one atlas, and shows the evidence label, date and sources on each result.
 
 A fresh reviewer then compared the split with the originals. It found every entry had survived, and it found these faults, all fixed:
