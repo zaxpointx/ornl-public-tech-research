@@ -40,7 +40,7 @@ Change the rules in the script and rebuild. The checks prove nothing is unaccoun
 
 **Research was sitting unseen.** Six branches of the Cyber Atlas never reached its `main` and are not in its open pull request: five research reports from November 22 and a December 19 branch with 33 entries, eight project pages and a study of federal patch deadlines. The December gap report missed them. They are in the map now.
 
-**The biggest move is private to public.** `research-guides` is a private repo holding five long guides, about 44,000 words. Three belong in the labs atlas, one in cyber and one in software engineering. Moving them into public repos publishes them, so that waits for Cayden's yes.
+**The biggest move is private to public.** `research-guides` is a private repo holding five long guides, about 44,000 words. Three belong in the labs atlas, one in cyber and one in software engineering. Moving them into public repos publishes them, so that waited for Cayden's yes, given 2026-12-23.
 
 **Overlaps.** The map has 757 entries, and 98 of them repeat another one, mostly projects the unmerged reports also cover. That leaves 659. ADIOS2 and the Frontier guide are in both the software engineering and ORNL atlases, and Malcolm, Thorium and Buttercup each appear on two cyber branches. The famous hacks guide also overlaps `incidents/`.
 
@@ -93,8 +93,7 @@ Active means a commit on the default branch or a release in the last 12 months, 
 
 ## Needs Cayden
 
-- **Approve publishing the private guides.** They are already in place in the local atlases.
-- **Approve creating three GitHub repos** when the local versions are checked.
+- **Merge the two `claude/atlas-rebuild` branches**, here and in the Cyber Atlas. Until the cyber one merges, a few links from the other atlases to new cyber pages give a 404.
 - **Hold or merge [Cyber Atlas PR 20](https://github.com/zaxpointx/cyber-learning-atlas/pull/20).** Suggestion: hold it, because merging publishes the software engineering pages at an address they are about to leave. The rebuild branch already contains it.
 - **Close or merge [PR 3](https://github.com/zaxpointx/ornl-public-tech-research/pull/3) here.** It rewords "OSINT" as "public research" in four files, including the README that phase 5 rewrites. Suggestion: carry the wording into phase 5 and close it.
 - **Decide on PRs 1 and 2 here.** Both are automatic GitHub Actions updates and don't touch the rebuild.
@@ -105,6 +104,7 @@ Active means a commit on the default branch or a release in the last 12 months, 
 - 2026-12-21: homes are decided by who made a project, not its subject, so Cayden's request to keep the labs separate has one clear test.
 - 2026-12-21: new repos start from copies, not rewritten history. Rewriting would create many new unsigned commits, and the originals stay available.
 - 2026-12-21: `research-guides` stays as the private original.
+- 2026-12-23: Cayden approved publishing. The three new repos are public with four of the five guides. The fifth is on the pushed cyber branch. Wording that hinted at one reader's school year was made neutral first.
 - 2026-12-21: uncertain makers were settled from primary sources. EPICS began at Los Alamos and Argonne joined, so it is national labs. OpenMC (MIT), Legion (Stanford) and HDF5 (NCSA at Illinois) are software engineering. The hls4ml tool goes to national labs because Fermilab is first-named on its paper. The neutron proof goes to cyber because Princeton is first-named.
 - 2026-12-21: Zeek stays in cyber as a usage guide. It began at Berkeley Lab in 1995 as Bro and is independent today, so the labs atlas links to it.
 - 2026-12-21: entries that bundle several tools, such as Ghidra with Kaiju and OGhidra, are split so a merge can't swallow one.
@@ -118,9 +118,10 @@ Grok Bot owns that file, so this is only a suggestion. Add one line under "Where
 
 ## Handoff, 2026-12-22
 
-All five folders are committed. This repo's `claude/atlas-rebuild` branch is pushed and not merged. The other four are local only.
+All five folders are committed. This repo's and the Cyber Atlas's `claude/atlas-rebuild` branches are pushed and not merged. The three new repos were published on 2026-12-23.
 
 **Still weak**
+- GitHub's link check is red in two new repos. Software engineering: three links that wait for the cyber merge. National labs: one of those, a Y-12 job post already recorded as closed, and four Los Alamos pages that open normally but answer GitHub's servers with 404.
 - The facts score is 94, below the 97 target. A fresh 100 would show whether the later fixes raised it.
 - Search can say "On topic" when one specific fact is missing, such as a salary or a price.
 - Some everyday questions for the outside guides were written from headings and openings, not full sections.
