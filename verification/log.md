@@ -953,3 +953,18 @@ First source pass by the researcher. Independent referee review is pending.
 | StreamToxWatch license, activity and contents | GitHub API: Apache-2.0, 21 commits ending 2023-07-29, 14 files; pinned source files read. | Verified. The owner's explainer called it the closest match to HIT-HD; corrected here: the code is a scaffold with no detection logic. |
 | "CAISER's TinyML work" | ORNL CAISER page states a TinyML capability. The federated TinyML papers name ORNL but not CAISER. | Partly verified. CAISER's TinyML mandate is known; which papers belong to it is unknown. |
 | Living Off the LLM venue (from the explainer) | Not re-fetched this round. The owner's Photon lab notes say "IEEE Security and Privacy, 2026"; the explainer wrote "IEEE S&P 2026". | Unverifiable this round. The magazine and the conference share the name, so the explainer's wording is ambiguous. |
+
+## 2026-12-22: CAISER coverage check
+
+The researcher added [ten papers](../atlas/cyber/caiser.md). An independent referee who did not write them checked about 80 statements; about 65 held. The researcher confirmed the main corrections at the source and applied all of them. The fixes had no second review.
+
+| Claim | Evidence checked | Verdict |
+|---|---|---|
+| Adversarial Binaries has no confirmed CAISER tie | Crossref 10.1145/3706573 | Wrong. The record lists CAISER for both authors. |
+| 3D patches paper: full text unavailable | OSTI full text of 3376475 | Wrong. The first download was a rate-limit page. Results and limits now come from the paper. |
+| FATHOMS-RAG error rates and hardest category | Paper, table II | Overstated by following the paper's prose. Replaced with table values. |
+| Fingerprinting defense beats the three-question attack | Paper, defense section | Misleading. It was measured against LLMmap. |
+| HiPS removal rate of 90% or more | Paper, table 1 | Corrected to 88% to 94%. |
+| Living Off the LLM venue, open since 2026-12-20 | Crossref 10.1109/MSEC.2026.3659035 | Settled: IEEE Security & Privacy magazine, volume 24, May 2026. |
+
+Not independently checked: ornl.gov pages (the referee could not open them) and the text of the book chapter.

@@ -269,3 +269,6 @@ The independent referee followed the previously documented Cyberwheel emulator R
 | 2026-12-20 | semantic-stealth, compounded-size-reduction-robustness, rogue-ai-monitoring, streamtoxwatch, federated-tinyml-ids | Names in this repository and cyber-learning-atlas | ripgrep over catalog, leads, atlas guide, cards and cyber-learning-atlas | No matches before this round. |
 | 2026-12-20 | semantic-stealth, compounded-size-reduction-robustness | Public code | ORNL publication pages and OSTI records | No code or repository link shown. GitHub itself was not searched. |
 | 2026-12-20 | federated-tinyml-ids | CAISER named as the home of the work | OSTI 3002487, ORNL journal listing, ORNL CAISER page | Neither paper record names CAISER; the CAISER page names no paper. |
+| 2026-12-22 | hips-clip-attack, adversarial-3d-patches, mia-distribution-shift, llm-adversarial-engines, adversarial-binaries-survey, llm-fingerprinting, living-off-the-llm, compound-data-poisoning | Public code | GitHub repository search by keywords; the papers' own text | No matching repository and no code link in the papers. |
+| 2026-12-22 | adversarial-ai-reality-chapter | Free full text | ORNL publication page, Crossref | Only the abstract was read. |
+| 2026-12-22 | llm-fingerprinting, living-off-the-llm | CAISER named | Full text of both papers | Neither names CAISER. |

@@ -143,6 +143,7 @@ The full cyber map, including 24 projects not yet in the catalog and the divisio
   - Linux forensics and telemetry: Systemd Snapshot (offline systemd boot-graph analysis), eBPF Community ID.
   - Privacy engineering: PRESTO (automatic differential-privacy mechanism selection), PETINA, Privacy Algorithms for Streaming Data, Route Sanitizer.
   - Other: nv (Nessus treemap), MCR Container Tools.
+- [CAISER and possibly related work found so far](atlas/cyber/caiser.md), including ten papers added 2026-12-22.
 - CAISER-linked leads (rows in [discovery/leads.csv](discovery/leads.csv); sources in [the 2026-12-20 report](discovery/scouting/2026-12-20-caiser-gaps.md)):
   - Attacks on models: [Semantic Stealth](cards/semantic-stealth-caiser.json) (LLM-written text patches) and [compounded model size reductions](cards/compounded-size-reduction-robustness.json) (shrinking lowers robustness).
   - Monitoring: [rogue AI progression indicators](cards/rogue-ai-monitoring.json) and [StreamToxWatch](cards/streamtoxwatch-scaffold.json) (a scaffold on a personal account; ORNL attribution [UNKNOWN]).

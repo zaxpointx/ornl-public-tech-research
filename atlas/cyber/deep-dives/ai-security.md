@@ -14,6 +14,8 @@ ORNL works both directions at once:
 - Initial focus areas: AI for cybersecurity, biometrics, geospatial intelligence and nuclear nonproliferation. [KNOWN: launch story]
 - Today's page describes end-to-end assessments across hardware, software, data supply chains, cyber-physical interfaces and human processes, plus testing at exascale. [KNOWN: CAISER page]
 
+- Papers linked or possibly linked to the center, with how sure each link is: [CAISER page](../caiser.md).
+
 ## How the pieces fit
 
 ```mermaid
