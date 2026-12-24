@@ -198,7 +198,7 @@
       "brief": "projects/hecbench.md",
       "signals": "signals/hecbench.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: HPC/benchmarking; BSD-3-Clause; last push 2026-10-22; collection of small heterogeneous-computing benchmark kernels across CUDA/HIP/SYCL/OpenMP [INFERRED: from repo name/contents]; ~310 stars, most-starred ORNL org repo [KNOWN]; accessed 2026-10-24; [OSTI check 2026-10-24] OSTI records API q=\"HeCBench\" and 'HeCBench benchmark': no hits; ORNL research org unconfirmed; OSTI license n/a"
+      "catalog_notes": "subdomain: HPC/benchmarking; BSD-3-Clause; last commit 2026-12-18; collection of small heterogeneous-computing benchmark kernels across CUDA/HIP/SYCL/OpenMP [INFERRED: from repo name/contents]; ~310 stars, most-starred ORNL org repo [KNOWN]; accessed 2026-10-24; [check 2026-12-22] the OSTI records API returns 25 records for HeCBench, including ORNL's ChatPORT papers 3009454 and 3009431 [KNOWN: https://www.osti.gov/api/v1/records?q=HeCBench]; DOE CODE search: none found"
     },
     {
       "id": "hydragnn",
@@ -211,7 +211,7 @@
       "brief": "projects/hydragnn.md",
       "signals": "signals/hydragnn.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: AI/materials; BSD-3-Clause; last push 2026-10-24; distributed PyTorch multi-headed graph neural networks for predicting materials/molecular properties at scale [KNOWN: repo description]; accessed 2026-10-24; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md"
+      "catalog_notes": "subdomain: AI/materials; BSD-3-Clause; last push 2026-10-24; distributed PyTorch multi-headed graph neural networks for predicting materials/molecular properties at scale [KNOWN: repo description]; accessed 2026-10-24; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md; [check 2026-12-22] DOE CODE record 65891 lists ORNL as site owner [KNOWN: https://www.osti.gov/doecode/biblio/65891]"
     },
     {
       "id": "resolve",
@@ -226,7 +226,7 @@
       "deep_dive_mentions": [
         "deep-dives/grid-tools.md"
       ],
-      "catalog_notes": "subdomain: HPC/numerical libraries; License: custom permissive UT-Battelle LLC + Battelle Memorial Institute license (LICENSE file; GitHub API shows NOASSERTION) [KNOWN: repo LICENSE]; ORNL record in DOE CODE code-114681 [KNOWN: osti.gov]; Battelle co-copyright suggests PNNL co-development [INFERRED]; last push 2026-10-18; library of GPU-resident linear solvers [KNOWN: repo description]; likely used by grid optimization [INFERRED: unverified]; accessed 2026-10-24; fact-check 2026-10-24: license corrected; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md"
+      "catalog_notes": "subdomain: HPC/numerical libraries; License: custom permissive UT-Battelle LLC + Battelle Memorial Institute license (LICENSE file; GitHub API shows NOASSERTION) [KNOWN: repo LICENSE]; ORNL record in DOE CODE code-114681 [KNOWN: osti.gov]; co-developed with PNNL [KNOWN: https://www.osti.gov/doecode/biblio/114681 lists developers at both labs]; last push 2026-10-18; library of GPU-resident linear solvers [KNOWN: repo description]; likely used by grid optimization [INFERRED: unverified]; accessed 2026-10-24; fact-check 2026-10-24: license corrected; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md"
     },
     {
       "id": "tasmanian",
@@ -239,7 +239,7 @@
       "brief": "projects/tasmanian.md",
       "signals": "signals/tasmanian.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: HPC/uncertainty quantification; BSD-3-Clause (LICENSE file; GitHub API shows NOASSERTION) [KNOWN: repo LICENSE]; ORNL software record OSTI 1231809 [KNOWN: osti.gov]; last push 2026-10-19; toolkit for sparse-grid and adaptive surrogate models used in uncertainty quantification [KNOWN: repo description + OSTI]; accessed 2026-10-24; fact-check 2026-10-24: license corrected; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md"
+      "catalog_notes": "subdomain: HPC/uncertainty quantification; BSD-3-Clause (LICENSE file; GitHub API shows NOASSERTION) [KNOWN: repo LICENSE]; ORNL software record OSTI 1231809 [KNOWN: osti.gov]; last commit 2026-12-09, release v8.3 (2026-11-04); toolkit for sparse-grid and adaptive surrogate models used in uncertainty quantification [KNOWN: repo description + OSTI]; accessed 2026-10-24; fact-check 2026-10-24: license corrected; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md"
     },
     {
       "id": "additivefoam",
@@ -254,20 +254,20 @@
       "deep_dive_mentions": [
         "deep-dives/additive-manufacturing.md"
       ],
-      "catalog_notes": "subdomain: materials/additive manufacturing; GPL-3.0-or-later (LICENSE file; GitHub API shows NOASSERTION) [KNOWN: repo LICENSE]; ORNL record in DOE CODE code-108345 [KNOWN: osti.gov]; last push 2026-09-21; heat and mass transfer simulation for additive manufacturing built on OpenFOAM [KNOWN: README]; metal AM focus [INFERRED: not stated in README intro]; accessed 2026-10-24; fact-check 2026-10-24: license and tag corrected; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md; DOE CODE code-108345 seen in a search and lists research org ORNL"
+      "catalog_notes": "subdomain: materials/additive manufacturing; GPL-3.0-or-later (LICENSE file; GitHub API shows NOASSERTION) [KNOWN: repo LICENSE]; ORNL record in DOE CODE code-108345 [KNOWN: osti.gov]; last push to main 2026-09-21; heat and mass transfer simulation for additive manufacturing built on OpenFOAM [KNOWN: README]; metal AM focus [INFERRED: not stated in README intro]; accessed 2026-10-24; fact-check 2026-10-24: license and tag corrected; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md; DOE CODE code-108345 seen in a search and lists research org ORNL; [check 2026-12-22] side branch develop-v3.0.0 has a commit from 2026-12-08 [KNOWN: GitHub branches]"
     },
     {
       "id": "cyberwheel",
       "name": "Cyberwheel",
       "domain": "cyber",
-      "recorded_status": "active",
+      "recorded_status": "quiet",
       "primary_url": "https://github.com/ORNL/cyberwheel",
       "repository_url": "https://github.com/ORNL/cyberwheel",
       "recorded_org_evidence": "[UNKNOWN]",
       "brief": "projects/cyberwheel.md",
       "signals": "signals/cyberwheel.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: cybersecurity/AI; MIT; last push 2025-08-26 (borderline active); reinforcement-learning simulation environment for training autonomous cyber-defense agents [KNOWN: repo description]; accessed 2026-10-24; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md; OSTI code-134699 seen in a search"
+      "catalog_notes": "subdomain: cybersecurity/AI; MIT; last push 2025-08-26 (borderline active); reinforcement-learning simulation environment for training autonomous cyber-defense agents [KNOWN: repo description]; accessed 2026-10-24; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md; OSTI code-134699 seen in a search; status checked 2026-12-22: last commit or release 2025-08-26 [KNOWN: GitHub API]"
     },
     {
       "id": "iris",
@@ -280,7 +280,7 @@
       "brief": "projects/iris.md",
       "signals": "signals/iris.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: HPC/programming models; BSD-3-Clause; last push 2026-02-10; runtime unifying multiple programming platforms across heterogeneous devices [KNOWN: repo description]; accessed 2026-10-24; [OSTI check 2026-10-24] OSTI q=\"IRIS\" heterogeneous and 'IRIS runtime': no relevant hits; unconfirmed"
+      "catalog_notes": "subdomain: HPC/programming models; BSD-3-Clause; latest release v4.0.0 (2026-11-03); runtime unifying multiple programming platforms across heterogeneous devices [KNOWN: repo description]; accessed 2026-10-24; [OSTI check 2026-10-24] OSTI q=\"IRIS\" heterogeneous and 'IRIS runtime': no relevant hits; unconfirmed; [check 2026-12-22] DOE CODE record 65921 lists ORNL as site owner [KNOWN: https://www.osti.gov/doecode/biblio/65921]"
     },
     {
       "id": "flowcept",
@@ -293,7 +293,7 @@
       "brief": "projects/flowcept.md",
       "signals": "signals/flowcept.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: AI/data provenance; MIT; last push 2026-08-12; captures runtime provenance of AI and scientific workflows [KNOWN: repo description]; accessed 2026-10-24; [OSTI check 2026-10-24] OSTI q=\"Flowcept\" and 'Flowcept provenance': only unrelated ORNL record code-185154 (REDI); no Flowcept record found; unconfirmed"
+      "catalog_notes": "subdomain: AI/data provenance; MIT; last commit on main 2026-07-20 (v1.0.3), side-branch push 2026-08-12; captures runtime provenance of AI and scientific workflows [KNOWN: repo description]; accessed 2026-10-24; [OSTI check 2026-10-24] OSTI q=\"Flowcept\" and 'Flowcept provenance': only unrelated ORNL record code-185154 (REDI); no Flowcept record found; unconfirmed"
     },
     {
       "id": "datafed",
@@ -306,7 +306,7 @@
       "brief": "projects/datafed.md",
       "signals": "signals/datafed.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: data management; License: custom UT-Battelle permissive (\"DataFed, Version 1\"), per LICENSE.md [editor 2026-10-24, from reading-pass brief; GitHub API shows NOASSERTION]; last push 2026-10-23; federated system for managing and sharing scientific data across facilities [KNOWN: repo description]; accessed 2026-10-24; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md [editor 2026-10-24: org_unit updated from signals/datafed.md (discovery pass); was INFERRED OLCF/CCS-related; fact-check signals sweep 2026-10-24: confirmed]"
+      "catalog_notes": "subdomain: data management; License: custom UT-Battelle permissive (\"DataFed, Version 1\"), per LICENSE.md [editor 2026-10-24, from reading-pass brief; GitHub API shows NOASSERTION]; latest release v5.3.0 (December 2026); federated system for managing and sharing scientific data across facilities [KNOWN: repo description]; accessed 2026-10-24; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md [editor 2026-10-24: org_unit updated from signals/datafed.md (discovery pass); was INFERRED OLCF/CCS-related; fact-check signals sweep 2026-10-24: confirmed]"
     },
     {
       "id": "gridkit",
@@ -321,7 +321,7 @@
       "deep_dive_mentions": [
         "deep-dives/grid-tools.md"
       ],
-      "catalog_notes": "subdomain: energy/power grid; License: custom UT-Battelle permissive (BSD-like), per LICENSE file [editor 2026-10-24, from reading-pass brief; GitHub API shows NOASSERTION]; last push 2026-10-23; modeling framework for power-system simulation and analysis [KNOWN: repo description]; accessed 2026-10-24; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md"
+      "catalog_notes": "subdomain: energy/power grid; License: custom UT-Battelle permissive (BSD-like), per LICENSE file [editor 2026-10-24, from reading-pass brief; GitHub API shows NOASSERTION]; last commit on develop 2026-12-21; modeling framework for power-system simulation and analysis [KNOWN: repo description]; accessed 2026-10-24; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md; [check 2026-12-22] first software paper found: arXiv 2612.04603 (2026-12-02), Texas A&M and ORNL authors [KNOWN: https://arxiv.org/abs/2612.04603]"
     },
     {
       "id": "thermochimica",
@@ -336,7 +336,7 @@
       "deep_dive_mentions": [
         "deep-dives/nuclear-reactor-software.md"
       ],
-      "catalog_notes": "subdomain: nuclear/materials thermodynamics; BSD-3-Clause; last push 2026-07-23; library computing chemical equilibrium and phases, used in nuclear-fuel modeling [KNOWN description; nuclear use INFERRED]; accessed 2026-10-24; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md"
+      "catalog_notes": "subdomain: nuclear/materials thermodynamics; BSD-3-Clause; last push 2026-10-27; library computing chemical equilibrium and phases, used in nuclear-fuel modeling [KNOWN description; nuclear use INFERRED]; accessed 2026-10-24; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md; [check 2026-12-22] DOE CODE record 7874 (2017-08-16) lists ORNL; earliest public record found is the December 2012 user manual [KNOWN: https://www.osti.gov/doecode/biblio/7874 and https://www.osti.gov/biblio/1056995]"
     },
     {
       "id": "xolotl",
@@ -349,7 +349,7 @@
       "brief": "projects/xolotl.md",
       "signals": "signals/xolotl.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: fusion/materials; BSD-3-Clause (LICENSE file; GitHub API shows NOASSERTION) [KNOWN: repo LICENSE]; multi-institution copyright incl. UT-Battelle, Univ. of Tennessee, UChicago Argonne, others [KNOWN: repo LICENSE]; no DOE CODE record found [UNKNOWN]; last push 2026-10-21; spatially dependent cluster-dynamics simulator for plasma-facing material damage [KNOWN description; application INFERRED]; accessed 2026-10-24; fact-check 2026-10-24: license corrected; [OSTI check 2026-10-24] no OSTI hits per earlier fact-check and reading-pass findings (not re-run); ORNL research org KNOWN via OSTI 1513390 (ORNL paper, ASCR-funded) [fact-check 2026-10-24]"
+      "catalog_notes": "subdomain: fusion/materials; BSD-3-Clause (LICENSE file; GitHub API shows NOASSERTION) [KNOWN: repo LICENSE]; multi-institution copyright incl. UT-Battelle, Univ. of Tennessee, UChicago Argonne, others [KNOWN: repo LICENSE]; last push 2026-10-21; spatially dependent cluster-dynamics simulator for plasma-facing material damage [KNOWN description; application INFERRED]; accessed 2026-10-24; fact-check 2026-10-24: license corrected; ORNL research org KNOWN via OSTI 1513390 (ORNL paper, ASCR-funded) [fact-check 2026-10-24]; [check 2026-12-22] DOE CODE record 63304 lists ORNL as site owner [KNOWN: https://www.osti.gov/doecode/biblio/63304]"
     },
     {
       "id": "mantid",
@@ -362,7 +362,7 @@
       "brief": "projects/mantid.md",
       "signals": "signals/mantid.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: neutrons/data reduction; GPL-3.0; last push 2026-10-24; framework for reducing and analyzing neutron and muon scattering data, used at SNS/HFIR [INFERRED: co-developed with ISIS etc.]; accessed 2026-10-24; [OSTI check 2026-10-24] no OSTI hits per earlier fact-check and reading-pass findings (not re-run); ORNL research org unconfirmed"
+      "catalog_notes": "subdomain: neutrons/data reduction; GPL-3.0; last push 2026-12-22; latest stable release v7.0.0 (2026-10-30); framework for reducing and analyzing neutron and muon scattering data, used at SNS/HFIR [INFERRED: co-developed with ISIS etc.]; accessed 2026-10-24; [OSTI check 2026-10-24] no OSTI hits per earlier fact-check and reading-pass findings (not re-run); ORNL research org unconfirmed"
     },
     {
       "id": "snapred",
@@ -375,20 +375,20 @@
       "brief": "projects/snapred.md",
       "signals": null,
       "deep_dive_mentions": [],
-      "catalog_notes": "GPL-3.0; last push 2026-10-19; desktop app managing data lifecycle for the SNAP diffractometer [KNOWN description]; low stars; accessed 2026-10-24; [OSTI check 2026-10-24] OSTI q=\"SNAPRed\": no hits; unconfirmed"
+      "catalog_notes": "GPL-3.0; last commit 2026-12-21; desktop app managing data lifecycle for the SNAP diffractometer [KNOWN description]; low stars; accessed 2026-10-24; [check 2026-12-22] OSTI 3012509 (SoftwareX, 2025-12-08) lists research org ORNL and sponsor BES [KNOWN: https://www.osti.gov/biblio/3012509]"
     },
     {
       "id": "exatn",
       "name": "ExaTN",
       "domain": "quantum",
-      "recorded_status": "unknown",
+      "recorded_status": "quiet",
       "primary_url": "https://github.com/ORNL-QCI/exatn",
       "repository_url": "https://github.com/ORNL-QCI/exatn",
       "recorded_org_evidence": "[INFERRED: ORNL-QCI org]",
       "brief": "projects/exatn.md",
       "signals": "signals/exatn.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: quantum computing/HPC; BSD-3-Clause [KNOWN: repo LICENSE]; ORNL record in DOE CODE code-45739 [KNOWN: osti.gov]; last push 2023-07-24, not formally archived on GitHub [KNOWN: GitHub API]; hierarchical tensor-network library at exascale [KNOWN description]; accessed 2026-10-24; fact-check 2026-10-24: status archived->unknown; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md"
+      "catalog_notes": "subdomain: quantum computing/HPC; BSD-3-Clause [KNOWN: repo LICENSE]; ORNL record in DOE CODE code-45739 [KNOWN: osti.gov]; last push 2023-07-24, not formally archived on GitHub [KNOWN: GitHub API]; hierarchical tensor-network library at exascale [KNOWN description]; accessed 2026-10-24; fact-check 2026-10-24: status archived->unknown; [OSTI check 2026-10-24] ORNL research org confirmed on OSTI/DOE CODE per earlier fact-check and reading-pass findings (not re-run); see verification/log.md; status checked 2026-12-22: last commit or release 2023-07-19 [KNOWN: GitHub API]"
     },
     {
       "id": "olcf-user-docs",
@@ -401,7 +401,7 @@
       "brief": "projects/olcf-user-docs.md",
       "signals": null,
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: HPC/facility docs; License [UNKNOWN] (none in API); last push 2026-10-23; source for public user guides of OLCF systems like Frontier [KNOWN]; accessed 2026-10-24; [OSTI check 2026-10-24] OSTI q=\"OLCF\" documentation: no record for the docs (only OLCF Test Harness code-153320); unconfirmed; docs are not a code record [INFERRED]"
+      "catalog_notes": "subdomain: HPC/facility docs; License [UNKNOWN] (none in API); last push 2026-12-17; source for public user guides of OLCF systems like Frontier [KNOWN]; accessed 2026-10-24; [OSTI check 2026-10-24] OSTI q=\"OLCF\" documentation: no record for the docs (only OLCF Test Harness code-153320); unconfirmed; docs are not a code record [INFERRED]"
     },
     {
       "id": "gedi-tutorials",
@@ -427,7 +427,7 @@
       "brief": "projects/daymet.md",
       "signals": "signals/daymet.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: gridded daily weather data; 1 km daily temperature/precipitation/etc. grids for North America, with pixel-extraction tool and REST services [KNOWN: daymet.ornl.gov]; last push 2025-03-29; data product V4 released 2020-12-15 [KNOWN]; accessed 2026-10-24; [discovery 2026-10-24] license: custom UT-Battelle permissive open source license (helper-script repo) https://raw.githubusercontent.com/ornldaac/daymet-single-pixel-batch/master/LICENSE.md; DOE CODE record: none found; ORNL ownership from daymet.ornl.gov [KNOWN]"
+      "catalog_notes": "subdomain: gridded daily weather data; 1 km daily temperature/precipitation/etc. grids for North America, with pixel-extraction tool and REST services [KNOWN: daymet.ornl.gov]; last push 2025-03-29; data product V4 released 2020-12-15 [KNOWN]; accessed 2026-10-24; [discovery 2026-10-24] license: custom UT-Battelle permissive open source license (helper-script repo) https://raw.githubusercontent.com/ornldaac/daymet-single-pixel-batch/master/LICENSE.md; DOE CODE record: none found; ORNL ownership from daymet.ornl.gov [KNOWN]; status basis: product (data updated yearly); helper repo quiet since 2025-03-29"
     },
     {
       "id": "tesvis-modis",
@@ -440,7 +440,7 @@
       "brief": "projects/tesvis-modis.md",
       "signals": "signals/tesvis-modis.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: remote-sensing data services; site-level subsets of satellite land products via web tool and REST API, with LP DAAC [KNOWN: modis.ornl.gov]; license [UNKNOWN]; status from live site, release date [UNKNOWN]; accessed 2026-10-24"
+      "catalog_notes": "subdomain: remote-sensing data services; site-level subsets of satellite land products via web tool and REST API, with LP DAAC [KNOWN: modis.ornl.gov]; license [UNKNOWN]; status from live site, release date [UNKNOWN]; accessed 2026-10-24; status basis: live service"
     },
     {
       "id": "e3sm-elm",
@@ -449,11 +449,11 @@
       "recorded_status": "active",
       "primary_url": "https://e3sm.org/",
       "repository_url": "https://github.com/E3SM-Project/E3SM",
-      "recorded_org_evidence": "[INFERRED: ORNL is an E3SM partner lab; ORNL's ELM role not verified this batch]",
+      "recorded_org_evidence": "[INFERRED: ORNL is an E3SM partner lab; ORNL people have held land group lead or deputy roles in phases 1, 3 and 4 per the e3sm.org leadership pages [KNOWN]; division [UNKNOWN]]",
       "brief": "projects/e3sm-elm.md",
       "signals": "signals/e3sm-elm.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: Earth system / land model; land component of DOE's E3SM climate model, part of the multi-lab E3SM repo; last push 2026-10-24; dedupe: ORNL/E3SM fork (stale) not added; accessed 2026-10-24; [discovery 2026-10-24] license: BSD-3-Clause (copyright UChicago Argonne; separable pieces under other licenses) https://raw.githubusercontent.com/E3SM-Project/E3SM/master/LICENSE; DOE CODE records https://www.osti.gov/doecode/biblio/148889 (v3.0.2) and /123310 (v3.0.0, ELM described as the land component) list developer 'E3SM Project, DOE'; ORNL not listed as research org in the records seen, so ORNL role stays [UNKNOWN]"
+      "catalog_notes": "subdomain: Earth system / land model; land component of DOE's E3SM climate model, part of the multi-lab E3SM repo; last push 2026-10-24; dedupe: ORNL/E3SM fork (stale) not added; accessed 2026-10-24; [discovery 2026-10-24] license: BSD-3-Clause (copyright UChicago Argonne; separable pieces under other licenses) https://raw.githubusercontent.com/E3SM-Project/E3SM/master/LICENSE; DOE CODE records https://www.osti.gov/doecode/biblio/148889 (v3.0.2) and /123310 (v3.0.0, ELM described as the land component) list developer 'E3SM Project, DOE'; those two records do not list ORNL, but the v3.2.0 record (code-195759) lists eight labs including ORNL [KNOWN: DOE CODE, 2026-12-22]"
     },
     {
       "id": "data-workflow",
@@ -466,7 +466,7 @@
       "brief": "projects/data-workflow.md",
       "signals": "signals/data-workflow.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: facility data pipeline; manages and reports on automated processing of SNS experiment data [KNOWN: repo description]; BSD-3-Clause; last push 2026-10-23; accessed 2026-10-24"
+      "catalog_notes": "subdomain: facility data pipeline; manages and reports on automated processing of SNS experiment data [KNOWN: repo description]; BSD-3-Clause; last commit 2026-12-04, latest release v3.12.1 (2026-11-06); accessed 2026-10-24"
     },
     {
       "id": "pyrs",
@@ -479,7 +479,7 @@
       "brief": "projects/pyrs.md",
       "signals": null,
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: residual stress; reduces and visualizes residual-stress diffraction data from HB2B [KNOWN: repo description]; GPL-3.0; last push 2026-10-23; accessed 2026-10-24"
+      "catalog_notes": "subdomain: residual stress; reduces and visualizes residual-stress diffraction data from HB2B [KNOWN: repo description]; GPL-3.0 per LICENSE, though pyproject.toml says MIT; last push 2026-12-21, newest tag v2.1.1 (2026-12-02); sponsor BES [KNOWN: https://www.osti.gov/biblio/17315105]; accessed 2026-10-24; [check 2026-12-22] DOE CODE record 68896 lists ORNL as site owner [KNOWN: https://www.osti.gov/doecode/biblio/68896]"
     },
     {
       "id": "3dthesis",
@@ -530,33 +530,33 @@
       "id": "vivaldi",
       "name": "Vivaldi",
       "domain": "AI/data",
-      "recorded_status": "unknown",
+      "recorded_status": "quiet",
       "primary_url": "https://github.com/ORNL/vivaldi",
       "repository_url": "https://github.com/ORNL/vivaldi",
       "recorded_org_evidence": "[UNKNOWN]",
       "brief": "projects/vivaldi.md",
       "signals": null,
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: geospatial building ML; ML pipeline estimating building heights building by building [KNOWN: repo description]; last push 2024-04-19 (stale); accessed 2026-10-24; [discovery 2026-10-24] license: custom UT-Battelle permissive https://raw.githubusercontent.com/ORNL/vivaldi/main/LICENSE.txt; DOE CODE https://www.osti.gov/doecode/biblio/126052 lists the developer as ORNL-affiliated, and also points to a copy under a personal GitHub account (left out here; cite the ORNL repo or the DOE CODE record) [KNOWN]"
+      "catalog_notes": "subdomain: geospatial building ML; ML pipeline estimating building heights building by building [KNOWN: repo description]; last push 2024-04-19 (stale); accessed 2026-10-24; [discovery 2026-10-24] license: custom UT-Battelle permissive https://raw.githubusercontent.com/ORNL/vivaldi/main/LICENSE.txt; DOE CODE https://www.osti.gov/doecode/biblio/126052 lists the developer as ORNL-affiliated, and also points to a copy under a personal GitHub account (left out here; cite the ORNL repo or the DOE CODE record) [KNOWN]; status checked 2026-12-22: last commit or release 2024-04-19 [KNOWN: GitHub API]; [check 2026-12-22] code comments give the training data as all US states in FEMA USA Structures, about 31 million rows [KNOWN: src/rfe.py]"
     },
     {
       "id": "mind-the-gap",
       "name": "Mind the Gap",
       "domain": "AI/data",
-      "recorded_status": "unknown",
+      "recorded_status": "quiet",
       "primary_url": "https://github.com/ORNL/mind_the_gap",
       "repository_url": "https://github.com/ORNL/mind_the_gap",
       "recorded_org_evidence": "[UNKNOWN]",
       "brief": "projects/mind-the-gap.md",
       "signals": null,
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: geospatial data quality; detects areas missing from building-footprint datasets [KNOWN: repo description]; last push 2025-08-05; accessed 2026-10-24; [discovery 2026-10-24] license: custom UT-Battelle permissive https://raw.githubusercontent.com/ORNL/mind_the_gap/main/LICENSE.txt; DOE CODE https://www.osti.gov/doecode/biblio/152916 lists research org ORNL, sponsor NGA [KNOWN]"
+      "catalog_notes": "subdomain: geospatial data quality; detects areas missing from building-footprint datasets [KNOWN: repo description]; last push 2025-08-05; accessed 2026-10-24; [discovery 2026-10-24] license: custom UT-Battelle permissive https://raw.githubusercontent.com/ORNL/mind_the_gap/main/LICENSE.txt; DOE CODE https://www.osti.gov/doecode/biblio/152916 lists research org ORNL, sponsor NGA [KNOWN]; status checked 2026-12-22: last commit or release 2025-04-09 [KNOWN: GitHub API]"
     },
     {
       "id": "hydrofleetintel",
       "name": "Hydropower Fleet Intelligence",
       "domain": "grid/energy",
-      "recorded_status": "unknown",
+      "recorded_status": "quiet",
       "primary_url": "https://github.com/ORNL/HydroFleetIntel",
       "repository_url": "https://github.com/ORNL/HydroFleetIntel",
       "recorded_org_evidence": "[UNKNOWN]",
@@ -565,7 +565,7 @@
       "deep_dive_mentions": [
         "deep-dives/grid-tools.md"
       ],
-      "catalog_notes": "subdomain: hydropower; app integrating hydropower facility data for fleet-level analysis [KNOWN: repo description, paraphrased]; last push 2024-03-12 (stale); accessed 2026-10-24; [discovery 2026-10-24] license: custom UT-Battelle permissive https://raw.githubusercontent.com/ORNL/HydroFleetIntel/main/LICENSE.md; OSTI https://www.osti.gov/biblio/code-123550 lists research org ORNL, sponsor DOE EERE Water Power Technologies Office [KNOWN]"
+      "catalog_notes": "subdomain: hydropower; app integrating hydropower facility data for fleet-level analysis [KNOWN: repo description, paraphrased]; last push 2024-03-12 (stale); accessed 2026-10-24; [discovery 2026-10-24] license: custom UT-Battelle permissive https://raw.githubusercontent.com/ORNL/HydroFleetIntel/main/LICENSE.md; OSTI https://www.osti.gov/biblio/code-123550 lists research org ORNL, sponsor DOE EERE Water Power Technologies Office [KNOWN]; status checked 2026-12-22: last commit or release 2024-03-12 [KNOWN: GitHub API]"
     },
     {
       "id": "olcf-test-harness",
@@ -580,7 +580,7 @@
       "deep_dive_mentions": [
         "deep-dives/olcf-test-harness.md"
       ],
-      "catalog_notes": "subdomain: system acceptance/regression testing; framework for running test suites on OLCF supercomputers [INFERRED: name/org]; last push 2026-10-16; accessed 2026-10-24; [discovery 2026-10-24] license: custom UT-Battelle BSD-3-style (adds an administrative-cost clause) https://raw.githubusercontent.com/olcf/olcf-test-harness/devel/LICENSE; OSTI https://www.osti.gov/biblio/code-153320 lists research org ORNL, NCCS [KNOWN]"
+      "catalog_notes": "subdomain: system acceptance/regression testing; framework for acceptance and regression testing on OLCF supercomputers [KNOWN: https://www.osti.gov/biblio/1735403]; last push 2026-12-21; accessed 2026-10-24; [discovery 2026-10-24] license: custom UT-Battelle BSD-3-style (adds an administrative-cost clause) https://raw.githubusercontent.com/olcf/olcf-test-harness/devel/LICENSE; OSTI https://www.osti.gov/biblio/code-153320 lists research org ORNL, NCCS [KNOWN]"
     },
     {
       "id": "qiree",
@@ -599,27 +599,27 @@
       "id": "django-remote-submission",
       "name": "django-remote-submission",
       "domain": "neutrons",
-      "recorded_status": "unknown",
+      "recorded_status": "quiet",
       "primary_url": "https://github.com/ornl-ndav/django-remote-submission",
       "repository_url": "https://github.com/ornl-ndav/django-remote-submission",
       "recorded_org_evidence": "[INFERRED: ornl-ndav org, neutron data analysis/visualization]",
       "brief": "projects/django-remote-submission.md",
       "signals": null,
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: remote job submission; Celery-based queue for submitting jobs to remote servers from Django [KNOWN: repo description]; ISC; last push 2021-11-18 (stale); accessed 2026-10-24"
+      "catalog_notes": "subdomain: remote job submission; Celery-based queue for submitting jobs to remote servers from Django [KNOWN: repo description]; ISC; last push 2021-11-18 (stale); accessed 2026-10-24; status checked 2026-12-22: last commit or release 2020-06-12 [KNOWN: GitHub API]"
     },
     {
       "id": "gauntlet",
       "name": "Gauntlet",
       "domain": "buildings/transport",
-      "recorded_status": "active",
+      "recorded_status": "quiet",
       "primary_url": "https://www.osti.gov/doecode/biblio/157761",
       "repository_url": "https://github.com/ORNL/gauntlet",
       "recorded_org_evidence": "[UNKNOWN]",
       "brief": "projects/gauntlet.md",
       "signals": "signals/gauntlet.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: geospatial building morphology; computes dozens of 2D shape measures per building footprint for classification/modeling [KNOWN: OSTI + DOE CODE 157761]; vivaldi builds on Gauntlet features [KNOWN: https://github.com/ORNL/vivaldi/blob/main/README.md, discovery 2026-10-24]; research org ORNL per OSTI record [KNOWN]; license MIT https://raw.githubusercontent.com/ORNL/gauntlet/main/LICENSE; last push 2025-07-18; accessed 2026-10-24 [discovery 2026-10-24]"
+      "catalog_notes": "subdomain: geospatial building morphology; computes dozens of 2D shape measures per building footprint for classification/modeling [KNOWN: OSTI + DOE CODE 157761]; vivaldi builds on Gauntlet features [KNOWN: https://github.com/ORNL/vivaldi/blob/main/README.md, discovery 2026-10-24]; research org ORNL per OSTI record [KNOWN]; license MIT https://raw.githubusercontent.com/ORNL/gauntlet/main/LICENSE; last push 2025-07-18; accessed 2026-10-24 [discovery 2026-10-24]; status checked 2026-12-22: last commit or release 2025-07-18 [KNOWN: GitHub API]"
     },
     {
       "id": "far3d",
@@ -632,7 +632,7 @@
       "brief": "projects/far3d.md",
       "signals": null,
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: energetic-particle plasma instabilities; models stability of Alfven modes driven by fast particles in tokamaks and stellarators [KNOWN: DOE CODE 144364]; research org ORNL per OSTI record [KNOWN]; repo is on a non-ORNL org; license: sources conflict: DOE CODE 144364 lists MIT, the PDF guide says \"GNU license\" with no version, and the repo has no license file [KNOWN: fact-check 2026-10-29, see projects/far3d.md]; last push 2026-10-15; accessed 2026-10-24 [discovery 2026-10-24]"
+      "catalog_notes": "subdomain: energetic-particle plasma instabilities; models stability of Alfven modes driven by fast particles in tokamaks and stellarators [KNOWN: DOE CODE 144364]; research org ORNL per OSTI record [KNOWN]; repo is on a non-ORNL org; license: sources conflict: DOE CODE 144364 lists MIT, the PDF guide says \"GNU license\" with no version, the header of src/far3d.f90 says MIT, and the repo has no license file [KNOWN: fact-check 2026-10-29, see projects/far3d.md]; last push 2026-10-15; accessed 2026-10-24 [discovery 2026-10-24]"
     },
     {
       "id": "korc",
@@ -645,20 +645,20 @@
       "brief": "projects/korc.md",
       "signals": null,
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: runaway electrons; kinetic orbit code following relativistic runaway electrons in fusion plasmas [INFERRED: name/description]; license MIT (copyright ORNL) https://raw.githubusercontent.com/ORNL-Fusion/KORC/main/LICENSE; last push 2026-10-22; DOE CODE record not checked; accessed 2026-10-24 [discovery 2026-10-24]"
+      "catalog_notes": "subdomain: runaway electrons; kinetic orbit code following relativistic runaway electrons in fusion plasmas [INFERRED: name/description]; license MIT (copyright ORNL) https://raw.githubusercontent.com/ORNL-Fusion/KORC/main/LICENSE; last push 2026-12-17; DOE CODE search for KORC on 2026-12-22: none found; accessed 2026-10-24 [discovery 2026-10-24]"
     },
     {
       "id": "gitr",
       "name": "GITR",
       "domain": "nuclear/fusion",
-      "recorded_status": "active",
+      "recorded_status": "quiet",
       "primary_url": "https://github.com/ORNL-Fusion/GITR",
       "repository_url": "https://github.com/ORNL-Fusion/GITR",
       "recorded_org_evidence": "[INFERRED: ORNL-Fusion org]",
       "brief": "projects/gitr.md",
       "signals": "signals/gitr.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: plasma-material interaction; tracks impurity particles eroded from fusion device walls [INFERRED: name 'Global Impurity Transport']; license GPL-2.0 https://raw.githubusercontent.com/ORNL-Fusion/GITR/main/LICENSE; last push 2025-11-21; accessed 2026-10-24 [discovery 2026-10-24]"
+      "catalog_notes": "subdomain: plasma-material interaction; tracks impurity particles eroded from fusion device walls [INFERRED: name 'Global Impurity Transport']; license GPL-2.0 https://raw.githubusercontent.com/ORNL-Fusion/GITR/main/LICENSE; last push 2025-11-21; accessed 2026-10-24 [discovery 2026-10-24]; status checked 2026-12-22: last commit or release 2025-03-07 [KNOWN: GitHub API]"
     },
     {
       "id": "scale",
@@ -673,7 +673,7 @@
       "deep_dive_mentions": [
         "deep-dives/nuclear-reactor-software.md"
       ],
-      "catalog_notes": "subdomain: nuclear safety analysis; suite for reactor physics, criticality safety, shielding and spent-fuel analysis, sponsored by NRC/DOE/NNSA [KNOWN: ornl.gov/scale]; distributed through a controlled channel, so no repo or download link recorded; license [UNKNOWN] (not open source, per its distribution); status from SCALE 6.3 validation reports listed on the page; accessed 2026-10-24 [discovery 2026-10-24]"
+      "catalog_notes": "subdomain: nuclear safety analysis; suite for reactor physics, criticality safety, shielding and spent-fuel analysis, sponsored by NRC/DOE/NNSA [KNOWN: ornl.gov/scale]; distributed through a controlled channel, so no repo or download link recorded; license [UNKNOWN] (not open source, per its distribution); status from the SCALE 6.3.4 User Manual, September 2026 [KNOWN: https://www.osti.gov/biblio/17076292]; accessed 2026-10-24 [discovery 2026-10-24]; status basis: product"
     },
     {
       "id": "olm",
@@ -689,7 +689,7 @@
         "deep-dives/nuclear-reactor-software-connections.md",
         "deep-dives/nuclear-reactor-software.md"
       ],
-      "catalog_notes": "subdomain: spent-fuel depletion data; manages ORIGEN reactor libraries used with SCALE/ORIGAMI for fast spent-fuel calculations [KNOWN: DOE CODE 122128]; research org ORNL per OSTI record [KNOWN]; license BSD-3-Clause per public GitLab API metadata (file not read directly); last activity 2026-09-11; accessed 2026-10-24 [discovery 2026-10-24]; repo_url switched to the GitHub repo the README calls the main development repository; https://code.ornl.gov/scale/code/olm is a read-only mirror, [KNOWN: README]; newest commit 2026-06-12 [KNOWN: fresh clone]; the mirror's 2026-09-11 date is likely a sync, not a code push [INFERRED] (editorial decision 2026-10-29)"
+      "catalog_notes": "subdomain: spent-fuel depletion data; manages ORIGEN reactor libraries used with SCALE/ORIGAMI for fast spent-fuel calculations [KNOWN: DOE CODE 122128]; research org ORNL per OSTI record [KNOWN]; license BSD-3-Clause per public GitLab API metadata (file not read directly); last activity 2026-09-11; accessed 2026-10-24 [discovery 2026-10-24]; repo_url switched to the GitHub repo the README calls the main development repository; https://code.ornl.gov/scale/code/olm is a read-only mirror, [KNOWN: README]; newest commit 2026-06-12 [KNOWN: fresh clone]; the mirror's 2026-09-11 date is likely a sync, not a code push [INFERRED] (editorial decision 2026-10-29); status basis: last commit on GitHub 2026-06-12"
     },
     {
       "id": "vera",
@@ -704,13 +704,13 @@
       "deep_dive_mentions": [
         "deep-dives/nuclear-reactor-software.md"
       ],
-      "catalog_notes": "subdomain: LWR multiphysics; couples neutronics, thermal-hydraulics, fuel performance and chemistry to simulate a full reactor core rod by rod [KNOWN: vera.ornl.gov]; components include MPACT, CTF, Shift; OSTI 'VERA Infrastructure' https://www.osti.gov/biblio/1546053 (research org ORNL per OSTI record [KNOWN]); license [UNKNOWN]; release date [UNKNOWN]; no public repo recorded; accessed 2026-10-24 [discovery 2026-10-24]"
+      "catalog_notes": "subdomain: LWR multiphysics; couples neutronics, thermal-hydraulics, fuel performance and chemistry to simulate a full reactor core rod by rod [KNOWN: vera.ornl.gov]; components include MPACT, CTF, Shift; OSTI 'VERA Infrastructure' https://www.osti.gov/biblio/1546053 (research org ORNL per OSTI record [KNOWN]); license: commercial site license, or an individual license through RSICC limited to US citizens and permanent residents living in the US [KNOWN: https://vera.ornl.gov/vera-license/]; release date [UNKNOWN]; VERA itself has no public repo; helper tools VERAin, VERAView and Futility are public at https://github.com/CASL; accessed 2026-10-24 [discovery 2026-10-24]"
     },
     {
       "id": "tasqc",
       "name": "TASQC",
       "domain": "cyber",
-      "recorded_status": "unknown",
+      "recorded_status": "quiet",
       "primary_url": "https://www.osti.gov/biblio/1339958",
       "repository_url": "https://github.com/ORNL/TASQC",
       "recorded_org_evidence": "[UNKNOWN]",
@@ -719,7 +719,7 @@
       "deep_dive_mentions": [
         "deep-dives/grid-tools.md"
       ],
-      "catalog_notes": "subdomain: quantum-secured timing; aims to authenticate timing signals for the power grid using quantum correlations [KNOWN: repo description, paraphrased]; research org ORNL per OSTI record [KNOWN] (TASQC Quantum Key Transfer Program); license custom UT-Battelle BSD-3-style https://raw.githubusercontent.com/ORNL/TASQC/master/LICENSE; last push 2019-05-21 (stale, not archived); accessed 2026-10-24 [discovery 2026-10-24]"
+      "catalog_notes": "subdomain: quantum-secured timing; aims to authenticate timing signals for the power grid using quantum correlations [KNOWN: repo description, paraphrased]; research org ORNL per OSTI record [KNOWN] (TASQC Quantum Key Transfer Program); license custom UT-Battelle BSD-3-style https://raw.githubusercontent.com/ORNL/TASQC/master/LICENSE; last push 2019-05-21 (stale, not archived); accessed 2026-10-24 [discovery 2026-10-24]; status checked 2026-12-22: last commit or release 2019-05-21 [KNOWN: GitHub API]"
     },
     {
       "id": "akatosh",
@@ -760,7 +760,7 @@
       "brief": "projects/real-twin.md",
       "signals": "signals/real-twin.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: mobility scenario generation; builds standardized traffic-simulation scenarios to evaluate new mobility tech [KNOWN: DOE CODE 147051]; research org ORNL per OSTI record [KNOWN]; license GPL-3.0 https://raw.githubusercontent.com/ORNL-Real-Sim/Real-Twin/main/LICENSE; last push 2026-10-08; accessed 2026-10-24 [discovery 2026-10-24]"
+      "catalog_notes": "subdomain: mobility scenario generation; builds standardized traffic-simulation scenarios to evaluate new mobility tech [KNOWN: DOE CODE 147051]; research org ORNL per OSTI record [KNOWN]; license GPL-3.0 https://raw.githubusercontent.com/ORNL-Real-Sim/Real-Twin/main/LICENSE; last push 2026-12-02; docs say Windows only [KNOWN: docs/source/index.rst]; accessed 2026-10-24 [discovery 2026-10-24]"
     },
     {
       "id": "stor4build",
@@ -786,7 +786,7 @@
       "brief": "projects/energyplus.md",
       "signals": "signals/energyplus.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: whole-building energy simulation; models a building's heating, cooling, lighting and water energy use [KNOWN: OSTI 1395245]; multi-institution (UIUC, LBNL, ORNL and others are named copyright holders); OSTI 1395245 lists research org ORNL [KNOWN] though NREL leads development [INFERRED]; license custom BSD-3-style https://raw.githubusercontent.com/NatLabRockies/EnergyPlus/develop/LICENSE.txt; last push 2026-10-24; accessed 2026-10-24 [discovery 2026-10-24]"
+      "catalog_notes": "subdomain: whole-building energy simulation; models a building's heating, cooling, lighting and water energy use [KNOWN: OSTI 1395245]; multi-institution (UIUC, LBNL, ORNL and others are named copyright holders); OSTI 1395245 lists research org ORNL [KNOWN] though NREL leads development [INFERRED]; license custom BSD-3-style https://raw.githubusercontent.com/NatLabRockies/EnergyPlus/develop/LICENSE.txt; last push 2026-10-24; accessed 2026-10-24 [discovery 2026-10-24]; [check 2026-12-22] DOE CODE 122866 (v23.2.0, 2023) lists NREL and Berkeley Lab, not ORNL; 1395245 (2012) lists ORNL only [KNOWN: https://www.osti.gov/doecode/biblio/122866]"
     },
     {
       "id": "cincinnatus",
@@ -851,7 +851,7 @@
       "brief": "projects/hyperion.md",
       "signals": null,
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: software behavior analysis; computes what an executable does without running it [KNOWN: OSTI 1231925]; research org ORNL per OSTI records API [KNOWN]; no public repo found (OSTI record only); license [UNKNOWN]; record date 2014-09-01; accessed 2026-10-24 [discovery 2026-10-24]; [editor 2026-10-24] status stub-osti-only per editorial decision (no repo or public docs page yet); public page found 2026-10-24: https://www.ornl.gov/division/projects/hyperion (ORNL project page); no public repo [KNOWN: discovery/stub-search-2026-10-24.md]; status moved from stub-osti-only under RULES 14 (editorial decision 2026-10-24)"
+      "catalog_notes": "subdomain: software behavior analysis; computes what a program does from its executable, without source code [KNOWN: OSTI 1231925]; that it never runs the program is [INFERRED]; research org ORNL per OSTI records API [KNOWN]; no public repo found (OSTI record only); licensed to R&K Cyber Solutions, then exclusively to Lenvio in 2017 [KNOWN: https://www.ornl.gov/news/lenvio-inc-exclusively-licenses-ornl-malware-behavior-detection-technology]; record date 2014-09-01; accessed 2026-10-24 [discovery 2026-10-24]; [editor 2026-10-24] status stub-osti-only per editorial decision (no repo or public docs page yet); public page found 2026-10-24: https://www.ornl.gov/division/projects/hyperion (ORNL project page); no public repo [KNOWN: discovery/stub-search-2026-10-24.md]; status moved from stub-osti-only under RULES 14 (editorial decision 2026-10-24)"
     },
     {
       "id": "fixs",
@@ -864,13 +864,13 @@
       "brief": "projects/fixs.md",
       "signals": "signals/fixs.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: connected/automated vehicle testing; links traffic simulators with vehicle and hardware-in-the-loop tests (formerly Real-Sim) [KNOWN: DOE CODE 110562]; research org ORNL per OSTI records API [KNOWN]; license MIT (copyright UT-Battelle) https://raw.githubusercontent.com/ORNL-Real-Sim/FIXS/main/LICENSE; last push 2026-10-23; dedupe: batch-3 note said repo unreachable, it moved to ORNL-Real-Sim org; accessed 2026-10-24 [discovery 2026-10-24]"
+      "catalog_notes": "subdomain: connected/automated vehicle testing; links traffic simulators with vehicle and hardware-in-the-loop tests (formerly Real-Sim) [KNOWN: DOE CODE 110562]; research org ORNL per OSTI records API [KNOWN]; license MIT (copyright UT-Battelle) https://raw.githubusercontent.com/ORNL-Real-Sim/FIXS/main/LICENSE; v0.9.0 released 2026-11-04 UTC, last commit on main 2026-11-03; dedupe: batch-3 note said repo unreachable, it moved to ORNL-Real-Sim org; accessed 2026-10-24 [discovery 2026-10-24]"
     },
     {
       "id": "shift-exnihilo",
       "name": "Shift / Exnihilo",
       "domain": "nuclear/fusion",
-      "recorded_status": "active",
+      "recorded_status": "unknown",
       "primary_url": "https://www.ornl.gov/publication/shift-massively-parallel-monte-carlo-radiation-transport-package",
       "repository_url": null,
       "recorded_org_evidence": "Radiation Transport Group [KNOWN: Pandya et al. 2016 JCP doi:10.1016/j.jcp.2015.12.037]",
@@ -880,7 +880,7 @@
         "deep-dives/nuclear-reactor-software-connections.md",
         "deep-dives/nuclear-reactor-software.md"
       ],
-      "catalog_notes": "subdomain: Monte Carlo radiation transport; massively parallel (incl. GPU/Frontier) Monte Carlo code in the Exnihilo suite with the Denovo deterministic solver; distributed within SCALE [KNOWN: SCALE manual https://scale-manual.ornl.gov/6.3.3/CSAS-Shift.html; EPJ-N 2025]; public overview only, no repo; license [UNKNOWN] (SCALE distribution); related: scale, vera; accessed 2026-10-24 [discovery 2026-10-24]; [discovery 2026-10-24] home group: 'Radiation Transport Group, Reactor and Nuclear Systems Division' per author affiliation in Pandya et al. 2016 JCP, OSTI https://www.osti.gov/biblio/1237627 [KNOWN]; current group name [UNKNOWN] [editor 2026-10-24: status active is INFERRED per fact-check batch 4 sweep (OSTI 3013520)]"
+      "catalog_notes": "subdomain: Monte Carlo radiation transport; massively parallel (incl. GPU/Frontier) Monte Carlo code in the Exnihilo suite with the Denovo deterministic solver; distributed within SCALE [KNOWN: SCALE manual https://scale-manual.ornl.gov/6.3.3/CSAS-Shift.html; EPJ-N 2025]; public overview only, no repo; license [UNKNOWN] (SCALE distribution); related: scale, vera; accessed 2026-10-24 [discovery 2026-10-24]; [discovery 2026-10-24] home group: 'Radiation Transport Group, Reactor and Nuclear Systems Division' per author affiliation in Pandya et al. 2016 JCP, OSTI https://www.osti.gov/biblio/1237627 [KNOWN]; current group name [UNKNOWN] [editor 2026-10-24: status active is INFERRED per fact-check batch 4 sweep (OSTI 3013520)]; status changed 2026-12-22: a 2025 paper is not a release within 12 months"
     },
     {
       "id": "roof-savings-calculator",
@@ -919,7 +919,7 @@
       "brief": "projects/wufi-ornl.md",
       "signals": null,
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: building envelope heat/moisture; PC program for transient heat and moisture transport in walls, with Fraunhofer IBP [KNOWN: OSTI 1231793]; research org ORNL per OSTI records API [KNOWN]; no public repo found (OSTI record only); license [UNKNOWN]; record date 2014-05-20; accessed 2026-10-24 [discovery 2026-10-24]; [editor 2026-10-24] status stub-osti-only per editorial decision (no repo or public docs page yet); public page found 2026-10-24: https://wufi.de/en/service/free-wufi-versions/ (partner product page, Fraunhofer IBP); no public repo [KNOWN: discovery/stub-search-2026-10-24.md]; status moved from stub-osti-only under RULES 14 (editorial decision 2026-10-24)"
+      "catalog_notes": "subdomain: building envelope heat/moisture; PC program for transient heat and moisture transport in walls, with Fraunhofer IBP [KNOWN: OSTI 1231793]; research org ORNL per OSTI records API [KNOWN]; no public repo found (OSTI record only); license: free, functionally limited edition for non-commercial use, registration required [KNOWN: https://wufi.de/en/service/free-wufi-versions/]; record date 2014-05-20; accessed 2026-10-24 [discovery 2026-10-24]; [editor 2026-10-24] status stub-osti-only per editorial decision (no repo or public docs page yet); public page found 2026-10-24: https://wufi.de/en/service/free-wufi-versions/ (partner product page, Fraunhofer IBP); no public repo [KNOWN: discovery/stub-search-2026-10-24.md]; status moved from stub-osti-only under RULES 14 (editorial decision 2026-10-24)"
     },
     {
       "id": "landscan",
@@ -932,7 +932,7 @@
       "brief": "projects/landscan.md",
       "signals": "signals/landscan.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: geospatial; population distribution datasets at down to ~100 m resolution, with web viewer and downloads [KNOWN: landscan.ornl.gov]; dataset not software; OSTI dataset record LandScan Global 2026 https://www.osti.gov/biblio/17076155 (ORNL) [KNOWN]; no repo; license/terms [UNKNOWN] (not read); accessed 2026-10-24 [discovery 2026-10-24]; [discovery 2026-10-24] LandScan HD and USA are legacy (no longer updated; archived but downloadable via a details form, not submitted); succeeded by LandScan Global and Mosaic [KNOWN: landscan.ornl.gov app text]; USA added day-night population dynamics (2004, re-engineered 2016); per-dataset resolution [UNKNOWN]"
+      "catalog_notes": "subdomain: geospatial; population distribution datasets at down to ~100 m resolution, with web viewer and downloads [KNOWN: landscan.ornl.gov]; dataset not software; OSTI dataset record LandScan Global 2026 https://www.osti.gov/biblio/17076155 (ORNL) [KNOWN]; no repo; license/terms [UNKNOWN] (not read); accessed 2026-10-24 [discovery 2026-10-24]; [discovery 2026-10-24] LandScan HD and USA are legacy (no longer updated; archived but downloadable via a details form, not submitted); succeeded by LandScan Global and Mosaic [KNOWN: landscan.ornl.gov app text]; USA added day-night population dynamics (2004, re-engineered 2016); per-dataset resolution [UNKNOWN]; status basis: product (LandScan Global 2026)"
     },
     {
       "id": "urban-net-toolkit",
@@ -962,7 +962,7 @@
       "deep_dive_mentions": [
         "deep-dives/additive-manufacturing.md"
       ],
-      "catalog_notes": "subdomain: additive manufacturing heat transfer; simulates heat transfer (and thermomechanics) in AM processes [KNOWN: repo description]; OSTI software search for \"adamantine\": no hits; ORNL role not stated in README, but OSTI 2472702 journal article names ORNL as research org (see end); license Apache-2.0 WITH LLVM-exception https://raw.githubusercontent.com/adamantine-sim/adamantine/master/LICENSE; last push 2026-10-21; accessed 2026-10-24 [discovery 2026-10-24] ; OSTI 2472702 'Adamantine 1.0: A Thermomechanical Simulator for Additive Manufacturing' (journal article) lists ORNL as research org [KNOWN: https://www.osti.gov/biblio/2472702, discovery 2026-10-24]; [editor 2026-10-24] ORNL role now [KNOWN]: OSTI https://www.osti.gov/biblio/2472702 lists ORNL as research org (discovery find, editorial decision); earlier [UNKNOWN] above is superseded"
+      "catalog_notes": "subdomain: additive manufacturing heat transfer; simulates heat transfer (and thermomechanics) in AM processes [KNOWN: repo description]; ORNL role not stated in README, but OSTI 2472702 journal article names ORNL as research org (see end); license Apache-2.0 WITH LLVM-exception https://raw.githubusercontent.com/adamantine-sim/adamantine/master/LICENSE; last push 2026-12-21; accessed 2026-10-24 [discovery 2026-10-24] ; OSTI 2472702 'Adamantine 1.0: A Thermomechanical Simulator for Additive Manufacturing' (journal article) lists ORNL as research org [KNOWN: https://www.osti.gov/biblio/2472702, discovery 2026-10-24]; [editor 2026-10-24] ORNL role now [KNOWN]: OSTI https://www.osti.gov/biblio/2472702 lists ORNL as research org (discovery find, editorial decision); earlier [UNKNOWN] above is superseded; [check 2026-12-22] DOE CODE record 67476 lists ORNL as site owner [KNOWN: https://www.osti.gov/doecode/biblio/67476]; [check 2026-12-22] record dated 2021-12-06 lists BSD-3-Clause while the repo is Apache-2.0 WITH LLVM-exception; optional ADIOS2 output merged 2026-12-16 (PR 529, off by default) [KNOWN: cmake/SetupTPLs.cmake]"
     },
     {
       "id": "oncat",
@@ -975,7 +975,7 @@
       "brief": "projects/oncat.md",
       "signals": "signals/oncat.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: experiment data catalog; catalogs SNS/HFIR neutron data, supports search, download and DOIs, with an API and pyoncat Python client https://pypi.org/project/pyoncat/ [KNOWN]; API use needs credentials (not used); OSTI q=\"ONCat\": no hits; no public repo found; license [UNKNOWN]; status from live site; accessed 2026-10-24 [discovery 2026-10-24]"
+      "catalog_notes": "subdomain: experiment data catalog; catalogs SNS/HFIR neutron data, supports search, download and DOIs, with an API and pyoncat Python client https://pypi.org/project/pyoncat/ [KNOWN]; API use needs credentials (not used); OSTI records that mention ONCat name ORNL (15 on 2026-12-22); no public repo found; DOE CODE 36015 lists license Other and calls the code closed source [KNOWN: https://www.osti.gov/doecode/biblio/36015]; status from live site; accessed 2026-10-24 [discovery 2026-10-24]; status basis: live service; [check 2026-12-22] DOE CODE record 36015 lists ORNL as site owner [KNOWN: https://www.osti.gov/doecode/biblio/36015]; [check 2026-12-22] pyoncat 2.9 uploaded 2026-11-13 [KNOWN: PyPI]"
     },
     {
       "id": "post-processing-agent",
@@ -988,7 +988,7 @@
       "brief": "projects/post-processing-agent.md",
       "signals": "signals/post-processing-agent.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: automated reduction; runs automated data reduction and cataloging when SNS/HFIR runs finish [KNOWN: repo description, paraphrased]; license MIT (copyright NScD) https://raw.githubusercontent.com/neutrons/post_processing_agent/main/LICENSE.rst; OSTI: no hits; last push 2026-10-21; related: data-workflow, oncat; accessed 2026-10-24 [discovery 2026-10-24]"
+      "catalog_notes": "subdomain: automated reduction; runs automated data reduction and cataloging when SNS/HFIR runs finish [KNOWN: repo description, paraphrased]; license MIT (copyright NScD) https://raw.githubusercontent.com/neutrons/post_processing_agent/main/LICENSE.rst; OSTI: no hits; last commit on main 2026-12-18, release v4.8.0 (2026-12-04); related: data-workflow, oncat; accessed 2026-10-24 [discovery 2026-10-24]"
     },
     {
       "id": "live-data-server",
@@ -1007,27 +1007,27 @@
       "id": "zambeze",
       "name": "Zambeze",
       "domain": "HPC",
-      "recorded_status": "unknown",
+      "recorded_status": "quiet",
       "primary_url": "https://github.com/ORNL/zambeze",
       "repository_url": "https://github.com/ORNL/zambeze",
       "recorded_org_evidence": "[UNKNOWN]",
       "brief": "projects/zambeze.md",
       "signals": "signals/zambeze.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: cross-facility workflow orchestration; MIT, LICENSE 'Copyright (c) 2022 Oak Ridge National Laboratory' [KNOWN: https://github.com/ORNL/zambeze/blob/main/LICENSE, discovery 2026-10-24]; distributed task orchestration across large-scale and edge systems [KNOWN: README]; repo created 2022-04-14, last push 2024-09-13, not archived, releases v0.0.1-devel 2023-01-25 and v0.1-Yambeshe 2023-03-06, 11 contributors with anonymous authors, 8 accounts (GitHub API, per reading-pass brief 2026-10-24) [editor 2026-10-24: was \"2 contributors\"] [KNOWN: GitHub API 2026-10-24]; status unknown because no push in ~2 years; PyPI install documented in README; OSTI 2483434 (PEARC 2024 cross-facility workflows, ORNL research org) [KNOWN: OSTI API]; paired with Flowcept under LDRD 11521 per OSTI 3025007 (map link 111) [KNOWN via map] [editor 2026-10-24: OSTI 2477506 does not name Zambeze (fact-check sweep 1); project tie rests on OSTI 2483434]"
+      "catalog_notes": "subdomain: cross-facility workflow orchestration; MIT, LICENSE 'Copyright (c) 2022 Oak Ridge National Laboratory' [KNOWN: https://github.com/ORNL/zambeze/blob/main/LICENSE, discovery 2026-10-24]; distributed task orchestration across large-scale and edge systems [KNOWN: README]; repo created 2022-04-14, last push 2024-09-13, not archived, releases v0.0.1-devel 2023-01-25 and v0.1-Yambeshe 2023-03-06, 11 contributors with anonymous authors, 8 accounts (GitHub API, per reading-pass brief 2026-10-24) [editor 2026-10-24: was \"2 contributors\"] [KNOWN: GitHub API 2026-10-24]; status unknown because no push in ~2 years; PyPI install documented in README; OSTI 2483434 (PEARC 2024 cross-facility workflows, ORNL research org) [KNOWN: OSTI API]; paired with Flowcept under LDRD 11521 per OSTI 3025007 (map link 111) [KNOWN via map] [editor 2026-10-24: OSTI 2477506 does not name Zambeze (fact-check sweep 1); project tie rests on OSTI 2483434]; status checked 2026-12-22: last commit or release 2024-09-13 [KNOWN: GitHub API]"
     },
     {
       "id": "matris",
       "name": "MatRIS",
       "domain": "HPC",
-      "recorded_status": "unknown",
+      "recorded_status": "quiet",
       "primary_url": "https://github.com/ORNL/MatRIS",
       "repository_url": "https://github.com/ORNL/MatRIS",
       "recorded_org_evidence": "[UNKNOWN]",
       "brief": "projects/matris.md",
       "signals": "signals/matris.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: heterogeneous math library (BLAS+LAPACK on IRIS runtime); BSD-3-Clause, LICENSE 'Copyright (c) 2025, UT-Battelle, LLC' [KNOWN: https://github.com/ORNL/MatRIS/blob/main/LICENSE, discovery 2026-10-24]; README: math library using IRIS run-time [KNOWN]; repo created 2023-11-08, last push 2025-10-23 (borderline active), no GitHub releases, 8 contributors with anonymous authors, 5 accounts (recounted 2026-10-24) [KNOWN: GitHub API 2026-10-24]; OSTI 2441045 (SC23 workshop) and 2439841 (2024) name ORNL research org, sponsor SC [KNOWN: OSTI API]; builds on iris (map link 120) [KNOWN: README]; namesake HPC-AI-Team/MatRIS (PyTorch, 2026) is [UNRELATED] [editor 2026-10-24: status active to unknown by editorial decision (no push since 2025-10-23, no tagged release; CHANGELOG 1.0.0 is a stated version, not a release)]"
+      "catalog_notes": "subdomain: heterogeneous math library (BLAS+LAPACK on IRIS runtime); BSD-3-Clause, LICENSE 'Copyright (c) 2025, UT-Battelle, LLC' [KNOWN: https://github.com/ORNL/MatRIS/blob/main/LICENSE, discovery 2026-10-24]; README: math library using IRIS run-time [KNOWN]; repo created 2023-11-08, last push 2025-10-23 (borderline active), no GitHub releases, 8 contributors with anonymous authors, 5 accounts (recounted 2026-10-24) [KNOWN: GitHub API 2026-10-24]; OSTI 2441045 (SC23 workshop) and 2439841 (2024) name ORNL research org, sponsor SC [KNOWN: OSTI API]; builds on iris (map link 120) [KNOWN: README]; namesake HPC-AI-Team/MatRIS (PyTorch, 2026) is [UNRELATED] [editor 2026-10-24: status active to unknown by editorial decision (no push since 2025-10-23, no tagged release; CHANGELOG 1.0.0 is a stated version, not a release)]; status checked 2026-12-22: last commit or release 2025-10-23 [KNOWN: GitHub API]; [check 2026-12-22] DOE CODE record 158173 lists ORNL as site owner [KNOWN: https://www.osti.gov/doecode/biblio/158173]"
     },
     {
       "id": "cabana",
@@ -1046,14 +1046,14 @@
       "id": "xacc",
       "name": "XACC",
       "domain": "quantum",
-      "recorded_status": "unknown",
+      "recorded_status": "quiet",
       "primary_url": "https://github.com/eclipse-xacc/xacc",
       "repository_url": "https://github.com/eclipse-xacc/xacc",
       "recorded_org_evidence": "[UNKNOWN]",
       "brief": "projects/xacc.md",
       "signals": "signals/xacc.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: quantum-classical programming framework; DOE CODE code-5041 and OSTI 1339995 (2016-2017) list ORNL as research org [KNOWN: OSTI API, discovery 2026-10-24]; license EPL-1.0 or EDL-1.0 per NOTICE, GitHub API shows BSD-3-Clause (matches EDL half only) [KNOWN: NOTICE, per reading pass 2026-10-24]; README links API docs at ornl-qci.github.io and the ornl-qci/tnqvm repo [KNOWN: README]; repo now under eclipse-xacc org, created 2017-09-19, last push 2024-08-13, not archived [KNOWN: GitHub API]; status unknown because no push in ~2 years; related ORNL-QCI/xacc-vqe is a separate repo, not added [editor 2026-10-24: domain normalized from \"Quantum computing\"]"
+      "catalog_notes": "subdomain: quantum-classical programming framework; DOE CODE code-5041 and OSTI 1339995 (2016-2017) list ORNL as research org [KNOWN: OSTI API, discovery 2026-10-24]; license EPL-1.0 or EDL-1.0 per NOTICE, GitHub API shows BSD-3-Clause (matches EDL half only) [KNOWN: NOTICE, per reading pass 2026-10-24]; README links API docs at ornl-qci.github.io and the ornl-qci/tnqvm repo [KNOWN: README]; repo now under eclipse-xacc org, created 2017-09-19, last push 2024-08-13, not archived [KNOWN: GitHub API]; status unknown because no push in ~2 years; related ORNL-QCI/xacc-vqe is a separate repo, not added [editor 2026-10-24: domain normalized from \"Quantum computing\"]; status checked 2026-12-22: last commit or release 2023-08-01 [KNOWN: GitHub API]; the fork ORNL-QCI/xacc had 145 commits in 2024 and its last commit on 2025-01-17 [KNOWN: git log, 2026-12-22]"
     },
     {
       "id": "exago",
@@ -1068,46 +1068,46 @@
       "deep_dive_mentions": [
         "deep-dives/grid-tools.md"
       ],
-      "catalog_notes": "subdomain: power-grid optimization (stochastic, security-constrained, multi-period) on HPC; LICENSE 'Copyright (c) 2026, UT-Battelle.' plus 'Copyright (c) 2020-2025, Battelle Memorial Institute' [KNOWN: https://github.com/ORNL/ExaGO LICENSE, discovery 2026-10-24]; old repo pnnl/ExaGO is archived and its README says development 'has moved to the new repository' at ORNL/ExaGO [KNOWN: pnnl/ExaGO README]; ORNL/ExaGO created 2026-01-08, last push 2026-10-21 [KNOWN: GitHub API]; DOE CODE code-176348 'ExaGO v2' (2026-03-02) lists ORNL research org [KNOWN: OSTI API]; README links a Frontier configuration doc [KNOWN]; depends on HiOp (LLNL, map only) [editor 2026-10-24: domain normalized from \"Energy / power grid\"]"
+      "catalog_notes": "subdomain: power-grid optimization (stochastic, security-constrained, multi-period) on HPC; LICENSE 'Copyright (c) 2026, UT-Battelle.' plus 'Copyright (c) 2020-2025, Battelle Memorial Institute' [KNOWN: https://github.com/ORNL/ExaGO LICENSE, discovery 2026-10-24]; old repo pnnl/ExaGO is archived and its README says development 'has moved to the new repository' at ORNL/ExaGO [KNOWN: pnnl/ExaGO README]; ORNL/ExaGO created 2026-01-08, last commit on develop 2026-12-11 [KNOWN: GitHub API]; DOE CODE code-176348 'ExaGO v2' (2026-03-02) lists ORNL research org [KNOWN: OSTI API]; README links a Frontier configuration doc [KNOWN]; depends on HiOp (LLNL, map only) [editor 2026-10-24: domain normalized from \"Energy / power grid\"]"
     },
     {
       "id": "tnqvm",
       "name": "TNQVM",
       "domain": "quantum",
-      "recorded_status": "unknown",
+      "recorded_status": "quiet",
       "primary_url": "https://github.com/ORNL-QCI/tnqvm",
       "repository_url": "https://github.com/ORNL-QCI/tnqvm",
       "recorded_org_evidence": "[UNKNOWN]",
       "brief": "projects/tnqvm.md",
       "signals": null,
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: tensor-network quantum circuit simulator, plugs into XACC as an Accelerator; CMakeLists header 'Copyright (c) 2019, UT-Battelle' [KNOWN: https://github.com/ORNL-QCI/tnqvm/blob/master/CMakeLists.txt, discovery 2026-10-24]; license: BSD-3 per README, LICENSE file not in repo (GitHub API license null) [KNOWN: README, repo listing]; OSTI 2583844 (2022 journal article, TNQVM at exascale) and 2251617 (PEPS plugin, 2023) list ORNL research org [KNOWN: OSTI API]; repo created 2016-11-08, last push 2025-03-05, not archived [KNOWN: GitHub API]; status unknown (~19 months since push); 11 contributors with anonymous authors; a non-public pipeline exists (.gitlab-ci.yml), out of scope; map link 162"
+      "catalog_notes": "subdomain: tensor-network quantum circuit simulator, plugs into XACC as an Accelerator; CMakeLists header 'Copyright (c) 2019, UT-Battelle' [KNOWN: https://github.com/ORNL-QCI/tnqvm/blob/master/CMakeLists.txt, discovery 2026-10-24]; license: BSD-3 per README, LICENSE file not in repo (GitHub API license null) [KNOWN: README, repo listing]; OSTI 2583844 (2022 journal article, TNQVM at exascale) and 2251617 (PEPS plugin, 2023) list ORNL research org [KNOWN: OSTI API]; repo created 2016-11-08, last push 2025-03-05, not archived [KNOWN: GitHub API]; status unknown (~19 months since push); 11 contributors with anonymous authors; a non-public pipeline exists (.gitlab-ci.yml), out of scope; map link 162; status checked 2026-12-22: last commit or release 2025-03-05 [KNOWN: GitHub API]; [check 2026-12-22] DOE CODE record 5049 lists ORNL as site owner [KNOWN: https://www.osti.gov/doecode/biblio/5049]"
     },
     {
       "id": "transform-library",
       "name": "TRANSFORM (TRANsient Simulation Framework of Reconfigurable Models)",
       "domain": "nuclear/fusion",
       "recorded_status": "active",
-      "primary_url": "https://github.com/ORNL-Modelica/TRANSFORM-Library",
-      "repository_url": "https://github.com/ORNL-Modelica/TRANSFORM-Library",
+      "primary_url": "https://github.com/WyrdLab/TRANSFORM-Library",
+      "repository_url": "https://github.com/WyrdLab/TRANSFORM-Library",
       "recorded_org_evidence": "[UNKNOWN]",
       "brief": "projects/transform-library.md",
       "signals": null,
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: reactor and energy-system thermal hydraulics (Modelica library); README license section 'Copyright 2017, UT-Battelle, LLC' and Apache-2.0 [KNOWN: repo README, accessed 2026-10-28]; DOE CODE code-5745 (2017-09-26) and OSTI 1395459, research org ORNL, sponsor USDOE [KNOWN: OSTI API]; repo created 2017-07-26, last push 2026-10-14 [KNOWN: GitHub API]; sibling repos TRANSFORM-Training, TRANSFORM-Julia, ModelicaPy in the same org; molten-salt use per search summary only [INFERRED, not fetched]; open source; (discovery pass) accessed 2026-10-28; discovered_batch set to 12, the reactor-software round (editorial decision 2026-10-28)"
+      "catalog_notes": "subdomain: reactor and energy-system thermal hydraulics (Modelica library); README license section 'Copyright 2017, UT-Battelle, LLC' and Apache-2.0 [KNOWN: repo README, accessed 2026-10-28]; DOE CODE code-5745 (2017-09-26) and OSTI 1395459, research org ORNL, sponsor USDOE [KNOWN: OSTI API]; repo created 2017-07-26, last commit 2026-12-21, latest release v1.3.0 (2026-11-18) [KNOWN: GitHub API]; sibling repos TRANSFORM-Training, TRANSFORM-Julia, ModelicaPy in the old ORNL-Modelica org; molten-salt use per search summary only [INFERRED, not fetched]; open source; (discovery pass) accessed 2026-10-28; discovered_batch set to 12, the reactor-software round (editorial decision 2026-10-28); [check 2026-12-22] moved to github.com/WyrdLab, whose tie to ORNL is [UNKNOWN]; README names Dymola and the free OpenModelica and says tests run in both [KNOWN: README], not run by us"
     },
     {
       "id": "profugus",
       "name": "Profugus",
       "domain": "nuclear/fusion",
-      "recorded_status": "unknown",
+      "recorded_status": "quiet",
       "primary_url": "https://github.com/ORNL-CEES/Profugus",
       "repository_url": "https://github.com/ORNL-CEES/Profugus",
       "recorded_org_evidence": "[UNKNOWN] (CEES group per LICENSE copyright line)",
       "brief": "projects/profugus.md",
       "signals": null,
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: open radiation-transport mini-app; README says it holds the core kernels of ORNL's Exnihilo suite, which is export controlled, and that it targets performance study, not correctness [KNOWN: README.rst]; packages SPn and MC (Monte Carlo) [KNOWN: README.rst]; BSD-2-Clause; DOE CODE code-10329 (2018-01-18), research org ORNL [KNOWN: OSTI API]; last push 2018-08-14, not archived [KNOWN: GitHub API]; open counterpart of shift-exnihilo row; (discovery pass) accessed 2026-10-28; discovered_batch set to 12, the reactor-software round (editorial decision 2026-10-28)"
+      "catalog_notes": "subdomain: open radiation-transport mini-app; README says it holds the core kernels of ORNL's Exnihilo suite, which is export controlled, and that it targets performance study, not correctness [KNOWN: README.rst]; packages SPn and MC (Monte Carlo) [KNOWN: README.rst]; BSD-2-Clause; DOE CODE code-10329 (2018-01-18), research org ORNL [KNOWN: OSTI API]; last push 2018-08-14, not archived [KNOWN: GitHub API]; open counterpart of shift-exnihilo row; (discovery pass) accessed 2026-10-28; discovered_batch set to 12, the reactor-software round (editorial decision 2026-10-28); status checked 2026-12-22: last commit or release 2017-11-07 [KNOWN: GitHub API]"
     },
     {
       "id": "molten-salt-database",
@@ -1116,13 +1116,13 @@
       "recorded_status": "unknown",
       "primary_url": "https://mstdb.ornl.gov/about/",
       "repository_url": null,
-      "recorded_org_evidence": "[UNKNOWN] (TP arm managed by ORNL, TC arm by University of South Carolina per ORNL report Pub196202)",
+      "recorded_org_evidence": "[UNKNOWN] (TP arm managed by ORNL, TC arm by University of South Carolina per https://www.osti.gov/biblio/1988348)",
       "brief": "projects/molten-salt-database.md",
       "signals": null,
       "deep_dive_mentions": [
         "deep-dives/nuclear-reactor-software-connections.md"
       ],
-      "catalog_notes": "subdomain: molten salt thermochemical and thermophysical property data for MSR modeling; about page says MSD-TC and MSD-TP are available for public use, MSD-TC license-free but not for sale [KNOWN: mstdb.ornl.gov/about]; files hosted on code.ornl.gov behind an account plus membership request, so not opened by us [KNOWN: msd.ornl.gov/access-instructions]; TC files work with open-source Thermochimica [KNOWN: about page]; funded by DOE-NE MSR program, NEAMS and NEUP [KNOWN: about page]; 2026 ORNL news says new uranium-salt measurements were added [KNOWN: ornl.gov/news/new-measurements-advance-molten-salt-reactor-technologies]; (discovery pass) accessed 2026-10-28; discovered_batch set to 12, the reactor-software round (editorial decision 2026-10-28)"
+      "catalog_notes": "subdomain: molten salt thermochemical and thermophysical property data for MSR modeling; about page says MSD-TC and MSD-TP are available for public use, MSD-TC license-free but not for sale [KNOWN: mstdb.ornl.gov/about]; files hosted on code.ornl.gov behind an account plus membership request, so not opened by us [KNOWN: msd.ornl.gov/access-instructions]; TC files work with open-source Thermochimica [KNOWN: about page]; funded by DOE-NE MSR program, NEAMS and NEUP [KNOWN: about page]; 2026-05-11 ORNL news describes a new way to measure uranium-bearing salts and work to expand the database [KNOWN: ornl.gov/news/new-measurements-advance-molten-salt-reactor-technologies]; (discovery pass) accessed 2026-10-28; discovered_batch set to 12, the reactor-software round (editorial decision 2026-10-28); [check 2026-12-22] MSTDB-TP version 4.0 report (2025-09) makes JSON the main format and adds surface tension data [KNOWN: https://www.osti.gov/biblio/3002157]"
     },
     {
       "id": "adios2",
@@ -1135,7 +1135,7 @@
       "brief": "projects/adios2.md",
       "signals": "signals/adios2.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: HPC/scientific I/O and streaming; Apache-2.0; Copyright.txt \"Copyright Oak Ridge National Laboratory and Contributors\", LICENSE \"Copyright 2019 UT-BATTELLE, LLC\"; collaborators ORNL, Kitware, LBNL, Georgia Tech, Rutgers (ReadMe); funded by ECP per docs; OSTI 1638101 ORNL research org; no DOE CODE record found; pinned e43363b; accessed 2026-11-11; two sweeps 2026-11-11"
+      "catalog_notes": "subdomain: HPC/scientific I/O and streaming; Apache-2.0; Copyright.txt \"Copyright Oak Ridge National Laboratory and Contributors\", LICENSE \"Copyright 2019 UT-BATTELLE, LLC\"; collaborators ORNL, Kitware, LBNL, Georgia Tech, Rutgers (ReadMe); funded by ECP per docs; OSTI 1638101 ORNL research org; pinned e43363b; accessed 2026-11-11; two sweeps 2026-11-11; [check 2026-12-22] DOE CODE record 75331 lists ORNL as site owner [KNOWN: https://www.osti.gov/doecode/biblio/75331]; [check 2026-12-22] latest release v2.13.0 (2026-12-03) [KNOWN: GitHub releases]"
     },
     {
       "id": "celeritas",
@@ -1148,7 +1148,7 @@
       "brief": "projects/celeritas.md",
       "signals": "signals/celeritas.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: HPC/GPU Monte Carlo particle transport for HEP detector simulation, offloads from Geant4; Apache-2.0 OR MIT; COPYRIGHT credits ORNL (UT-Battelle) among original 2020 developers with FNAL, ANL, LBNL; DOE CODE code-94866 (ORNL, ANL, FNAL; SciDAC); ORANGE geometry shared with Shift per OSTI 3376506; pinned e06590a; accessed 2026-11-11; two sweeps 2026-11-11"
+      "catalog_notes": "subdomain: HPC/GPU Monte Carlo particle transport for HEP detector simulation, offloads from Geant4; Apache-2.0 OR MIT; COPYRIGHT credits ORNL (UT-Battelle) among original 2020 developers with FNAL, ANL, LBNL; DOE CODE code-94866 (ORNL, ANL, FNAL; SciDAC); ORANGE geometry shared with Shift per OSTI 3376506; pinned e06590a; accessed 2026-11-11; two sweeps 2026-11-11; [check 2026-12-22] latest release v0.7.1 (2026-12-07 UTC) [KNOWN: GitHub API]"
     },
     {
       "id": "dedfoam",
@@ -1174,7 +1174,7 @@
       "brief": "projects/chathpc.md",
       "signals": "signals/chathpc.md",
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: AI assistants for HPC software; two repos, ChatHPC-app (library/CLI, LoRA fine-tuning of Code Llama 7B) and ChatHPC-ChatHPCforKokkos-SC25 (paper artifact), both linked from the project page; MIT, \"Copyright (c) 2025 UT-BATTELLE, LLC\"; SC25 paper OSTI 3682544 ORNL research org; no DOE CODE record found; separate from the 2024 NCCS chatHPC paper OSTI 2538074 (not merged); accessed 2026-11-11; two sweeps 2026-11-11"
+      "catalog_notes": "subdomain: AI assistants for HPC software; two repos, ChatHPC-app (library/CLI, LoRA fine-tuning of Code Llama 7B) and ChatHPC-ChatHPCforKokkos-SC25 (paper artifact), both linked from the project page; MIT, \"Copyright (c) 2025 UT-BATTELLE, LLC\"; SC25 paper OSTI 3682544 ORNL research org; DOE CODE 160289 (site owner ORNL, links ORNL/ChatHPC-app); separate from the 2024 NCCS chatHPC paper OSTI 2538074 (not merged); accessed 2026-11-11; two sweeps 2026-11-11"
     },
     {
       "id": "matey",
@@ -1193,14 +1193,14 @@
       "id": "can-time-ids-benchmark",
       "name": "Time-Based CAN IDS Benchmark",
       "domain": "cyber",
-      "recorded_status": "active",
+      "recorded_status": "quiet",
       "primary_url": "https://github.com/pmoriano/can-time-based-ids-benchmark",
       "repository_url": "https://github.com/pmoriano/can-time-based-ids-benchmark",
       "recorded_org_evidence": "[UNKNOWN]",
       "brief": "projects/can-time-ids-benchmark.md",
       "signals": null,
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: vehicle network security; four timing-based CAN intrusion detectors benchmarked on ROAD fabrication attacks [KNOWN: repo, arXiv 2101.05781]; DOE CODE 69319 site ownership ORNL, developer affiliation ORNL, research_organizations empty [KNOWN: referee re-fetch 2026-11-15]; GPL-3.0; last push 2022-01-18; promoted from discovery/leads.csv 2026-11-15; deep dive and lab run 2026-11-15"
+      "catalog_notes": "subdomain: vehicle network security; four timing-based CAN intrusion detectors benchmarked on ROAD fabrication attacks [KNOWN: repo, arXiv 2101.05781]; DOE CODE 69319 site ownership ORNL, developer affiliation ORNL, research_organizations empty [KNOWN: referee re-fetch 2026-11-15]; GPL-3.0; last push 2022-01-18; promoted from discovery/leads.csv 2026-11-15; deep dive and lab run 2026-11-15; status checked 2026-12-22: last commit or release 2022-01-18 [KNOWN: GitHub API]"
     },
     {
       "id": "can-signal-clustering-masquerade",
@@ -1219,14 +1219,14 @@
       "id": "can-online-ids-benchmark",
       "name": "Online CAN Masquerade IDS Benchmark",
       "domain": "cyber",
-      "recorded_status": "active",
+      "recorded_status": "quiet",
       "primary_url": "https://github.com/pmoriano/benchmarking-unsupervised-online-IDS-masquerade-attacks",
       "repository_url": "https://github.com/pmoriano/benchmarking-unsupervised-online-IDS-masquerade-attacks",
       "recorded_org_evidence": "[UNKNOWN]",
       "brief": "projects/can-online-ids-benchmark.md",
       "signals": null,
       "deep_dive_mentions": [],
-      "catalog_notes": "subdomain: vehicle network security; four unsupervised sliding-window masquerade detectors benchmarked on ROAD [KNOWN: repo, arXiv 2406.13778]; DOE CODE 141444 research org ORNL, sponsor DOE LDRD [KNOWN: snapshot]; MIT; HEAD 695a24e 2024-08-23; preprocessing module unpublished; deep dive and lab run 2026-11-21"
+      "catalog_notes": "subdomain: vehicle network security; four unsupervised sliding-window masquerade detectors benchmarked on ROAD [KNOWN: repo, arXiv 2406.13778]; DOE CODE 141444 research org ORNL, sponsor DOE LDRD [KNOWN: snapshot]; MIT; HEAD 695a24e 2024-08-23; preprocessing module unpublished; deep dive and lab run 2026-11-21; status checked 2026-12-22: last commit or release 2024-08-23 [KNOWN: GitHub API]; [check 2026-12-22] arXiv 2406.13778 v3 (2025-08-11) is retitled 'Evaluating lightweight unsupervised online IDS for masquerade attacks in CAN' [KNOWN: https://arxiv.org/abs/2406.13778v3]"
     }
   ],
   "relationships": [
@@ -1486,9 +1486,10 @@
       "source_expression": "S10",
       "sources": {
         "S10": {
-          "ledger_entry": "- S10 — [Cyberwheel software record](https://impact.ornl.gov/en/publications/cyberwheel/), 2024 software. Evidence: “includes both simulation and emulation capabilities”. Maturity: published software description; actual production use unknown. Does not establish owning directorate.",
+          "ledger_entry": "- S10 — [Cyberwheel software record](https://impact.ornl.gov/en/publications/cyberwheel/), 2024 software. Evidence: “includes both simulation and emulation capabilities”. Maturity: published software description; actual production use unknown. Does not establish owning directorate. This page refused us on 2026-12-22; [DOE CODE 134699](https://www.osti.gov/doecode/biblio/134699) carries the same quoted words, a 2024-07-16 release date and the developer credits.",
           "urls": [
-            "https://impact.ornl.gov/en/publications/cyberwheel/"
+            "https://impact.ornl.gov/en/publications/cyberwheel/",
+            "https://www.osti.gov/doecode/biblio/134699"
           ],
           "ledger_section": "# Evidence ledger: public research guide, first batch",
           "retrieval_context": "Sources in the initial S batch were fetched and read on 2026-11-04; publisher is ORNL except S06, S07 (INTERSECT architecture documentation) and S12–S14 (public project repositories). Later batches state their own fetch dates and publishers. [KNOWN] means the source directly states the narrow claim. Quotes are short; source dates are supplied when visible, otherwise unknown. Live pages can change. Independent rereads of S05–S08 and S18 were made in a separate fetch. See the guide for claim-level interpretation and unknowns.\nLink-check limitation: on 2026-11-04, direct HTTP GET checks from this machine returned 403 for S01, S02, S04, S05, S08, S11, S15–S17, S19 and S20, although their public page bodies were successfully retrieved and read through web extraction. The other nine primary ledger links returned HTTP 200. A 403 from this client is not proof that the page is gone; automated direct-origin link validation remains blocked for those URLs. No login or bypass was attempted."
@@ -1841,9 +1842,10 @@
       "source_expression": "H02",
       "sources": {
         "H02": {
-          "ledger_entry": "- H02 — ACM, [AI Agents for Enabling Autonomous Experiments at ORNL's HPC and Manufacturing User Facilities](https://dl.acm.org/doi/10.1145/3731599.3767592), 2025-11-15, DOI 10.1145/3731599.3767592. Evidence: “the SCOPS service and 3D printer are represented by simulated components”; section 5.1 names “Flowcept provenance system” and “Adamantine” simulations. Maturity: peer-reviewed, preliminary cross-facility software demonstration, with simulated printer and sensing service; relation to the three-facility deployment and live physical printer control are unknown. The public full text, rather than the publisher's AI-generated summary, was read.",
+          "ledger_entry": "- H02 — ACM, [AI Agents for Enabling Autonomous Experiments at ORNL's HPC and Manufacturing User Facilities](https://dl.acm.org/doi/10.1145/3731599.3767592), 2025-11-15, DOI 10.1145/3731599.3767592. Evidence: “the SCOPS service and 3D printer are represented by simulated components”; section 5.1 names “Flowcept provenance system” and “Adamantine” simulations. Maturity: peer-reviewed, preliminary cross-facility software demonstration, with simulated printer and sensing service; relation to the three-facility deployment and live physical printer control are unknown. The public full text, rather than the publisher's AI-generated summary, was read. ACM refused us on 2026-12-22; [OSTI's full-text copy](https://www.osti.gov/servlets/purl/17432371) has the same statements.",
           "urls": [
-            "https://dl.acm.org/doi/10.1145/3731599.3767592"
+            "https://dl.acm.org/doi/10.1145/3731599.3767592",
+            "https://www.osti.gov/servlets/purl/17432371"
           ],
           "ledger_section": "## INTERSECT additive research batch",
           "retrieval_context": "H01–H03 were fetched and read on 2026-11-04. The 2025 full text and the 2023 OSTI abstract were separately re-fetched; H02 and H03 are the same paper and are not independent corroboration. No facility services, applications or systems were accessed."
@@ -1860,9 +1862,10 @@
       "source_expression": "H02, S05",
       "sources": {
         "H02": {
-          "ledger_entry": "- H02 — ACM, [AI Agents for Enabling Autonomous Experiments at ORNL's HPC and Manufacturing User Facilities](https://dl.acm.org/doi/10.1145/3731599.3767592), 2025-11-15, DOI 10.1145/3731599.3767592. Evidence: “the SCOPS service and 3D printer are represented by simulated components”; section 5.1 names “Flowcept provenance system” and “Adamantine” simulations. Maturity: peer-reviewed, preliminary cross-facility software demonstration, with simulated printer and sensing service; relation to the three-facility deployment and live physical printer control are unknown. The public full text, rather than the publisher's AI-generated summary, was read.",
+          "ledger_entry": "- H02 — ACM, [AI Agents for Enabling Autonomous Experiments at ORNL's HPC and Manufacturing User Facilities](https://dl.acm.org/doi/10.1145/3731599.3767592), 2025-11-15, DOI 10.1145/3731599.3767592. Evidence: “the SCOPS service and 3D printer are represented by simulated components”; section 5.1 names “Flowcept provenance system” and “Adamantine” simulations. Maturity: peer-reviewed, preliminary cross-facility software demonstration, with simulated printer and sensing service; relation to the three-facility deployment and live physical printer control are unknown. The public full text, rather than the publisher's AI-generated summary, was read. ACM refused us on 2026-12-22; [OSTI's full-text copy](https://www.osti.gov/servlets/purl/17432371) has the same statements.",
           "urls": [
-            "https://dl.acm.org/doi/10.1145/3731599.3767592"
+            "https://dl.acm.org/doi/10.1145/3731599.3767592",
+            "https://www.osti.gov/servlets/purl/17432371"
           ],
           "ledger_section": "## INTERSECT additive research batch",
           "retrieval_context": "H01–H03 were fetched and read on 2026-11-04. The 2025 full text and the 2023 OSTI abstract were separately re-fetched; H02 and H03 are the same paper and are not independent corroboration. No facility services, applications or systems were accessed."

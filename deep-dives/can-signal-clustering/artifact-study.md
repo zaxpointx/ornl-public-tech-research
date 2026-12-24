@@ -11,7 +11,7 @@ Reader pass, 2026-11-15. This is an artifact study. **ORNL's code for this detec
 | What the record says the code does | "cluster these time series using agglomerative hierarchical clustering from benign and attack datasets ... using the CluSim method", then "provide and probability score for an intrusion" (record `description`) | [KNOWN, same source] |
 | Paper | Moriano, Bridges, Iannacone (ORNL CSMD and CRID), "Detecting CAN Masquerade Attacks with Signal Clustering Similarity", AutoSec 2022 workshop at NDSS, 24 April 2022, DOI 10.14722/autosec.2022.23028, 8 pp. | [KNOWN: OSTI 1866690 full text via https://www.osti.gov/servlets/purl/1866690, PDF md5 `27f8aa0e05691288e8f67734c151b31a`, accessed 2026-11-15] |
 | OSTI record | OSTI 1866690, research org ORNL, sponsor USDOE, three ORNL authors, conference "NDSS 2022" | [KNOWN: https://www.osti.gov/api/v1/records/1866690, accessed 2026-11-15] |
-| arXiv versions | arXiv:2201.02665. **v2 (11 Mar 2022) matches the OSTI/AutoSec text word for word**, apart from the arXiv stamp. v1 (7 Jan 2022) has the same method and the same p-values (in Figs 3 to 7 insets), but lacks Table II, the Fig. 3 heatmap analysis, §IV-F detection evaluation, Table III and Fig. 5. | [KNOWN: word diff of pdftotext output of https://arxiv.org/pdf/2201.02665v1 and v2 against the OSTI PDF, accessed 2026-11-15] |
+| arXiv versions | arXiv:2201.02665. **v2 (11 Mar 2022) matches the OSTI/AutoSec text**, apart from the arXiv stamp and one doubled word ("the the") in v2. v1 (7 Jan 2022) has the same method and the same p-values (in its Figs 3 to 7 insets), but lacks v2's Table II, Fig. 3 heatmap analysis, §IV-F detection evaluation, Table III and Fig. 5 (false positive rates per benign file). | [KNOWN: word diff of pdftotext output of https://arxiv.org/pdf/2201.02665v1 and v2 against the OSTI PDF, accessed 2026-11-15, repeated 2026-12-22] |
 | Later public ORNL code (windowed variant, **not** this detector) | `pmoriano/benchmarking-unsupervised-online-IDS-masquerade-attacks`, HEAD `695a24e89dcbeee4b3eb9ef34484e4c731e4bb59` (2024-08-23, "Update README.md"), MIT License, DOE CODE 141444 (site ORNL, LDRD sponsor). Checkout at `.cache/src/bench-online-695a24e/`, read only, nothing executed. | [KNOWN: `git log`, `LICENSE`, `discovery/snapshots/doecode-2026-11-11.json` code_id 141444, accessed 2026-11-15] |
 | CluSim library | `clusim` on PyPI, latest 0.4 (wheel uploaded 2020-05-13), MIT, https://github.com/Hoosier-Clusters/clusim. The paper cites Gates and Ahn, JOSS 4(35):1264 (2019) [25], and Gates et al., Sci. Rep. 9 (2019) [23] | [KNOWN: https://pypi.org/pypi/clusim/json; source files read from GitHub master, accessed 2026-11-15] |
 | Dataset | ROAD `road.zip` in `.cache/data/road/` (md5 verified by the previous lab). Listed with `unzip -l` / `-v` and headers read through `unzip -p ... \| head -1`. Nothing extracted. | [KNOWN] |
@@ -26,7 +26,7 @@ This is a **forensic, whole-capture** detector, not an online IDS. The paper say
 ## Lineage: how the three ORNL artifacts relate
 
 1. **2022 forensic detector (this study).** Whole-file dendrograms and a file-level hypothesis test. Closed-source code (DOE CODE 134139, registered 2024). [KNOWN]
-2. **2024 online benchmark (public, MIT, DOE CODE 141444).** Sliding-window correlation matrices compared with a single training dendrogram. Its README says that "the method that relies on detecting changes at the hierarchical structure of clusters of time series produces the best results at the expense of higher computational overhead" (`README.md:L3 @ 695a24e`). It shares the CluSim call pattern, the Ward linkage and r = −5. Whether its code was derived from the closed 2022 code is [UNKNOWN]. That shared calls imply shared code is [INFERRED] only, and authorship proves participation, not ownership.
+2. **2024 online benchmark (public, MIT, DOE CODE 141444).** Sliding-window correlation matrices compared with one benign training capture, whose dendrogram is rebuilt for every window (corrected 2026-12-22; see the [online benchmark reconstruction](../can-online-benchmark/reconstruction.md)). Its README says that "the method that relies on detecting changes at the hierarchical structure of clusters of time series produces the best results at the expense of higher computational overhead" (`README.md:L3 @ 695a24e`). It shares the CluSim call pattern, the Ward linkage and r = −5. Whether its code was derived from the closed 2022 code is [UNKNOWN]. That shared calls imply shared code is [INFERRED] only, and authorship proves participation, not ownership.
 3. **2025 TIFS graph-ML paper (OSTI 3009491).** A *different* method: message-sequence graphs with shallow graph embeddings plus statistical time-series features, run over sliding windows. Its related-work section cites the 2022 paper as prior work: "Moriano et al. [4] focused on detecting masquerade attacks ... Using hierarchical clustering". It also cites the 2024 benchmark [12]. Its baseline is "a baseline that uses graph-based features only" (abstract), not the clustering detector. [KNOWN: TIFS full text, related-work §II-B and refs [4], [12], accessed 2026-11-15] It neither extends nor formally replaces the clustering method. It is a parallel line of work. [INFERRED from the method description and baseline choice]
 
 ## Inputs (what the paper states)
@@ -73,7 +73,7 @@ This is a **forensic, whole-capture** detector, not an online IDS. The paper say
 | Reverse light on | 0.378 | 0.007 | 0.057 | 0.004 |
 | Reverse light off | 0.039 | 0.004 | 0.004 | 0.000 |
 
-Detected at 0.05: Ward 5 of 5, complete 4, single 3, average 3 (p.5 §IV). [KNOWN] The same p-values appear in the v1 figure insets (arXiv v1 Figs 3 to 7). [CORROBORATED: two versions of the same paper, which are not independent sources]
+Detected at 0.05: Ward 5 of 5, complete 4, single 3, average 3 (p.5 §IV). [KNOWN] The same p-values appear in the v1 figure insets (arXiv v1 Figs 3 to 7). [KNOWN: two versions of the same paper, which are not independent sources]
 
 ### Table III, classification with Ward (p.6), in percent
 
@@ -162,7 +162,7 @@ These facts are [KNOWN] at `695a24e` unless marked.
 - **Sweep.** `window ∈ {50, 100, ..., 400}` samples, which is 0.5 to 4 s at 100 Hz, and `offset ∈ {10, 20, ..., window}` (`:L663-L664`). Results are written as JSON to an absolute path (`:L674`).
 - **Environment.** `environment.yaml` pins Python 3.8.12, scipy 1.5.3, numpy 1.20.3, pandas 1.4.1, scikit-learn 0.23.2 and `clusim==0.4`.
 - **History.** 24 commits from 2023-08-08 to 2024-08-23, two authors. Merge messages name an ORNL-hosted remote (`bf3e3db`, `b8c8096`). [KNOWN: `git log`] No tests or CI. [KNOWN: tree listing]
-- **Use for this round.** The windowed variant gives an ORNL-published parameter range for a "by window" extension (0.5 to 4 s windows), plus the `1 - sim` score convention. Its results are in arXiv:2406.13778, which this pass did not read. [UNKNOWN numbers]
+- **Use for this round.** The windowed variant gives an ORNL-published parameter range for a "by window" extension (0.5 to 4 s windows), plus the `1 - sim` score convention. Its results are in arXiv:2406.13778, which this pass did not read; the later [online benchmark reconstruction](../can-online-benchmark/reconstruction.md) did, and has the numbers.
 
 ## Ambiguities and recommended choices
 
@@ -222,7 +222,7 @@ These facts are [KNOWN] at `695a24e` unless marked.
   - The distance definition, `dist_rescaled` and MWU sidedness.
   - The meaning of the DOE CODE "probability score".
   - Whether the closed 2024-registered code differs from the 2022 paper's pipeline.
-  - The windowed variant's numbers (arXiv:2406.13778, not read).
+  - The windowed variant's numbers (arXiv:2406.13778, not read in this pass; see the [online benchmark reconstruction](../can-online-benchmark/reconstruction.md)).
   - Runtime of the original.
 
 ## Sources (all accessed 2026-11-15)

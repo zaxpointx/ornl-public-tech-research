@@ -2,8 +2,8 @@
 - Repo: https://github.com/ORNL/mind_the_gap [KNOWN]
 - DOE CODE: code-152916, "ORNL/mind_the_gap", DOI 10.11578/dc.20250320.1. Research org ORNL, sponsor the National Geospatial-Intelligence Agency. [KNOWN: OSTI API record code-152916, accessed 2026-10-24]
 - Docs: README only (the dependencies include Sphinx, but no docs folder is published) [KNOWN: tree, pyproject.toml]
-- License: UT-Battelle open source license, "Copyright © 2025, UT-Battelle, LLC". GitHub shows NOASSERTION. [KNOWN: LICENSE.txt, GitHub API]
-- Status: unknown (rule 14 has no "active-ish"; not archived, but main has been quiet since April 2025). v1.0.0 in pyproject.toml, last commit on main 2025-04-09, last push 2025-08-05 (other branches). [KNOWN: git log, GitHub API]
+- License: UT-Battelle open source license, "Copyright © 2025, UT-Battelle, LLC". In plain terms it lets you use, change and share the code if you keep the license text, note your changes and credit the DOE contract, and it bars using the ORNL or UT-Battelle names to endorse things. GitHub shows NOASSERTION. [KNOWN: LICENSE.txt, GitHub API]
+- Status: quiet, last commit or release 2025-04-09 [KNOWN: GitHub API, 2026-12-22]. Version 1.0.0 in pyproject.toml, last commit on main 2025-04-09, last push 2025-08-05 (other branches). [KNOWN: git log, GitHub API]
 - ORNL relationship: KNOWN. It's in the main ORNL GitHub org, with UT-Battelle copyright and an OSTI record naming ORNL. [KNOWN]
 - Years visible in public sources: 2022 to 2025
 - Last checked: 2026-10-24
@@ -21,7 +21,7 @@
 - **What happens:**
   1. Points get dropped into thin north-south and east-west strips (`into_the_bins`).
   2. In each strip the tool looks for long empty stretches, which are candidate gap lines (`find_lat_gaps`, `find_lon_gaps`).
-  3. It keeps places where horizontal and vertical gap lines cross, because a real missing tile leaves both (`find_intersections`, `intersection_filter`).
+  3. It keeps places where horizontal and vertical gap lines cross (`find_intersections`, `intersection_filter`). The likely reason is that a real missing tile leaves both.
   4. It groups crossing lines into clusters (`find_clusters`, which walks connected gaps with an inner `take_a_walk` helper).
   5. It wraps each cluster in a polygon using an "alpha shape", a tight outline around a set of points (`generate_alpha_polygons`).
   [KNOWN: function names in `mind_the_gap/mind_the_gap.py`; INFERRED: the plain-English reading of each step]
@@ -43,7 +43,7 @@ See the walkthrough steps. Dependencies: geopandas, shapely, libpysal (spatial s
 - Language: Python 3.10 or newer, packaged with Poetry, plus a Dockerfile and requirements.txt. [KNOWN: pyproject.toml, tree]
 - Layout: `mind_the_gap/` (`mind_the_gap.py`, `chainage.py`, `auto_tune.py`) and `tests/` (pytest, with reference `.gpkg` map files). [KNOWN: tree]
 - Tests: a GitHub Actions workflow (`testing.yml`) runs on Ubuntu with Python 3.10. [KNOWN: `.github/workflows/testing.yml`]
-- Branches: a branch named for preparing a PyPI release exists, but there's no PyPI package that we checked. [KNOWN: branch list; UNKNOWN: PyPI]
+- Branches: a branch named for preparing a PyPI release exists. [KNOWN: branch list] I looked on PyPI on 2026-12-22 and found no ORNL package: the name `mind-the-gap` there belongs to an unrelated project. [KNOWN: https://pypi.org/project/mind-the-gap/; UNKNOWN: whether a release is still planned]
 - Contributors: 6 including anonymous authors, 1 account, and 5 distinct git author emails. 8 stars, 1 fork, 4 open issues. [KNOWN: GitHub API, git log]
 - No CONTRIBUTING file. [KNOWN: tree]
 - Why binning and alpha shapes rather than other methods: [UNKNOWN; not stated]
@@ -84,7 +84,7 @@ Filled by the connections pass, matching connections/map.md.
 7. **Connections:** upstream are footprint datasets. Downstream would be models that use them. Neighbors are the ORNL building tools. [INFERRED]
 8. **What it teaches about ORNL:** the geospatial group takes work from non-DOE agencies, and data quality gets its own software. [KNOWN: sponsor; INFERRED]
 9. **Student angle:** very readable. The core algorithm is one 941-line file (`mind_the_gap.py`), with two small helpers (`auto_tune.py`, `chainage.py`) and clear function names, plus real tests and CI. You'd need Python and GeoPandas, and you could make your own test data from free OpenStreetMap buildings. [KNOWN: tree; INFERRED: the OpenStreetMap idea] There's no CONTRIBUTING file, and GitHub shows 4 open issues and pull requests combined.
-10. **Unknown and searched without result:** a paper describing it (OSTI search "mind the gap building footprint" found only the code record), PyPI release, outside users.
+10. **Unknown and searched without result:** a paper describing it (OSTI search "mind the gap building footprint" found only the code record), an ORNL release on PyPI (checked 2026-12-22), outside users.
 
 ## Known / Inferred / Unknown
 - [KNOWN] purpose, inputs and outputs, module layout, sponsor, license, history, CI.

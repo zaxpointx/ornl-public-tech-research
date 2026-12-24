@@ -20,7 +20,7 @@ Example: compare a brick wall with interior insulation in a humid southern city 
 Unknown: exactly what ORNL contributed beyond co-developing the North American version.
 
 ## What it is (plain English, 2-4 sentences)
-A North American edition of the WUFI building-moisture program, developed by Fraunhofer IBP together with ORNL. It's free for non-commercial use and has fewer features than WUFI Pro. [KNOWN: product page; OSTI 1231793] OSTI says the model was validated against lab and outdoor field measurements. [KNOWN: OSTI]
+A North American edition of the WUFI building-moisture program, developed by Fraunhofer IBP together with ORNL. It's free for non-commercial use and has fewer features than WUFI Pro. [KNOWN: product page; OSTI 1231793] The OSTI record, which describes the lab's own software, says the model was validated against lab and outdoor field measurements. [KNOWN: OSTI]
 
 ## How it works (plain English, no jargon without definition)
 1. Define the wall layers and materials. [INFERRED: standard WUFI input]
@@ -44,7 +44,7 @@ Building scientists and students in North America, non-commercially. [INFERRED f
 Filled by the connections pass, matching connections/map.md.
 | Related item | Relationship | Source | Tag |
 |---|---|---|---|
-| WUFI Pro (Fraunhofer IBP) | parent commercial product; map links 89, 225 | https://wufi.de/en/service/free-wufi-versions/ ; OSTI 1231793 | [CORROBORATED] |
+| WUFI Pro (Fraunhofer IBP) | parent commercial product; map links 89, 225 | https://wufi.de/en/service/free-wufi-versions/ ; OSTI 1231793 | [KNOWN] |
 | [EnergyPlus](energyplus.md) | related topic (building energy); map link 85 | OSTI 1231793 | [INFERRED] |
 
 ## What stands out
@@ -58,8 +58,8 @@ This one shows ORNL as a partner on someone else's commercial software rather th
 5. Alive: still offered as of the 2025 page update. [KNOWN]
 6. Outside users: UNKNOWN numbers.
 7. Connections: a free edition of WUFI Pro. [KNOWN]
-8. What it teaches: ORNL co-develops with international institutes. [KNOWN]
-9. Student path: register on the Fraunhofer site yourself (registration is required), download it free and model a wall. (corrected in a fact-check pass, 2026-10-29)  No code to contribute to. [KNOWN: free version]
+8. What it teaches: ORNL has co-developed software with an institute abroad. [KNOWN: product page, for this case]
+9. Student path: register on the Fraunhofer site yourself (registration is required), download it free and model a wall. [KNOWN: product page] No public code to contribute to was found. [UNKNOWN]
 10. Still unknown: ORNL's exact contribution. Searched without result: ORNL WUFI pages (redirect, 403).
 
 ## Known / Inferred / Unknown

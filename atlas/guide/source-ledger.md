@@ -309,14 +309,14 @@
 
 ### S38. Tyler Skluzacek staff profile
 
-- URL: https://ornl.gov/staff-profile/tyler-skluzacek
+- URL: https://ornl.gov/staff-profile/tyler-skluzacek (dead link on 2026-12-22)
 - Supports: automated workflows, scientific data management, secure compute access, Globus Compute, research integration.
 - Supporting quote: Skluzacek describes work at the intersection of large-scale automated workflows and scientific data management and says he co-leads secure scientific service-mesh efforts for programmatic access to OLCF compute resources.
 - Fetch date: 2026-10-31
 
 ### S39. Maxim Ziatdinov staff profile
 
-- URL: https://ornl.gov/staff-profile/maxim-ziatdinov
+- URL: https://ornl.gov/staff-profile/maxim-ziatdinov (dead link on 2026-12-22)
 - Supports: machine learning plus instruments, streaming analysis, feedback and instrument control, public software signals.
 - Supporting quote from search discovery: Ziatdinov's profile describes links between instrumental platforms and HPC, on-the-fly analysis of streaming data, and autonomous microscopy.
 - Status: Lead from search discovery; fetch the profile directly before promoting this record.

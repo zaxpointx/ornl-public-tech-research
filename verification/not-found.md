@@ -3,7 +3,7 @@
 | date | project | query | where | note |
 |---|---|---|---|---|
 | 2026-10-24 | mantid | "Mantid" | OSTI records API (osti.gov/api/v1/records, product_type=Software) | no software record (earlier team finding, re-run batch 5) (discovery pass) |
-| 2026-10-24 | xolotl | "Xolotl" | OSTI records API (osti.gov/api/v1/records, product_type=Software) | no software record (earlier team finding, re-run batch 5) (discovery pass) |
+| 2026-10-24 | xolotl | "Xolotl" | OSTI records API (osti.gov/api/v1/records, product_type=Software) | no software record (earlier team finding, re-run batch 5) (discovery pass) [superseded 2026-12-22: DOE CODE record 63304 exists, https://www.osti.gov/doecode/biblio/63304] |
 | 2026-10-24 | hecbench | "HeCBench" | OSTI records API (osti.gov/api/v1/records, product_type=Software) | no hits (discovery pass) |
 | 2026-10-24 | iris | "IRIS" | OSTI records API (osti.gov/api/v1/records, product_type=Software) | no relevant hits; name collides with unrelated records (discovery pass) |
 | 2026-10-24 | flowcept | "Flowcept" | OSTI records API (osti.gov/api/v1/records, product_type=Software) | only hit was an unrelated ORNL record (REDI) [UNRELATED] (discovery pass) |
@@ -185,7 +185,7 @@
 | 2026-11-11 | dedfoam | mention of DEDFoam | ORNL/AdditiveFOAM all branches, ORNL-MDF/Myna HEAD | none (discovery pass) |
 | 2026-11-11 | dedfoam | files byte-identical to any AdditiveFOAM version | blob-hash comparison, DEDFoam HEAD vs 127 AdditiveFOAM commits | none (discovery pass) |
 | 2026-11-11 | dedfoam | public CI; hosted docs site | repo tree, GitHub homepage field | none (discovery pass) |
-| 2026-11-11 | chathpc | "ChatHPC", "ChatHPC-app", "ChatHPC Kokkos" | OSTI records API, product_type Software | no DOE CODE software record; papers and reports only (discovery pass) |
+| 2026-11-11 | chathpc | "ChatHPC", "ChatHPC-app", "ChatHPC Kokkos" | OSTI records API, product_type Software | no DOE CODE software record; papers and reports only (discovery pass). Corrected 2026-12-22: that API missed it. DOE CODE itself has record 160289 |
 | 2026-11-11 | chathpc | chathpc-app, chathpc packages | PyPI, conda-forge, Spack builtin | 404 (discovery pass) |
 | 2026-11-11 | chathpc | public data or code for non-Kokkos assistants (ChatADIOS2, ChatMAGMA, ChatIRIS, ChatTAU) | github.com/ORNL repos linked from ornl.github.io/ChatHPC | none public; docs link only code.ornl.gov, not followed (discovery pass) |
 | 2026-11-11 | chathpc | 2024 NCCS "chatHPC" paper listed on the ChatHPC project page | ornl.github.io/ChatHPC publications | not listed (discovery pass) |
@@ -194,7 +194,7 @@
 | 2026-11-11 | matey | mention of MATEY | ORNL/HydraGNN HEAD | none (discovery pass) |
 | 2026-11-11 | matey | reference to other ORNL foundation models (e.g. ORBIT) | MATEY repo grep | none (discovery pass) |
 | 2026-11-11 | matey | published pretrained weights | repo tree and README | none found; Zenodo not searched for weights (discovery pass) |
-| 2026-11-11 | adios2 | "ADIOS2", "ADIOS", "Adaptable Input Output System" | OSTI records API (product_type=Software) | no ADIOS2 DOE CODE record; only code-3272 (Sandia ADIOS 1 VTK reader) (discovery pass) |
+| 2026-11-11 | adios2 | "ADIOS2", "ADIOS", "Adaptable Input Output System" | OSTI records API (product_type=Software) | no ADIOS2 DOE CODE record; only code-3272 (Sandia ADIOS 1 VTK reader) (discovery pass) [superseded 2026-12-22: the DOE CODE search returns record 75331, https://www.osti.gov/doecode/biblio/75331; this API misses it] |
 | 2026-11-11 | adios2 | csmd.ornl.gov/software/adios2 (linked from ADIOS2 docs) | curl | no response; used Wayback capture 20241024062808 instead (discovery pass) |
 | 2026-11-11 | adios2 | PyPI download counts | pypistats.org/api/packages/adios2/recent | HTTP 429 three times; not retrieved (discovery pass) |
 | 2026-11-11 | adios2 | "adios2" / "adios" in flowcept, xolotl, Cabana, GITR, KORC, adamantine, Finch, DataFed, zambeze, mantid, iris, TASMANIAN | GitHub code search (default branches) | 0 hits; only HydraGNN and E3SM matched (discovery pass) |
@@ -214,7 +214,7 @@ The independent referee followed the previously documented Cyberwheel emulator R
 | 2026-11-15 | ORNL software assurance / formal verification tool | `"Oak Ridge National Laboratory" software assurance static analysis tool formal verification news` | web search | Only AVUD and an SQA assessment report; Sandia-led formal-methods news |
 | 2026-11-15 | ORNL HPC CI / research software engineering tooling | `site:ornl.gov research software engineering continuous integration HPC tool OLCF` | web search | OLCF DevOps CI/D (2014) and ECP CI roles only; OLCF Test Harness already in catalog |
 | 2026-11-15 | Lantern release or docs | `ORNL CAISER Lantern tool AI security` | web search, CAISER page | Named only; no public release page |
-| 2026-11-15 | CANShield code | arXiv 2205.01306 page; ORNL research highlight | arXiv, ornl.gov | No repository linked on either page |
+| 2026-11-15 | CANShield code | arXiv 2205.01306 page; ORNL research highlight | arXiv, ornl.gov | No repository linked on either page [superseded 2026-12-22: footnote 1 of the paper PDF links https://github.com/shahriar0651/CANShield] |
 | 2026-11-15 | Cybersecurity Research factsheet | https://www.ornl.gov/file/cybersecurity-research-factsheet/display (search result) | ornl.gov | HTTP 404 |
 | 2026-11-15 | Systems Vulnerability factsheet | https://www.ornl.gov/file/systems-vulnerability/display (search result) | ornl.gov | HTTP 404 |
 | 2026-11-15 | CRID division fact sheet (WestWorld) | ornl.gov/sites/default/files/2023-03/2022-G00224_NSSD CRID Fact Sheet PDF (search result) | ornl.gov | HTTP 404; WestWorld unverified |
@@ -269,3 +269,6 @@ The independent referee followed the previously documented Cyberwheel emulator R
 | 2026-12-20 | semantic-stealth, compounded-size-reduction-robustness, rogue-ai-monitoring, streamtoxwatch, federated-tinyml-ids | Names in this repository and cyber-learning-atlas | ripgrep over catalog, leads, atlas guide, cards and cyber-learning-atlas | No matches before this round. |
 | 2026-12-20 | semantic-stealth, compounded-size-reduction-robustness | Public code | ORNL publication pages and OSTI records | No code or repository link shown. GitHub itself was not searched. |
 | 2026-12-20 | federated-tinyml-ids | CAISER named as the home of the work | OSTI 3002487, ORNL journal listing, ORNL CAISER page | Neither paper record names CAISER; the CAISER page names no paper. |
+| 2026-12-22 | hips-clip-attack, adversarial-3d-patches, mia-distribution-shift, llm-adversarial-engines, adversarial-binaries-survey, llm-fingerprinting, living-off-the-llm, compound-data-poisoning | Public code | GitHub repository search by keywords; the papers' own text | No matching repository and no code link in the papers. |
+| 2026-12-22 | adversarial-ai-reality-chapter | Free full text | ORNL publication page, Crossref | Only the abstract was read. |
+| 2026-12-22 | llm-fingerprinting, living-off-the-llm | CAISER named | Full text of both papers | Neither names CAISER. |

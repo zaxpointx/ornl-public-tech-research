@@ -3,7 +3,7 @@
 - Repo: https://github.com/adamantine-sim/adamantine (default branch `master`)
 - Docs: the project site above. Tutorials are in a separate repo, https://github.com/adamantine-sim/adamantine-tutorials [KNOWN: README]
 - License: Apache License 2.0 with LLVM Exceptions. Quote: "adamantine is under the Apache License v2.0 with LLVM Exceptions" [KNOWN: https://github.com/adamantine-sim/adamantine/blob/master/LICENSE, line 2]. It was relicensed from 3-clause BSD in release 1.1. [KNOWN: CHANGELOG 1.1, PR 346] GitHub's API shows NOASSERTION, and `CITATION.cff` still says "BSD-3-Clause", which looks stale. [KNOWN: both files; INFERRED: stale]
-- Status: active [KNOWN: last push 2026-10-21 UTC, not archived, GitHub API]
+- Status: active [KNOWN: last push 2026-12-21 UTC, not archived, GitHub API, checked 2026-12-22]
 - Scope (rule 13): the OSTI record for the JOSS paper lists ORNL as the research org. [KNOWN: https://www.osti.gov/biblio/2472702, research_orgs "Oak Ridge National Laboratory (ORNL), Oak Ridge, TN (United States)"] The repo itself sits in a project org (`adamantine-sim`), not under github.com/ORNL, and the README doesn't name ORNL. [KNOWN: README]
 
 ## Plain-language walkthrough
@@ -27,7 +27,7 @@
 ## How the project is organized
 - `source/` (the physics and solver code), `applications/` (the `adamantine` program, example inputs and an activation visualizer), `tests/`, `doc/` (Doxygen), `ci/` (a Dockerfile and Jenkins-style `continuous.groovy` and `nightly.groovy` pipelines), `cmake/`, plus a Nix build (`flake.nix`, `NIX.md`). [KNOWN: repo tree]
 - Languages: almost all C++ (about 95% by bytes), with CMake, Python, Nix and Docker. [KNOWN: GitHub languages API]
-- Contributors: 11 including anonymous commit authors, 10 GitHub accounts without them. The repo was created 2016-06-30. GitHub releases: v1.0 (2024-10-01) and v1.1 (published 2026-01-23). [KNOWN: GitHub API] The CHANGELOG dates release 1.1 to 2025-01-23, a year earlier than the GitHub release object. [KNOWN: CHANGELOG] The 2026 date is [CORROBORATED]: the v1.1 tag and release were created 2026-01-23, the `release/1.1` branch commits run from 2026-01-12 to 2026-01-23, and the CHANGELOG itself was last edited on master on 2026-01-23. [KNOWN: GitHub releases API; https://github.com/adamantine-sim/adamantine/commits/release/1.1.atom; commits/master/CHANGELOG.md.atom] So the CHANGELOG's 2025 is very likely a year typo. [INFERRED]
+- Contributors: 11 including anonymous commit authors, 10 GitHub accounts without them. The repo was created 2016-06-30. GitHub releases: v1.0 (2024-10-01) and v1.1 (published 2026-01-23). [KNOWN: GitHub API] The CHANGELOG dates release 1.1 to 2025-01-23, a year earlier than the GitHub release object. [KNOWN: CHANGELOG] The 2026 date is [CORROBORATED]: the v1.1 tag and release were created 2026-01-23, the `release/1.1` branch commits leading up to the release run from 2026-01-12 to 2026-01-23 (one later commit followed on 2026-05-18), and the CHANGELOG itself was last edited on master on 2026-01-23. [KNOWN: GitHub releases API; https://github.com/adamantine-sim/adamantine/commits/release/1.1.atom; commits/master/CHANGELOG.md.atom] So the CHANGELOG's 2025 is very likely a year typo. [INFERRED]
 - Paper: "Adamantine 1.0: A Thermomechanical Simulator for Additive Manufacturing", Journal of Open Source Software, 2024, DOI 10.21105/joss.07017. [KNOWN: CITATION.cff, OSTI 2472702]
 - Funding: OSTI lists DOE LDRD and DOE's Office of Energy Efficiency and Renewable Energy (EERE) as sponsors. [KNOWN: OSTI 2472702 sponsor_orgs]
 

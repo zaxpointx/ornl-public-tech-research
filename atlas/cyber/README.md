@@ -13,6 +13,7 @@ ORNL's public cyber work falls into five lanes: **vehicles**, **the power grid**
 | Page | What it answers |
 |---|---|
 | [Deep dive: vehicle cyber](deep-dives/vehicle-cyber.md) | How ORNL attacks, monitors and protects truck and car networks, and what you can run at home |
+| [CAISER](caiser.md) | Papers and tools from, or possibly linked to, ORNL's AI security center, and how sure each link is |
 | [Deep dive: AI security](deep-dives/ai-security.md) | CAISER, Photon, Lantern, AMIGO, the AI/ML cyber range and Cyberwheel, as one story |
 | [Deep dive: grid and quantum security](deep-dives/grid-and-quantum-security.md) | CyTRICS teardown testing, Cyber Grid Guard, AI-PhyX, QKD on EPB's fiber |
 | [Deep dive: analyst tools lineage](deep-dives/analyst-tools-lineage.md) | ORCA to Stucco to Situ to Akatosh, 2010 to 2019, and why it went quiet |
@@ -48,8 +49,8 @@ flowchart TD
 
 Sources and tags for the tree:
 - Division name, the two research sections, five facilities and five focus areas: [KNOWN: CRID fact sheet, https://www.ornl.gov/wp-content/uploads/2026/05/NSSD-CRID-Fact-Sheet.pdf, document number 2022-G00224].
-- The eleven capability groups: [KNOWN: https://www.ornl.gov/securing-critical-assets/]. The page lists them as capabilities; that each is a formal group is [CORROBORATED] for Vulnerability Science (ORNL news 2022-11-18), Embedded Systems Security (an ORNL staff page seen in search results, not re-fetched) and Emerging Cyber Technologies Research (2026 job post), and [INFERRED] for the rest.
-- "Resilient Cyber-Physical Systems Section": [KNOWN: AI Cyber Engineer posting, requisition 17230, 2026-11-04, https://jobs.ornl.gov/job/Oak-Ridge-AI-Cyber-Engineer-TN-37830/1437296400/]. The fact sheet's section names are older (2022 document number), so section names have probably changed. [INFERRED]
+- The eleven capability groups: [KNOWN: https://www.ornl.gov/securing-critical-assets/]. The page lists them as capabilities; ORNL pages call these ones groups [KNOWN]: Vulnerability Science ([ORNL news, 2022-11-18](https://www.ornl.gov/news/researchers-assess-grid-components-improve-cyber-physical-security/)), Embedded Systems Security, Energy and Control Systems Security, and Cyber Sensing and Analytics ([archived section page, 2026-06-14](https://web.archive.org/web/20260614045345/https://www.ornl.gov/section/resilient-cyber-physical-systems)), Emerging Cyber Systems Research ([archived research profile](https://web.archive.org/web/20260819173918/https://impact.ornl.gov/en/organisations/emerging-cyber-systems-research/)) and Emerging Cyber Technologies Research (November 2026 job post, closed by 2026-12-22). That the rest are formal groups is [INFERRED].
+- "Resilient Cyber-Physical Systems Section": [KNOWN: [archived ORNL section page, 2026-06-14](https://web.archive.org/web/20260614045345/https://www.ornl.gov/section/resilient-cyber-physical-systems)]. It was also named in the AI Cyber Engineer posting (requisition 17230, 2026-11-04), which had closed by 2026-12-22. The fact sheet's section names are older (2022 document number), so section names have probably changed. [INFERRED]
 - CAISER: [KNOWN: https://www.ornl.gov/news/ornl-launches-center-ai-security-research-study-ais-impacts-society-security/]. Whether CAISER sits inside CRID is [UNKNOWN]; the launch story places its founding director as head of an "Advanced Intelligent Systems" section.
 - Grid Communications and Security Group in EEID: [KNOWN: https://www.ornl.gov/capabilities/grid-security/].
 - Facilities named in the fact sheet: Cyber Science Research Facility, Grid Research Integration and Deployment Center (GRID-C), Vehicle Security Laboratory, Embedded Systems Lab, Identity Science Laboratory. [KNOWN: fact sheet]
@@ -62,7 +63,7 @@ Tags: KNOWN = stated in a cited primary source; INFERRED = reasoned; UNKNOWN = o
 | Project | What it does | Code? | Last public sign | Brief |
 |---|---|---|---|---|
 | CAN-D | Reverse-engineers CAN signal definitions from raw logs | No | 2020 OSTI record | [brief](../../projects/can-d.md) |
-| ROAD dataset | 3.5 h of real CAN traffic with labeled attacks, CC BY 4.0 | Data | 2024 record update | [brief](briefs/road-can-dataset.md) |
+| ROAD dataset | 3.5 h of real CAN traffic with labeled attacks, CC BY 4.0 | Data | 2024-01 Zenodo record | [brief](briefs/road-can-dataset.md) |
 | VAAF | Web app to emulate and log CAN attacks; licensing | No | 2024-12 story, 2026 lab page | [brief](briefs/vaaf.md) |
 | SHIELD | In-truck CAN/J1939 monitor: signature, timing, content checks | No | undated page | [brief](briefs/shield-can.md) |
 | CANRate | Rust tool measuring max stable CAN message rate, GPL-3.0 | Yes | 2026-02 commit | [brief](briefs/canrate.md) |
@@ -75,7 +76,7 @@ Tags: KNOWN = stated in a cited primary source; INFERRED = reasoned; UNKNOWN = o
 | CyTRICS at ORNL | Teardown testing and bills of materials for energy devices | No | 2026-06 OSTI report | [brief](briefs/cytrics-ornl.md) |
 | Cyber Grid Guard | Ledger-backed tamper detection for substation data; licensed | No | 2026-06 story | [brief](briefs/cyber-grid-guard.md) |
 | AI-PhyX | ML tool suite for distributed-energy cybersecurity, CESER | No | 2024-07 story | [brief](briefs/ai-phyx.md) |
-| AVUD | Static analysis of smart-meter firmware; R&D 100 | No | 2022-09 report | [brief](briefs/avud.md) |
+| AVUD | Static analysis of smart-meter firmware; later renamed Hyperion | No | 2022-07 report | [brief](briefs/avud.md) |
 | URBAN-NET | Infrastructure interdependency and cascading failure | No | OSTI 2017 | [brief](../../projects/urban-net-toolkit.md) |
 | CPAD | Cyber-physical attack detection | No | patent record only | catalog entry only |
 
@@ -117,11 +118,11 @@ Tags: KNOWN = stated in a cited primary source; INFERRED = reasoned; UNKNOWN = o
 | OSCAR | Radiation portal alarm station; zero-trust federation hub, MPL-2.0 | Yes | 2026-11-21 release | [brief](briefs/oscar.md) |
 | Live Data Server | Small Django service with authenticated uploads | Yes | see brief | [brief](../../projects/live-data-server.md) |
 
-Count: 35 projects; 11 were already in the catalog and 24 are new in this atlas. The new ones have had one fact-check sweep and are listed in [cyber-catalog.csv](cyber-catalog.csv) until a second sweep promotes them (RULES 11 and 20).
+Count: 35 projects; 11 were already in the catalog and 24 are new in this atlas. The new ones have now had both fact-check sweeps (the second on 2026-12-22 checked 132 claims and corrected 52). They keep their own list, [cyber-catalog.csv](cyber-catalog.csv), so each project has one home.
 
 ## Scope limits kept in this atlas
 - Artifacts only. No scanning, probing, subdomain or DNS work, and no guessed URLs on ORNL hosts (RULES 16).
 - No profiling of people. Several sources name researchers; this atlas uses roles.
 - AMIGO and other offensive tools are described only at the level of their public descriptions. No attack reconstruction.
 - No attempt to infer classified or restricted work. Job posts that mention classified environments are counted as hiring signals only.
-- An unmerged branch of this repository (`claude/research-team`) holds separate cyber discovery notes and CAN experiments. This atlas was built from main and does not depend on it.
+- The CAN experiments in [atlas/labs](../labs) are separate work: this section describes ORNL's projects, the labs report what happened when we ran things.

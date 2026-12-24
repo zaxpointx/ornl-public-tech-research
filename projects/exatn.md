@@ -1,9 +1,9 @@
 # ExaTN (Exascale Tensor Networks)
-- Official page: none separate. The README is the docs and links the ExaTN paper (Frontiers in Applied Mathematics and Statistics, 2022): https://www.frontiersin.org/articles/10.3389/fams.2022.838601/full [KNOWN: README]
+- Official page: none separate. The README is the main doc. It links class-level [API docs](https://ornl-qci.github.io/exatn-api-docs) and the ExaTN paper (Frontiers in Applied Mathematics and Statistics, 2022): https://www.frontiersin.org/articles/10.3389/fams.2022.838601/full [KNOWN: README]
 - Repo: https://github.com/ORNL-QCI/exatn (default branch `devel`). GitHub's description is "Hierarchical Tensor Networks at Exascale". [KNOWN: GitHub API]
   - The README's CI badges point to an ORNL-hosted GitLab. Per rule 16, I didn't follow them, because they go to an ORNL host that may need sign-in.
 - License: BSD 3-Clause, "Copyright (c) 2017, UT-Battelle". The GitHub API also says BSD-3-Clause. [KNOWN: LICENSE lines 1-3, GitHub API]
-- Status: unknown (rule 14).
+- Status: quiet, last commit or release 2023-07-19 [KNOWN: GitHub API, 2026-12-22].
   - The last commit was 2023-07-19 and the last push 2023-07-24 UTC. It isn't archived, and there are no releases or tags. [KNOWN: git log, GitHub API]
   - That's more than three years quiet. Quiet doesn't mean dead (rule 10).
 - Scope (rule 13): CORROBORATED. UT-Battelle holds the copyright and DOE CODE code-45739 (2018-10-01) lists ORNL as research org. [KNOWN: LICENSE; https://www.osti.gov/doecode/biblio/45739 per the discovery pass]
@@ -23,7 +23,7 @@
   3. It builds a task graph of the tensor operations, optimizes it, and runs it with an executor, on CPU through BLAS or on NVIDIA GPUs through cuTensor/cuQuantum, optionally across nodes with MPI. [KNOWN: README "Executive API", `src/runtime/{graph,optimizer,executor}`, Dependencies; INFERRED: the order]
 - **What comes out:** result tensors, such as an amplitude of a simulated quantum circuit or an energy from a many-body calculation. ExaTN also includes eigensolver, linear-solver and optimizer helpers. [KNOWN: `src/exatn/` file names; INFERRED: the examples]
 - **Where humans act:** a physicist or quantum-software developer designs the network and chooses build options like GPU, BLAS and MPI. [KNOWN: README build options; INFERRED]
-- **What it is not:** it isn't a quantum computer or a full circuit simulator by itself. TNQVM is the piece that turns XACC circuits into ExaTN networks. [KNOWN: map link 162; INFERRED: the division of labor]
+- **What it is not:** it isn't a quantum computer or a full circuit simulator by itself. TNQVM is the piece that lets XACC circuits run on ExaTN. [KNOWN: https://github.com/ORNL-QCI/tnqvm README; INFERRED: the division of labor]
 - **What's unknown:** whether anyone still maintains it, and whether it builds against current CUDA and cuQuantum.
 - **Example:** simulating a quantum circuit. Each gate becomes a small tensor, wires become shared indices, and contracting the network gives the probability of a particular output. The README lists "Quantum computing simulations" as a target. [KNOWN: README; INFERRED: the walkthrough]
 
@@ -37,14 +37,14 @@
 - Languages: C++ about 94.8% by bytes, then CUDA, CMake, C, Python and ANTLR. [KNOWN: GitHub languages API]
 - Build: CMake 3.9 or newer, GNU 8+ with C++14 and Fortran-2003. Optional: MPI (MPICH or OpenMPI families), BLAS (OpenBLAS, ATLAS, MKL and others), CUDA 11.2+, and cuTensor 1.6.2 / cuQuantum 22.11 or newer. [KNOWN: README Dependencies]
 - CI: GitHub Actions `ci-linux.yml` plus a `.gitlab-ci.yml`. [KNOWN]
-- History: 1,202 commits from 2018-11-01 to 2023-07-19, and 12 remote branches. Created 2018-10-03. 69 stars and 20 forks. [KNOWN: git log, GitHub API]
+- History: 1,202 commits from 2018-11-01 to 2023-07-19, and 12 remote branches. Created 2018-10-03. 70 stars and 20 forks (2026-12-22). [KNOWN: git log, GitHub API]
 - Contributors: 12 including anonymous commit authors, but only 2 GitHub accounts. Most commit authors aren't linked to GitHub accounts. [KNOWN: GitHub API]
 
 ## Who uses it / why it matters
-Tensor networks are one of the main ways classical supercomputers simulate quantum computers and hard physics problems. ExaTN was ORNL's attempt at a general, multi-GPU engine for them. [INFERRED] It's the back end behind TNQVM's tensor-network simulation for XACC. [KNOWN per map link 162] For usage evidence, see the usage section in `signals/exatn.md`.
+Tensor networks are one of the main ways classical supercomputers simulate quantum computers and hard physics problems. ExaTN was ORNL's attempt at a general, multi-GPU engine for them. [INFERRED] TNQVM, the tensor-network simulator for XACC, can be built with it as a back end. [KNOWN: https://github.com/ORNL-QCI/tnqvm README] For usage evidence, see the usage section in `signals/exatn.md`.
 
 ## Related projects
-- TNQVM (`tnqvm`, catalog row 69): can use ExaTN. [KNOWN per map]
+- TNQVM (`tnqvm`, catalog row 69): can use ExaTN. [KNOWN: its README]
 - XACC (`xacc`): reaches ExaTN through TNQVM, and shares the plugin design. [KNOWN: tpls; INFERRED: the design overlap]
 - QIR-EE (`qiree`): same GitHub org. [KNOWN]
 

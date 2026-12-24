@@ -3,9 +3,9 @@
 - Repo: https://github.com/ORNL-CEES/thermochimica
 - Docs: README, `doc/` folder, and a Doxygen config for generated code docs [KNOWN: repo tree]
 - License: BSD 3-Clause, copyright 2017 UT-Battelle, LLC [KNOWN: LICENSE file, https://github.com/ORNL-CEES/thermochimica/blob/master/LICENSE]
-- Status: active, last push 2026-10-27 [KNOWN: GitHub API, accessed 2026-10-29] (corrected in a fact-check pass, 2026-10-29)
+- Status: active, last commit 2026-10-27 [KNOWN: git log, fresh clone 2026-12-22]
 - ORNL relationship: KNOWN (repo in ORNL-CEES org, which names itself an ORNL group; LICENSE copyright UT-Battelle, ORNL's operator) [KNOWN: https://github.com/ORNL-CEES ; LICENSE]
-- Years visible in public sources: 2014 (OSTI reports on the THERMOCHIMICA module in MOOSE/BISON, records 1157131 and 1163165) (corrected in a fact-check pass, 2026-10-29) to 2026 (last push) [KNOWN: signals/thermochimica.md; GitHub API]
+- Years visible in public sources: 2012 (the ORNL "Thermochimica User Manual v1.0", OSTI 1056995, December 2012) to 2026 (last commit) [KNOWN: https://www.osti.gov/biblio/1056995; git log]
 - Last checked: 2026-10-29 (template upgrade; facts carried over from the 2026-10-24/28/29 passes)
 
 ## Walkthrough (plain language)
@@ -15,7 +15,7 @@
 - **What happens:** the solver searches for the mix of phases with the lowest Gibbs energy (the "energy budget" nature minimizes at fixed temperature and pressure). That lowest-energy state is called equilibrium. [KNOWN: https://www.osti.gov/biblio/3374533]
 - **What comes out:** which phases exist, how much of each, what each is made of, plus totals like Gibbs energy, entropy, enthalpy and heat capacity; optionally as JSON. [KNOWN: README; tested run, see below]
 - **Where humans act:** a person picks or obtains the database, writes the input script or Fortran driver, and judges whether the answer makes physical sense. [INFERRED]
-- **What it is not:** not a full reactor simulator, not a database itself (big data sets like the Molten Salt Database are separate and login-gated), and not packaged on PyPI, conda-forge or Spack. [KNOWN: signals/thermochimica.md registry checks; https://msd.ornl.gov/access-instructions/] It does not model how fast reactions happen (kinetics). [INFERRED: equilibrium-only method]
+- **What it is not:** not a full reactor simulator, not a database itself (big data sets like the Molten Salt Database are separate and login-gated), and we found no package on PyPI, conda-forge or Spack. [KNOWN: all three registries returned not found, 2026-12-22; https://msd.ornl.gov/access-instructions/] It does not model how fast reactions happen (kinetics). [INFERRED: equilibrium-only method]
 - **What's unknown:** the owning ORNL division; why TestThermo90 failed in our build; whether it builds cleanly on Apple Silicon hardware.
 - **Example:** carbon plus oxygen at 900-1000 K: the shipped example (after a path fix) reported mostly CO2 and CO gas with some graphite left over. [KNOWN: tested, 2026-10-28]
 
@@ -40,10 +40,10 @@ Details carried from the earlier brief:
 - `src/` holds the solver, split into `api`, `parser` (reads databases), `setup`, `gem` (the core minimizer), `ctz`, `postprocess`, `reinit`, `reset`, `debug`, `exec` and `module`. `test/` has driver programs and daily tests. `inputs/`, `outputs/`, `python/` (GUIs), `scripts/`, `doc/` and `data/` round it out [KNOWN: repo tree].
 - Build: Makefile (`make test`) plus CMake files. Needs gfortran and LAPACK/BLAS, which are standard linear-algebra libraries [KNOWN: README].
 - CI: the README build badge points to civet.inl.gov, a testing server at Idaho National Laboratory [KNOWN: README badge URL]. Thermochimica is integrated into INL's MOOSE multiphysics framework, including for molten salt reactor (MSR) modeling [KNOWN: https://www.osti.gov/biblio/3374533, INL 2025].
-- Contributors: about 20 per the GitHub API, counting anonymous ones [KNOWN: contributors pagination, accessed 2026-10-24].
+- Contributors: 21 per the GitHub API, counting anonymous ones [KNOWN: contributors API, 2026-12-22].
 - Releases: no GitHub releases or tags. It's distributed straight from the main branch [KNOWN: releases and tags API return empty]. The repo was created 2017-09-28 [KNOWN].
 - Org unit: it lives in the ORNL-CEES GitHub org, which describes itself as the Computational Engineering and Energy Sciences Group at ORNL [KNOWN: https://github.com/ORNL-CEES, accessed 2026-10-24]. Which division that group sits in is [UNKNOWN].
-- Outside-in history: first commit 2018-01-06, about 2,234 commits on all branches, peak years 2021-2022, then 16-46 a year; 5-8 active authors every year; one author has 74% of commits. [KNOWN: signals/thermochimica.md, git log] Read as a mature library kept up by a small group. [INFERRED, medium]
+- Outside-in history: first commit 2018-01-06, about 2,234 commits on all branches, peak years 2021-2022, then 16-46 a year; 4-8 active authors a year; one author has 74% of commits. [KNOWN: git log] Read as a mature library kept up by a small group. [INFERRED, medium]
 - Note on CI: the signals pass found no CI workflow files in the repo; the README's badge points to INL's civet server, so testing runs outside GitHub. These agree. [KNOWN: signals; README] [INFERRED reconciliation]
 - Why Fortran, why no releases: [UNKNOWN] (no source states the reason, RULES 19).
 
@@ -64,9 +64,11 @@ Tested on the team's Linux box, not a Mac. Mac-only steps come from the README a
 ## Timeline
 | Date | Event | Source | Tag |
 |---|---|---|---|
+| 2012-12 | "Thermochimica User Manual v1.0" (ORNL research org, DOE Office of Nuclear Energy) | https://www.osti.gov/biblio/1056995 | [KNOWN] |
+| 2013-02 | Journal paper "The thermochemistry library Thermochimica" (ORNL research org) | https://www.osti.gov/biblio/1055003 | [KNOWN] |
 | 2015 | OSTI report on coupling THERMOCHIMICA with MOOSE/BISON (ORNL research org) | https://www.osti.gov/api/v1/records/1214026 | [KNOWN] |
-| 2017 | LICENSE copyright UT-Battelle 2017; GitHub repo created 2017-09-28 | LICENSE; GitHub API | [KNOWN] |
-| 2017 | OSTI record 1507873 (coupling work) | https://www.osti.gov/api/v1/records/1507873 | [KNOWN] |
+| 2017 | LICENSE copyright UT-Battelle 2017; DOE CODE record 7874 (2017-08-16); GitHub repo created 2017-09-28 | LICENSE; https://www.osti.gov/doecode/biblio/7874 ; GitHub API | [KNOWN] |
+| 2017-01-31 | OSTI report on simulating hydride formation in fuel cladding with BISON and Thermochimica | https://www.osti.gov/api/v1/records/1507873 | [KNOWN] |
 | 2018-01-06 | First commit in git history | signals/thermochimica.md | [KNOWN] |
 | 2020 | "Acceleration of Thermochimica Calculations in Bison" report | https://www.osti.gov/api/v1/records/1615992 | [KNOWN] |
 | 2021 | CALPHAD paper on molten salt developments (doi 10.1016/j.calphad.2021.102341); commit peak (837) | signals/thermochimica.md | [KNOWN] |
@@ -74,10 +76,11 @@ Tested on the team's Linux box, not a Mac. Mac-only steps come from the README a
 | 2026-10-27 | Last push per GitHub API | GitHub API, accessed 2026-10-29 | [KNOWN] |
 
 ## Who uses it / why it matters
+- Sandia has reported on adding Thermochimica modeling to help MELCOR, a severe-accident code. [KNOWN: title of https://www.osti.gov/biblio/1899523; no abstract is posted]
 - Nuclear fuel and reactor-materials modeling, where you need to know what chemical compounds form inside hot fuel, for example from fission products like cesium and iodine [KNOWN: nuclear materials/MSR use per https://www.osti.gov/biblio/3374533; fission-product examples INFERRED from CsI and CsTe databases in data/].
 - Also general alloy and materials processing work [INFERRED: AlMg, FeMnCaS databases].
-- Outside reach: 69 stars, 36 forks; the 2021 molten-salt paper has 21 citing works, 2 with an ORNL author; not in any package registry. [KNOWN: signals/thermochimica.md, accessed 2026-10-24]
-- Funding: 6 of 7 OSTI hits list DOE's Office of Nuclear Energy, one the NRC. [KNOWN: signals/thermochimica.md, OSTI sponsor fields]
+- Outside reach: 69 stars, 36 forks; the 2021 molten-salt paper has 32 citing works in OpenAlex, 3 with an ORNL author; not found on PyPI, conda-forge or Spack. [KNOWN: GitHub API, OpenAlex and the registries, 2026-12-22]
+- Funding: of 11 OSTI records with Thermochimica in the title, 3 name DOE's Office of Nuclear Energy, 1 names NNSA (a Sandia report) and 7 say only "USDOE". [KNOWN: OSTI API title search, 2026-12-22]
 
 ## Related projects
 Filled by the connections pass, matching connections/map.md.
@@ -98,10 +101,10 @@ Filled by the connections pass, matching connections/map.md.
 ## Ten questions (GOAL.md)
 1. **Problem/for whom:** predicts equilibrium chemistry for nuclear fuel, molten salt and materials modelers. [KNOWN: README; OSTI 3374533]
 2. **Where in the tree:** ORNL-CEES (Computational Engineering and Energy Sciences Group); division [UNKNOWN].
-3. **Who pays:** mostly DOE Office of Nuclear Energy, one NRC record. [KNOWN: OSTI sponsor fields via signals]
+3. **Who pays:** DOE. The Office of Nuclear Energy is named on 3 of 11 title matches; most say only "USDOE". [KNOWN: OSTI API title search, 2026-12-22]
 4. **Code:** about 83% Fortran, 14% Python GUIs; Makefile + CMake; gfortran + LAPACK/BLAS. [KNOWN: GitHub API; README]
 5. **Alive:** yes, last push 2026-10-27, low but steady commits, no tags or releases. [KNOWN]
-6. **Outside users:** INL's MOOSE (submodule) and Pronghorn; 21 citing works for the 2021 paper. [KNOWN/CORROBORATED, see Related projects]
+6. **Outside users:** INL's MOOSE (submodule) and Pronghorn, and Sandia's MELCOR work; 32 citing works for the 2021 paper (OpenAlex, 2026-12-22). [KNOWN/CORROBORATED, see Related projects]
 7. **Connections:** upstream: databases incl. the Molten Salt Database; downstream: MOOSE, Pronghorn, BISON. [see Related projects]
 8. **What it teaches:** ORNL-written tools often live inside other labs' frameworks, and data access is controlled separately from code. [INFERRED]
 9. **Student path:** yes: install Homebrew gcc, `make test`, run the C-O example; know basic command line and a little chemistry first. [KNOWN steps; INFERRED prerequisites]

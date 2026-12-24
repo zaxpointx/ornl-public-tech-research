@@ -34,13 +34,14 @@ flowchart LR
   SMS --> STC[STC: writes the NeXus file]
   STC -->|POSTPROCESS.DATA_READY| WF[data-workflow: workflow manager]
   WF -->|CATALOG.ONCAT.DATA_READY| PPA[post-processing-agent]
-  WF -->|REDUCTION.DATA_READY, split per instrument| PPA
+  WF -->|REDUCTION.DATA_READY, can be split per instrument| PPA
   PPA -->|pyoncat| ONCAT[ONCat catalog]
   PPA -->|instrument reduction script| MANTID[Mantid / instrument apps]
   MANTID --> REDUCED[Reduced data]
   PPA -->|REDUCTION_CATALOG.DATA_READY| ONCAT
   PPA -->|complete / error messages| WF
   LIVE -.plots.-> LDS[live-data-server]
+  MANTID -.plots, optional.-> LDS
   DASMON[DASMON: per-beamline monitor] --> DB[(WebMon database)]
   WF --> DB
   DB --> WEBMON[WebMon status site]
@@ -53,13 +54,13 @@ flowchart LR
 4. **Route it.** data-workflow's workflow manager listens for a `POSTPROCESS.DATA_READY` message. [KNOWN: `src/workflow_app/workflow/amq_listener.py` docstring example] It then sends out tasks:
    - one to `CATALOG.ONCAT.DATA_READY`, for cataloging;
    - one to `REDUCTION.DATA_READY`, for reduction. [KNOWN: `workflow/settings.py` lines 15-16]
-   - Reduction queues are split per instrument, for example a dedicated queue for the EQSANS instrument, so one busy instrument can't block the rest. The split covers three shared queues: normal reduction, a high-memory reduction queue (`REDUCTION.HIMEM.DATA_READY`) and the reduced-data catalog queue (`REDUCTION_CATALOG.DATA_READY`). [KNOWN: `workflow/states.py` `_PER_INSTRUMENT_QUEUES`] Cataloging stays on one shared queue because ONCat is "a single external service with no per-instrument fairness problem". [KNOWN: `workflow/states.py` comments lines 25-37]
+   - Reduction queues can be split per instrument, for example a dedicated queue for the EQSANS instrument, so one busy instrument can't block the rest. The split sits behind a setting, `ENABLE_PER_INSTRUMENT_QUEUES`, that is off by default in the code; whether it's switched on at the facility is [UNKNOWN]. [KNOWN: `workflow/settings.py` lines 56-57] (corrected in a fact-check pass, 2026-12-22) The split covers three shared queues: normal reduction, a high-memory reduction queue (`REDUCTION.HIMEM.DATA_READY`) and the reduced-data catalog queue (`REDUCTION_CATALOG.DATA_READY`). [KNOWN: `workflow/states.py` `_PER_INSTRUMENT_QUEUES`] Cataloging stays on one shared queue because ONCat is "a single external service with no per-instrument fairness problem". [KNOWN: `workflow/states.py` comments lines 25-37]
 5. **Catalog the raw file.** post-processing-agent's ONCat processor listens on `CATALOG.ONCAT.DATA_READY` and registers the file with ONCat through the `pyoncat` client. [KNOWN: `postprocessing/processors/oncat_processor.py` lines 13, 23-30]
-6. **Reduce.** The agent's reduction processor runs that instrument's reduction script under time and memory limits. The README example uses 60 minutes and 70% of memory. [KNOWN: post-processing-agent README] The scripts call Mantid, the shared neutron analysis framework. The agent's predecessor was `mantidproject/autoreduce`, and its README has a Mantid settings section. [KNOWN: post-processing-agent README; data-workflow developer docs] Instrument-specific apps sit on top of Mantid for some instruments: SNAPRed for SNAP at SNS and PyRS for HB2B at HFIR. SNAPRed pins Mantid 6.16, and both pull Mantid from an ORNL-specific conda channel (`mantid-ornl`). [KNOWN: SNAPRed `pyproject.toml` lines 192 and 285-320; PyRS `pyproject.toml` lines 67-69] PyRS is used for HIDRA autoreduction in published descriptions; whether it or SNAPRed is called through this particular agent is [UNKNOWN]. See the 2026-11-04 update above.
+6. **Reduce.** The agent's reduction processor runs that instrument's reduction script under time and memory limits. The README example uses 60 minutes and 70% of memory. [KNOWN: post-processing-agent README] The scripts call Mantid, the shared neutron analysis framework. The agent's predecessor was `mantidproject/autoreduce`, and its README has a Mantid settings section. [KNOWN: post-processing-agent README; data-workflow developer docs] Instrument-specific apps sit on top of Mantid for some instruments: SNAPRed for SNAP at SNS and PyRS for HB2B at HFIR. Both pinned Mantid 6.16 on 2026-10-24 and Mantid 7.0 on 2026-12-22, and both list an ORNL-specific conda channel (`mantid-ornl`) next to Mantid's own. [KNOWN: `pyproject.toml` in SNAPRed and PyRS, git history] (corrected in a fact-check pass, 2026-12-22) PyRS is used for HIDRA autoreduction in published descriptions; whether it or SNAPRed is called through this particular agent is [UNKNOWN]. See the 2026-11-04 update above.
 7. **Catalog the result.** A second ONCat processor handles reduced data on the `REDUCTION_CATALOG.DATA_READY` queue. [KNOWN: `oncat_reduced_processor.py` exists; `states.py` lists the queue] `pyoncat` includes a `ReductionFileBuilder` for describing a reduction's inputs and outputs. [KNOWN: ONCat brief]
 8. **Report back.** The agent sends "complete" or "error" messages, and sends heartbeats so monitoring knows it's alive. [KNOWN: post-processing-agent README_developer.md] The workflow manager records each run's state in the database. [KNOWN: `workflow/states.py`, `database/`]
-9. **Show it.** WebMon, data-workflow's reporting site, shows instrument status and autoreduction status. [KNOWN: glossary] It pulls each run's plot from live-data-server and embeds it, using a per-instrument, per-run address with a keyed hash. [KNOWN: `webmon_app/reporting/report/view_util.py` `get_plot_template_dict`, `get_plot_data_from_server`; settings `LIVE_PLOT_SECRET_KEY`] live-data-server stores uploaded HTML plots by instrument and run number and keeps them for 3 years by default. [KNOWN: live-data-server brief] Which program uploads the plots isn't shown in the agent's code. I searched it for live-data-server calls and found none. [KNOWN: grep of `postprocessing/` and `scripts/`, 2026-10-24; UNKNOWN: the uploader]
-10. **Find and cite it later.** Experiment teams use ONCat to find and download their runs and to mint DOIs for datasets. [KNOWN: oncat.ornl.gov overview page] Anything behind ONCat sign-in is out of scope.
+9. **Show it.** WebMon, data-workflow's reporting site, shows instrument status and autoreduction status. [KNOWN: glossary] It pulls each run's plot from live-data-server and embeds it, using a per-instrument, per-run address with a keyed hash. [KNOWN: `webmon_app/reporting/report/view_util.py` `get_plot_template_dict`, `get_plot_data_from_server`; settings `LIVE_PLOT_SECRET_KEY`] live-data-server stores uploaded HTML plots by instrument and run number and keeps them for 3 years by default. [KNOWN: live-data-server brief] Two things can upload plots: livereduce during a run, and an instrument's own reduction script afterwards. [KNOWN: data-workflow [glossary](https://github.com/neutrons/data_workflow/blob/next/docs/glossary.rst) and `docs/developer/architecture/communication_flows.rst`] (corrected in a fact-check pass, 2026-12-22) The agent's own code has no upload calls, which fits: the script it runs does the uploading, as an optional step. [KNOWN: grep of `postprocessing/` and `scripts/`, 2026-10-24; same architecture page]
+10. **Find and cite it later.** Experiment teams use ONCat to find and download their runs and to create DOIs for datasets. [KNOWN: oncat.ornl.gov overview page] Anything behind ONCat sign-in is out of scope.
 
 ## Where humans act
 - Instrument scientists write and tune each instrument's reduction script, and approve calibrations in apps like SNAPRed and PyRS. [KNOWN: post-processing-agent "create reduction script" task; SNAPRed and PyRS GUIs]
@@ -72,21 +73,21 @@ flowchart LR
 - It isn't something we mapped as a system. We read code and docs, and we didn't touch, scan or locate any running service (rule 16).
 
 ## Life story (summary)
-- data-workflow dates from 2012 and post-processing-agent from 2014, and live-data-server was created in 2016. [KNOWN: GitHub API] Mantid dates from 2011 and is shared with other neutron facilities. [KNOWN: Mantid brief]
-- The three `neutrons`-org tools went quiet around 2017-2020, then came back from 2021 to 2024 with frequent releases. data-workflow peaked at 447 commits in 2022, and live-data-server peaked at 118 in 2024. [KNOWN: signals files, via lessons/how-ornl-works.md Lesson 6] The cause is [UNKNOWN]. The 2021 restart looks like cleanup work (Python 3, containers), and the 2023-24 bursts line up in time with the SNS power upgrade. See "Revival timing" below.
+- data-workflow dates from 2012 and post-processing-agent from 2014, and live-data-server was created in 2016. [KNOWN: GitHub API] Mantid's commit history starts in April 2007 (its GitHub repo was created in 2011), and it is shared with other neutron facilities. [KNOWN: git log; Mantid brief] (corrected in a fact-check pass, 2026-12-22)
+- The three `neutrons`-org tools were quiet for stretches between 2017 and 2020 (live-data-server through 2021), then came back between 2020 and 2024. data-workflow peaked at 447 commits in 2022, and live-data-server peaked at 118 in 2024. [KNOWN: signals files, via lessons/how-ornl-works.md Lesson 6] The cause is [UNKNOWN]. The 2021 restart looks like cleanup work (Python 3, containers), and the 2023-24 bursts line up in time with the SNS power upgrade. See "Revival timing" below.
 - All three show signs of a coordinated modernization: the same `next` default branch (data-workflow and live-data-server), the same Pixi environment tooling, refreshed 2022-2024 copyright lines, and Docker-based deployment files. [KNOWN: repo trees, LICENSE files; INFERRED: "coordinated"]
 
 ## Who pays
-- Mantid: DOE Office of Science, Basic Energy Sciences, on the 2014 paper. [KNOWN: OSTI 1149396, 1556799]
+- Mantid: DOE Office of Science, Basic Energy Sciences, on one of the 2014 paper's two OSTI records; the other names only the Office of Science. [KNOWN: OSTI 1556799, 1149396]
 - SNAPRed: BES Scientific User Facilities. [KNOWN: OSTI 3012509]
-- PyRS: USDOE with no office named. Its instrument paper is BES. [KNOWN: OSTI 17315105, 1959622]
-- data-workflow, post-processing-agent, live-data-server and ONCat: no funding record found. [UNKNOWN; logged in signals and not-found] SNS and HFIR are BES user facilities, so BES is the likely funder, but no record says so for these four. [INFERRED, not to be stated as fact]
+- PyRS: the 2026 manuscript names BES Scientific User Facilities, and the HIDRA instrument paper names BES. [KNOWN: OSTI 17315105, 1959622] (corrected in a fact-check pass, 2026-12-22)
+- data-workflow, post-processing-agent, live-data-server and ONCat: no funding record found. ONCat has a DOE CODE record (36015), but its sponsor field is empty. [UNKNOWN; logged in signals and not-found] SNS and HFIR are BES user facilities, so BES is the likely funder, but no record says so for these four. [INFERRED, not to be stated as fact]
 
 ## What it teaches about how ORNL works
 1. A user facility's software is mostly plumbing. Catalogs, queues, status pages and plot servers surround one big physics engine. [INFERRED from the component list]
 2. The lab shares the engine (Mantid, multi-institution) but builds its own facility-specific wiring and ships it openly. [KNOWN: licenses, orgs; INFERRED: the lesson]
-3. Old tools get rebuilt in place, not replaced. All three wiring repos keep their 2012-2016 histories but release constantly now. [KNOWN: dates, releases]
-4. Design choices show up in code comments. The per-instrument queue split exists for fairness between instruments. [KNOWN: `states.py` comments]
+3. Old tools get rebuilt in place, not replaced. All three wiring repos keep their 2012-2016 histories and still put out releases: the latest on 2026-12-22 were data-workflow v3.12.1 (November 2026), post-processing-agent v4.8.0 (December 2026) and live-data-server v1.5.0 (January 2026). [KNOWN: dates, releases] (corrected in a fact-check pass, 2026-12-22)
+4. Design choices show up in code comments. The optional per-instrument queue split exists for fairness between instruments. [KNOWN: `states.py` comments]
 
 ## Student angle
 This is the most ops- and security-flavored corner of the catalog: message brokers, service heartbeats, systemd units, RPM packaging, Docker Compose, Django sites with authenticated uploads and keyed links. [KNOWN: post-processing-agent `systemd/`, `SPECS/`; data-workflow Dockerfiles; live-data-server and WebMon code] data-workflow and Mantid have contributor guides. live-data-server is the smallest codebase to read first. None of the five had open "good first issue" labels on 2026-10-24. [KNOWN: GitHub API; see each brief's GOAL.md section]
@@ -95,8 +96,8 @@ This is the most ops- and security-flavored corner of the catalog: message broke
 | Topic | Source says | We infer | Don't say |
 |---|---|---|---|
 | Flow | The queue names and processors above, from code and the glossary | That the steps run in this order for a typical run | That every instrument uses every step |
-| Live plots | WebMon embeds plots from live-data-server; livereduce makes live plots | That livereduce or reduction scripts upload them | That post-processing-agent uploads them (no code found) |
-| Funding | BES for Mantid and SNAPRed | BES for the rest | That BES funds data-workflow, the agent, live-data-server or ONCat |
+| Live plots | WebMon embeds plots from live-data-server; livereduce and reduction scripts can upload them | That instruments differ in which route they use | That every instrument uploads plots |
+| Funding | BES for Mantid, SNAPRed and PyRS | BES for the rest | That BES funds data-workflow, the agent, live-data-server or ONCat |
 | Revival | Commit and release counts | A planned modernization | A specific cause (none stated publicly) |
 | Systems | Software components named in public docs | | Any host, server count, network layout or deployment location |
 
@@ -104,15 +105,15 @@ This is the most ops- and security-flavored corner of the catalog: message broke
 Full notes and ledger: [sns-neutron-pipeline-timing.md](sns-neutron-pipeline-timing.md).
 - The 2020 to 2022 restart looks like a software catch-up, not a facility event. data-workflow moved to Docker in October 2020, post-processing-agent switched to Python 3 in February 2021, and live-data-server was containerized in March 2022. [KNOWN: git log] Python 2 had reached end of life in January 2020. [INFERRED, medium]
 - The 2023 to 2024 bursts line up with the SNS Proton Power Upgrade. The beam was off from August 2023 to April 2024, and user operations resumed on 2024-07-11. [KNOWN: [PPU completion paper](https://doi.org/10.18429/jacow-linac2024-thpb045)] post-processing-agent's busiest months fell inside the outage (2023-11 to 2024-01), and live-data-server's came as the beam returned (2024-06 to 2024-08). [KNOWN: git log] No public source links the two, so the cause stays [UNKNOWN]. The timing match is [INFERRED, low to medium].
-- Funding: the upgrade credits DOE Basic Energy Sciences, Scientific User Facilities, the same program as on the Mantid and ONCat records. No public record funds the plumbing tools directly. [KNOWN for the upgrade; UNKNOWN for the tools]
+- Funding: the upgrade credits DOE Basic Energy Sciences, Scientific User Facilities, the same program as on SNAPRed's record; Mantid's names BES, and ONCat's names no sponsor. (corrected in a fact-check pass, 2026-12-22) No public record funds the plumbing tools directly. [KNOWN for the upgrade; UNKNOWN for the tools]
 
 ## Unknown and searched without result
 - Public code for SMS, STC, PVSD and DASMON itself: not looked for beyond the glossary, so it isn't a claimed negative. [UNKNOWN]
-- Who uploads plots to live-data-server: post-processing-agent code searched, none found. [UNKNOWN]
+- Who uploads plots to live-data-server: answered on 2026-12-22. livereduce and the instruments' reduction scripts can. [KNOWN: step 9 above] Which instruments do it is [UNKNOWN].
 - Whether SNAPRed runs inside autoreduction and whether PyRS is called by the particular agent described here. [UNKNOWN] PyRS's HIDRA autoreduction use is described in the 2026-11-04 update above.
 - Funding for the four wiring tools: OSTI searched (signals files). [UNKNOWN]
-- What Calvera and INTERSECT processors connect to. Calvera has a 2023 ORNL platform record (OSTI 1909092). INTERSECT isn't explained in the repo. [UNKNOWN]
-- Would more public research change the core picture? Probably not. The flow comes straight from code and docs that agree with each other. The open questions are at the edges: who uploads plots, and why the revival happened. [INFERRED]
+- What the INTERSECT processor connects to: the repo doesn't explain it. [UNKNOWN] The Calvera processors send a run's reduced files to Calvera, which has a 2023 ORNL platform record. [KNOWN: post-processing-agent README; OSTI 1909092] (corrected in a fact-check pass, 2026-12-22)
+- Would more public research change the core picture? Probably not. The flow comes straight from code and docs that agree with each other. The open questions are at the edges: which instruments upload plots, and why the revival happened. [INFERRED]
 
 ## Map and usage (connections pass)
 The connections pass keeps its map and usage notes in [sns-neutron-pipeline-connections.md](sns-neutron-pipeline-connections.md). In short, Mantid is the only piece outsiders really use. Its main paper has about 1,800 citing works, and roughly six in ten have no ORNL author (checked in the fact-check pass). The wiring tools around it are in-house, and SNAPRed and PyRS mostly serve their own instruments.
@@ -135,3 +136,6 @@ The connections pass keeps its map and usage notes in [sns-neutron-pipeline-conn
 Second logged check of this file (the first was the 2026-10-24 sweep), using a fresh clone of each public repo and the GitHub API.
 - Verified: data-workflow created 2012, post-processing-agent 2014, live-data-server 2016 (GitHub API); data-workflow's 447 commits in 2022 and live-data-server's 118 in 2024 (all branches, author dates); data-workflow and live-data-server both use `next` as default branch.
 - No corrections. Nothing restricted; no deployment or host details read.
+
+### Third check (2026-12-22)
+- Corrected: who uploads plots (data-workflow's docs say), the per-instrument split is optional, Mantid's start year, the Mantid version pins, and the PyRS, Mantid and ONCat funding lines.

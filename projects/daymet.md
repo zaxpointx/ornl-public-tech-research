@@ -9,7 +9,7 @@
 Daymet is a dataset of daily weather estimates for every 1 km × 1 km square of land in continental North America and Hawaii from 1980 onward, and Puerto Rico from 1950 [KNOWN: daymet.ornl.gov]. Weather stations are scattered, so most places have no direct measurements. Daymet fills those gaps by estimating values from nearby stations [KNOWN: overview page]. The site describes it as a research product of ORNL's Environmental Sciences Division, distributed by the ORNL DAAC [KNOWN: daymet.ornl.gov]. The DAAC is a NASA data archive hosted at ORNL.
 
 ## How it works (plain English, no jargon without definition)
-- Inputs are daily max and min temperature and precipitation from ground stations, mainly the GHCN-Daily network run by NOAA's NCEI. It also uses a digital elevation model (a height map of the land) and a land/water mask [KNOWN: overview page].
+- Inputs are daily max and min temperature and precipitation from ground stations. The overview page names NOAA NCEI's GHCN-Daily network as the station source for Version 3. It also uses a digital elevation model (a height map of the land) and a land/water mask [KNOWN: overview page].
 - For each grid square, it picks nearby stations within a search radius sized to capture an average number of stations. It weights each station by how close it is in space and time, then interpolates (estimates between stations) or extrapolates (estimates beyond them) [KNOWN: overview page describes the V4 approach].
 - Temperature and precipitation go through separate workflows. Other variables, namely shortwave radiation (sunlight energy), water vapor pressure (humidity) and snow water equivalent (how much water is stored in snowpack), are derived from those using physics and empirical relationships. Day length is calculated from location and date [KNOWN: overview page, citing Thornton et al. 2020].
 - The continent is processed in 2° × 2° tiles. Outputs are converted to netCDF, a common self-describing format for gridded science data, following the CF (Climate and Forecast) metadata conventions [KNOWN: overview page].
@@ -17,13 +17,13 @@ Daymet is a dataset of daily weather estimates for every 1 km × 1 km square of 
 
 ## How the project is organized (repo structure, languages, build, maintainers/org unit, release cadence)
 - The public repo is just download helpers in `bash/`, `java/` and `python/`, each reading a text file of coordinates, optional variables and optional years [KNOWN: repo tree and README]. It's about 52% Java, 26% Python and 22% shell [KNOWN: GitHub languages API]. There are about 6 contributors, counting anonymous ones [KNOWN: contributors API].
-- Data versions: V3 was released 2016-07-14 and V4 on 2020-12-15 [KNOWN: daymet.ornl.gov]. The yearly data extends through the most recent full year [KNOWN].
+- Data versions: V3 was released 2016-07-14 and V4 on 2020-12-15 [KNOWN: daymet.ornl.gov]. The ORNL DAAC has since published a Version 4 R1 (2022) [KNOWN: DataCite records for DOIs 10.3334/ORNLDAAC/2129 to 2132]. The yearly data extends through the most recent full year [KNOWN].
 - Org unit: Environmental Sciences Division, ORNL [KNOWN: daymet.ornl.gov].
 - Funding: NASA (ESDIS and the Terrestrial Ecology Program), plus DOE Office of Science, Biological and Environmental Research [KNOWN: daymet.ornl.gov].
 
 ## Who uses it / why it matters
 - It drives ecosystem and land models. The site says it supplies driver data for biogeochemical terrestrial modeling [KNOWN: homepage]. It's also used in agriculture, natural-resource and biodiversity research [KNOWN: homepage].
-- It may be an input to ORNL's land-modeling work such as E3SM's land model [INFERRED: same ESD and climate ecosystem and the "driver data" framing; not confirmed].
+- ORNL's 1 km input dataset for E3SM's land model (ELM) is laid out on the Daymet grid [KNOWN: https://www.osti.gov/biblio/3364821]. Daymet weather may also drive that model [INFERRED: same ESD and climate ecosystem and the "driver data" framing; not confirmed].
 
 ## Related projects
 - TESViS (modis.ornl.gov) offers Daymet subsets alongside satellite products [KNOWN: TESViS documentation page lists "Daymet Subset Products"].

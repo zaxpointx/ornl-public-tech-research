@@ -4,20 +4,21 @@ Short brief (RULES 21): built from an ORNL news story and an OSTI software recor
 
 - Official page: https://www.ornl.gov/news/urban-net-infrastructure-modeling-tool-be-incorporated-eagle-i (ORNL news, 2022-08-04) [KNOWN: fetched 2026-10-29]
 - OSTI: https://www.osti.gov/biblio/1467082 (software record "URBAN-NET-TOOLKIT", 2017-08-31, ORNL, USDOE) [KNOWN: OSTI API, accessed 2026-10-29]
-- Repo / Docs: none public [KNOWN: discovery/stub-search-2026-10-24.md]
+- Repo / Docs: [UNKNOWN]. We looked on GitHub, the OSTI record and DOE CODE (checked again 2026-12-22) and found none.
 - License: UNKNOWN
 - Status: unknown
 
 ## Walkthrough
 URBAN-NET models how failures spread between different kinds of infrastructure: power, gas, communications, water and transport. [KNOWN: OSTI description; news story]
-The problem: a hurricane that knocks out one gas plant can starve power plants, which drop substations, which cut off customers far from the storm. Agencies usually look at one system at a time and miss those knock-on effects. [KNOWN: news story's own example, paraphrased]
+The problem: a hurricane that knocks out one gas plant can starve power plants, which drop substations, which cut off customers far from the storm. [KNOWN: news story's own example, paraphrased] The story says looking at the whole web at once is very different from how power companies and federal agencies have looked for weak points. [KNOWN: news story] So the usual one-system view can miss knock-on effects. [INFERRED]
 What goes in: data on infrastructure assets and how they connect. [KNOWN: OSTI says the toolkit includes tools for preprocessing data] Which datasets exactly is UNKNOWN.
 What happens: it builds one combined network of dependencies and traces how a failure cascades through it. [KNOWN: news story, "entire infrastructure interdependency topology"]
 What comes out: the downstream parts likely to fail, like substations hit by an upstream outage, and priorities for where to look or collect data during an event. [KNOWN: news story]
-Where humans act: emergency planners and EAGLE-I users decide what to protect or fix first. [KNOWN: news says it feeds EAGLE-I, used by DOE's CESER office, FEMA and state and local agencies]
-What it is not: not a public download, and not a real-time control system. [KNOWN: no public code; INFERRED: described as planning and awareness]
+Where humans act: emergency planners and EAGLE-I users decide what to protect or fix first. [INFERRED] EAGLE-I is used by DOE's CESER office, FEMA and state and local agencies. [KNOWN: news story]
+What it is not: not a public download as far as we found [UNKNOWN: no public code or download page turned up], and not a real-time control system. [INFERRED: described as planning and awareness]
 Example: the story's own case is a gas plant knocked out, leading to power plants, then substations, then customers. [KNOWN]
-Unknown: the algorithms and data sources, and whether the EAGLE-I integration was finished.
+Method, in outline: it joins the data sets into one mixed network (a graph with several kinds of nodes), finds weak points from the network's shape, and predicts consequences with simulations. [KNOWN: OSTI 1467082]
+Unknown: the exact algorithms and data sources, and whether the EAGLE-I integration was finished.
 
 ## What it is (plain English, 2-4 sentences)
 A decision-support toolkit for critical infrastructure operators that maps dependencies across systems and finds where cascading failures would hit. [KNOWN: OSTI 1467082] In 2022, ORNL said it would be folded into EAGLE-I, DOE's energy outage monitoring system. [KNOWN: news story]
@@ -53,19 +54,19 @@ Filled by the connections pass, matching connections/map.md.
 | [LandScan](landscan.md), [Vivaldi](vivaldi.md), [Gauntlet](gauntlet.md) | related topic (geospatial); map link 87 | https://landscan.ornl.gov/ | [INFERRED] |
 
 ## What stands out
-It's a clean example of ORNL's path from internal seed money (LDRD, 2015) to a sponsor's operational system (EAGLE-I, 2022), about seven years. [KNOWN dates; the "pattern" reading is interpretation]
+It's a clean example of ORNL's path from internal seed money (LDRD, 2015) to a sponsor's operational system (EAGLE-I, 2022), about seven years. [KNOWN: the dates] Calling it a path, or a pattern, is our reading, and we haven't confirmed the integration was finished. [INFERRED]
 
 ## Ten questions (GOAL.md)
 1. Problem and audience: cascading infrastructure failure, for emergency and energy agencies. [KNOWN]
-2. Place in the tree: grid and critical infrastructure resilience. The division isn't named. [UNKNOWN]
+2. Place in the tree: grid and critical infrastructure resilience. The news story lists it under the Computer Science and Mathematics Division, Mathematics in Computation Section, Discrete Algorithms Group. [KNOWN: news story page]
 3. Who pays: started with ORNL LDRD; EAGLE-I is funded by DOE CESER. [KNOWN: news] Current URBAN-NET funding is UNKNOWN.
 4. Code: UNKNOWN.
 5. Alive: last public sign is 2022. [KNOWN]
-6. Outside users: EAGLE-I's users, as planned. [KNOWN]
-7. Connections: downstream EAGLE-I. [KNOWN]
-8. What it teaches: LDRD seeds projects that sponsors later adopt. [KNOWN for this case]
+6. Outside users: EAGLE-I's users were the planned audience. [KNOWN: news story] Actual use is [UNKNOWN].
+7. Connections: downstream EAGLE-I, as planned in 2022. [KNOWN: news story]
+8. What it teaches: LDRD can seed projects that a sponsor later plans to adopt. [INFERRED from this case]
 9. Student path: no code. The idea can be tried with networkx on public infrastructure maps. [INFERRED]
-10. Still unknown: algorithms, data and integration status. Searched without result: a public repo.
+10. Still unknown: algorithm details, data and integration status. Searched without result: a public repo.
 
 ## Known / Inferred / Unknown
 - KNOWN: purpose, the LDRD start, the OSTI record and the EAGLE-I plan.

@@ -22,7 +22,7 @@ The catalog already covered 69 projects. This batch chose depth over count, and 
 - Nothing was built, run or benchmarked. No systems were touched.
 
 ## What was verified
-- Ownership under rule 13 passed for all five. ADIOS2, Celeritas, DEDFoam and MATEY have a copyright line plus an OSTI or DOE CODE record. ChatHPC has a UT-Battelle copyright, the main ORNL org, and the SC25 paper with ORNL as research org (no DOE CODE record).
+- Ownership under rule 13 passed for all five. ADIOS2, Celeritas, DEDFoam and MATEY have a copyright line plus an OSTI or DOE CODE record. ChatHPC has a UT-Battelle copyright, the main ORNL org, and the SC25 paper with ORNL as research org (corrected 2026-12-22: DOE CODE record 160289 also exists).
 - Sweep 2 made no factual corrections. One rule-16 correction: an OLCF allocation ID quoted from MATEY's job scripts was removed from the brief and the signals file.
 - External links: there are 177 unique URLs across the five briefs, the five signals files, the patterns guide and this file, all checked with HTTP GET on 2026-11-11. 176 returned 200. The one 404 is intended, because it is the negative evidence that Celeritas has no conda-forge package. An HTTP 200 shows the page exists, not that the claim is true.
 - Commit spot checks (rule 17): Celeritas 2,699 commits on all branches and MATEY 171, both exact matches, with exact per-year matches.

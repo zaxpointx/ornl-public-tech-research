@@ -2,8 +2,8 @@
 - Repo: https://github.com/ORNL/HydroFleetIntel [KNOWN]
 - DOE CODE: code-123550, DOI 10.11578/dc.20240307.4. Research org ORNL, sponsor DOE EERE Water Power Technologies Office (WPTO). [KNOWN: OSTI API record code-123550, accessed 2026-10-24]
 - Docs: README only [KNOWN]
-- License: UT-Battelle open source license, "Hydropower Fleet Intelligence, Version 1.0", copyright 2024. GitHub shows NOASSERTION. [KNOWN: LICENSE.md, GitHub API]
-- Status: unknown. 8 commits over 2024-03-07 to 2024-03-12, nothing since. [KNOWN: git log] The README says "Submitted issues and pull requests are not actively monitored or reviewed." [KNOWN: README] It's a published snapshot, not a maintained project. [INFERRED]
+- License: UT-Battelle open source license, "Hydropower Fleet Intelligence, Version 1.0", copyright 2024. In plain terms it lets you use, change and share the code if you keep the license text, note your changes and credit the DOE contract, and it bars using the ORNL or UT-Battelle names to endorse things. GitHub shows NOASSERTION. [KNOWN: LICENSE.md, GitHub API]
+- Status: quiet, last commit or release 2024-03-12 [KNOWN: GitHub API, 2026-12-22]. 8 commits over 2024-03-07 to 2024-03-12, nothing since. [KNOWN: git log] The README says "Submitted issues and pull requests are not actively monitored or reviewed." [KNOWN: README] The same README also calls the project "still under continuous development", but no commit has followed. [KNOWN: README, git log] So it reads as a published snapshot, not a maintained project. [INFERRED]
 - ORNL relationship: KNOWN (main ORNL org, UT-Battelle copyright, OSTI names ORNL)
 - Years visible in public sources: 2024
 - Last checked: 2026-10-24
@@ -20,17 +20,17 @@
 - **What goes in:** a facility list, generator nameplate data, sensor time series, event history and maintenance records. The public copy ships only a synthetic (made-up) facility list and nameplate data. [KNOWN: README "synthetic dataset"]
 - **What happens:**
   1. The Next.js front end shows the part taxonomy as levels you click through. [KNOWN: `components/Taxonomy.tsx`, `components/Levels`]
-  2. Each click calls the Flask API: `get_facilities`, `get_part_information`, `get_viz_data`, `get_event_history`, `get_maintenance_hist` and `maintenance_mileage`. [KNOWN: `api/views.py`]
-  3. The API answers with charts and tables (chart.js, react-table). [KNOWN: package.json]
-  4. `maintenance_mileage` estimates how much use a part has had since its last maintenance. [KNOWN: route name; INFERRED: what it computes]
+  2. The page's panels call the Flask API at these addresses: `get_facilities`, `get_part_information`, `get_viz_data`, `get_event_history`, `get_maintenance_hist` and `maintenance_mileage`. [KNOWN: `api/views.py`]
+  3. The API answers with data (JSON), and the page draws it as charts and tables (chart.js, react-table). [KNOWN: `api/views.py`, package.json]
+  4. `maintenance_mileage` estimates wear on a generating unit, which the code calls "mileage". It adds up operating cycles and hours from the unit's installation year onward, then subtracts credit for maintenance events. [KNOWN: `api/views.py`, `api/classes/UnitDataClass.py`]
 - **What comes out:** an interactive page of facility info, part details, sensor charts and event and maintenance history. [KNOWN: README, OSTI]
 - **Where humans act:** an asset manager or analyst browses the dashboard. Someone with real plant data would have to load it, since the public copy has only fake data. [KNOWN: README; INFERRED: the roles]
 - **What it is not:** it isn't a control system for dams or turbines and doesn't connect to plant equipment. It only reads data files. [KNOWN: the code reads files; INFERRED: "not a control system"]
 - **What's unknown:** who uses it with real data. Most analysis functions need datasets that aren't public. [KNOWN: README; UNKNOWN: users]
-- **Example:** pick a facility, click down to "2. Dam/Weir" and then "2.1 Spillways", and see that part's synthetic sensor chart and event history. [KNOWN: taxonomy rows; INFERRED: the click path]
+- **Example:** pick a facility, click down to "4.1.3 Generator", and see its made-up nameplate data. The public copy has no sensor, event or maintenance files (those folders hold only README notes), so those charts need your own data. [KNOWN: `api/data/`; INFERRED: the click path]
 
 ## What it is (plain English, 2-4 sentences)
-A dashboard prototype for looking across a fleet of hydropower plants part by part, from reservoir to generator, combining age, failure events, maintenance and sensor data. The public release runs on fake data so anyone can try the interface. [KNOWN: README, OSTI]
+A dashboard for looking across a fleet of hydropower plants part by part, from reservoir to generator, combining age, failure events, maintenance and sensor data. The public release runs on fake data. [KNOWN: README, OSTI] That lets anyone try the interface. [INFERRED]
 
 ## How it works (plain English, no jargon without definition)
 Two programs talk to each other. A Flask (Python) server in `api/` reads data files and answers requests. A Next.js (React and TypeScript) web page in `pages/` and `components/` draws the interface. Docker Compose can start both at once as containers named `hfi-backend` and `hfi-frontend`. [KNOWN: tree, `docker-compose.yml`, README]
@@ -39,7 +39,7 @@ Two programs talk to each other. A Flask (Python) server in `api/` reads data fi
 - Languages: TypeScript and JavaScript (Next.js 13, React 18, Chakra UI for styling) and Python (Flask with CORS, conda environment `hfi_env.yml`). [KNOWN: package.json, hfi_env.yml]
 - Layout: `api/` (`views.py`, `classes/`, `functions/`, `data/`), `components/`, `pages/`, `public/` (the taxonomy CSV), `part_level_tables/` (an Excel "sufficiency matrix" template plus an R script that generates link tables), `run.py`, and two Dockerfiles. [KNOWN: tree]
 - Install: two methods, Docker Desktop or local Node 20.11 or newer with conda. The README is written for VS Code users. [KNOWN: README]
-- Tests: none found. CI: none. Releases: none on GitHub. CONTRIBUTING: none, and the README says PRs aren't reviewed. [KNOWN: tree, README]
+- I looked for tests, a CI workflow, GitHub releases and a CONTRIBUTING file and found none (`.github` holds only issue and pull request templates). The README says PRs aren't reviewed. [KNOWN: tree, README]
 - Contributors: 2 including anonymous authors, 1 account. 0 stars, 0 forks. [KNOWN: GitHub API, 2026-10-24]
 - Why Flask plus Next.js, or why the sufficiency-matrix approach: [UNKNOWN; not stated]
 
@@ -70,8 +70,8 @@ Filled by the connections pass, matching connections/map.md.
 2. **Where in the tree:** ORNL, then water power research, funded by DOE EERE WPTO. [KNOWN: OSTI; INFERRED: the program placement]
 3. **Who pays:** EERE's Water Power Technologies Office. [KNOWN: code-123550]
 4. **Organized how:** a Flask API plus a Next.js front end, Docker Compose, conda, and an R helper script. [KNOWN]
-5. **Alive?** No. It was 8 commits over six days in March 2024, and the README says issues aren't monitored. [KNOWN]
-6. **Outside users:** none found. 0 stars and 0 forks. [KNOWN]
+5. **Alive?** It was 8 commits over six days in March 2024, and the README says issues aren't monitored. [KNOWN] So it looks finished, not alive. [INFERRED]
+6. **Outside users:** none found. [UNKNOWN] 0 stars and 0 forks. [KNOWN: GitHub API, checked 2026-12-22]
 7. **Connections:** upstream are probably NERC GADS event data and plant records. [INFERRED] Downstream: unknown.
 8. **What it teaches about ORNL:** applied energy offices fund practical tools, and some code is released as a finished snapshot with fake data rather than as a living project. [INFERRED]
 9. **Student angle:** a good full-stack example to run locally with Docker. You can read how a React page calls a Python API. Contributing isn't realistic because PRs aren't reviewed, but forking and loading your own made-up data is. [KNOWN: README; INFERRED]
@@ -79,7 +79,7 @@ Filled by the connections pass, matching connections/map.md.
 
 ## Known / Inferred / Unknown
 - [KNOWN] sponsor, stack, endpoints, synthetic data, taxonomy, history, README disclaimer.
-- [INFERRED] the GADS expansion, the purpose of `maintenance_mileage`, the snapshot nature.
+- [INFERRED] the GADS expansion, the snapshot nature.
 - [UNKNOWN] users, real data, a paper.
 
 ## Verification notes

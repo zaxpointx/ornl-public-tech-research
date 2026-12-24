@@ -4,8 +4,9 @@ Short brief (RULES 21): built from an ORNL project page and an OSTI software rec
 
 - Official page: https://www.ornl.gov/division/projects/hyperion [KNOWN: fetched 2026-10-29]
 - OSTI: https://www.osti.gov/biblio/1231925 (software record, 2014-09-01, research org ORNL, sponsor USDOE) [KNOWN: OSTI records API, accessed 2026-10-29]
-- Repo / Docs: none public [KNOWN: discovery/stub-search-2026-10-24.md]
-- License: UNKNOWN (no public code)
+- Repo / Docs: none found [UNKNOWN: searched the OSTI record links, GitHub and the github.com/ORNL repo list, discovery/stub-search-2026-10-24.md; ORNL repo search repeated 2026-12-22]
+- License: commercial, no public code. ORNL news describes a non-exclusive license to R&K Cyber Solutions, then an exclusive one to its spin-off Lenvio in April 2017. [KNOWN: https://www.ornl.gov/news/lenvio-inc-exclusively-licenses-ornl-malware-behavior-detection-technology, accessed 2026-12-22]
+- Earlier name: AVUD, a tool that checked smart-meter firmware. The [AVUD brief](../atlas/cyber/briefs/avud.md) covers that work. [KNOWN: ORNL/TM-2022/2524, https://www.osti.gov/biblio/1885303, accessed 2026-12-22]
 - Status: unknown
 
 ## Walkthrough
@@ -24,7 +25,7 @@ A cybersecurity research tool that analyzes executables to describe their behavi
 
 ## How it works (plain English, no jargon without definition)
 1. Input: a compiled program. [KNOWN]
-2. Compute the behaviors and the conditions under which they occur. [KNOWN] How it does that is UNKNOWN from these pages. The approach sounds like static analysis, meaning analysis done by reading code rather than running it. [INFERRED from "without the use of the software's source code" and the absence of any mention of running it]
+2. Compute the behaviors and the conditions under which they occur. [KNOWN] How it does that is UNKNOWN from these pages. The 2022 AVUD report describes the tool's earlier form as static analysis, meaning analysis done by reading code rather than running it. [KNOWN: https://www.osti.gov/biblio/1885303] That Hyperion still works the same way is [INFERRED].
 3. Check the behaviors against known malicious signatures automatically. [KNOWN]
 4. Experts review the results. [KNOWN]
 
@@ -35,8 +36,8 @@ No public repo, so layout, languages, build, contributors and releases are all [
 | Date | Event | Source | Tag |
 |---|---|---|---|
 | 2014-09-01 | OSTI software record 1231925 | https://www.osti.gov/biblio/1231925 | [KNOWN] |
-
-ORNL news stories about licenses to companies (2015 non-exclusive, 2017 exclusive) showed up in a search but were not refetched, so they're left out of the timeline. [UNKNOWN until fetched; discovery/stub-search-2026-10-24.md]
+| 2017-04 | Exclusive license to Lenvio announced | https://www.ornl.gov/news/lenvio-inc-exclusively-licenses-ornl-malware-behavior-detection-technology | [KNOWN] |
+| 2022-07 | Report says AVUD was renamed Hyperion | https://www.osti.gov/biblio/1885303 | [KNOWN] |
 
 ## Who uses it / why it matters
 UNKNOWN from fetched pages. It matters as one of ORNL's older software-assurance tools, the kind used to check software before trusting it. [INFERRED from the project page's purpose]
@@ -52,12 +53,12 @@ Filled by the connections pass, matching connections/map.md.
 The public trail is thin for a tool that drew licensing interest: one project page, one 2014 software record, and no code. That fits a tool meant for licensing rather than open release. [INFERRED]
 
 ## Ten questions (GOAL.md)
-1. Problem and audience: understanding untrusted binaries, for security analysts. [KNOWN]
+1. Problem and audience: understanding what a compiled program does. [KNOWN: project page] The users are probably security analysts. [INFERRED]
 2. Place in the tree: ORNL cybersecurity. The URL sits under a division projects path, but the division isn't named on the page. [KNOWN/UNKNOWN]
-3. Who pays: USDOE per OSTI, program UNKNOWN.
+3. Who pays: USDOE per OSTI. ORNL news says the DOE Office of Electricity Delivery and Energy Reliability paid for part of the work. [KNOWN: license news linked above]
 4. Code: UNKNOWN.
 5. Alive: UNKNOWN.
-6. Outside users: UNKNOWN (license news not refetched).
+6. Outside users: Lenvio, and R&K Cyber Solutions before it, licensed the technology. [KNOWN: license news linked above] Who used it day to day is UNKNOWN.
 7. Connections: UNKNOWN.
 8. What it teaches: some ORNL security tools go out through licensing, not open source. [INFERRED]
 9. Student path: no code to study. The topic (binary analysis) is learnable with open tools like Ghidra. [INFERRED]
@@ -65,7 +66,7 @@ The public trail is thin for a tool that drew licensing interest: one project pa
 
 ## Known / Inferred / Unknown
 - KNOWN: what it's for and its inputs and outputs, from the project page and OSTI.
-- INFERRED: that it works by static analysis, and that it was licensing-oriented.
+- INFERRED: that it still works by static analysis like AVUD, and that it was licensing-oriented.
 - UNKNOWN: everything about the code, its users and its status.
 
 ## Verification notes
@@ -90,6 +91,9 @@ Filled by the fact-check pass.
 - Corrected: "not a sandbox" was tagged KNOWN but neither source says it; now INFERRED.
 - License news dates are still left out: no primary source was fetched this pass.
 - Related-projects table checked against connections/map.md and its sources; rows match. (Map links 69, 84 and 86 got factual updates; see verification/log.md.)
+
+### License and naming update (2026-12-22)
+- The license history and the AVUD connection were read from the two sources linked above, during the second sweep of the AVUD brief. The report calls the R&K license exclusive; ORNL news calls it non-exclusive.
 
 ### Second pass (2026-10-29)
 - Reread as a skeptic: the KNOWN claims match the ORNL page and OSTI word for word, so there's no independent third source; the "not a sandbox" fix is in place; license dates are still left out. No overclaiming found.

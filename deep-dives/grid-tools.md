@@ -11,10 +11,10 @@ There are two big questions about a power grid, and ORNL's open tools split them
 2. **"If something breaks, does it stay stable?"** That's GridKit, a simulator. [KNOWN: GridKit README]
 Both boil down to solving huge sparse systems of equations again and again, so underneath sits **ReSolve**, a GPU solver library. GridKit can call it directly; ExaGO reaches it only possibly, through HiOp. [KNOWN: links 1, 149, 192; the ExaGO-HiOp-ReSolve chain in use is INFERRED]
 
-The key point from the map: these three share math libraries and some developers, but none contains another's code. [KNOWN: links 1, 150, 193; INFERRED: "one community"]
+The key point from the map: these three share math libraries and some developers, but none contains another's code. [KNOWN: links 1, 150, 193; INFERRED: "one community"] One newer tie: since 2026-10-19, ExaGO's experimental AgentiGrid tool can run GridKit simulations. [KNOWN: [agentigrid README](https://github.com/ORNL/ExaGO/blob/develop/agentigrid/README.md), on the develop branch, not in the v2.1.0 release]
 
 ## Key terms
-- **Bus:** a connection point in the grid model. Test grids range from 39 to 10,000 buses. [KNOWN: briefs]
+- **Bus:** a connection point in the grid model. The main test grids here range from 39 to 10,000 buses; GridKit also ships 3-bus toy cases and, since November 2026, 25,000 and 70,000-bus synthetic ones. [KNOWN: briefs; GridKit `cases/`]
 - **Power flow:** a steady-state snapshot of voltages and flows on every line. **Optimal power flow (OPF)** finds generator settings that meet demand at minimum cost without overloading anything. [KNOWN: ExaGO and GridKit briefs]
 - **Contingency / security-constrained:** the plan must still work if one listed part fails. **Stochastic:** plan across several scenarios, like different wind forecasts. [KNOWN: ExaGO README]
 - **Phasor dynamics:** simulating the grid over seconds with averaged sine-wave values, the usual way to test stability after a fault. **EMT** is a much finer waveform-level simulation. [KNOWN: GridKit model folders; INFERRED: definitions]
@@ -42,7 +42,7 @@ flowchart TD
   PLAN --> HUMAN[engineer reads results]
   TRACE --> HUMAN
 ```
-Solid arrows are required or default; dashed are optional build options. This matches [the connections diagram](grid-tools-connections.md) (links 1, 14, 149, 192, 193). There is no arrow between ExaGO and GridKit because no public code links them. [KNOWN: link 150]
+Solid arrows are the usual path; dashed are optional build options (SUNDIALS is also switched off by default in GridKit's build files). This matches [the connections diagram](grid-tools-connections.md) (links 1, 14, 149, 192, 193). There is no arrow between ExaGO and GridKit because the solvers themselves don't call each other. [KNOWN: link 150] ExaGO's add-on AgentiGrid tool can launch GridKit, and can turn an ExaGO result into a GridKit case. [KNOWN: [agentigrid README](https://github.com/ORNL/ExaGO/blob/develop/agentigrid/README.md), checked 2026-12-22]
 
 **Path A, optimization with ExaGO** ([brief](../projects/exago.md), https://github.com/ORNL/ExaGO):
 1. Read a grid case in MATPOWER format, plus optional contingency lists and scenario files and an options file. [KNOWN: `datafiles/`, README "Options"]
@@ -54,7 +54,7 @@ Solid arrows are required or default; dashed are optional build options. This ma
 1. Describe the grid in JSON: buses, branches, generators with their controls, loads. [KNOWN: `INPUT_FORMAT.md`, CHANGELOG v0.2]
 2. GridKit builds the equations for every component and connects them through buses. [KNOWN: model code; INFERRED: order]
 3. A solver runs them: SUNDIALS for time stepping, Ipopt for optimization, or ReSolve for GPU linear solves. ReSolve support is off by default. [KNOWN: link 1]
-4. It steps through time and applies events such as a fault or a branch switched out. [KNOWN: CHANGELOG v.03]
+4. It steps through time and applies events such as a fault or a branch switched out. [KNOWN: CHANGELOG v0.3]
 5. Output: voltages, angles and machine states for the variables you choose to monitor. [KNOWN: `VariableMonitor*.hpp`]
 
 **Underneath, ReSolve** ([brief](../projects/resolve.md), https://github.com/ORNL/ReSolve): the first factorization runs on the CPU with KLU, later solves refactor on the GPU (cuSOLVER, cuDSS or rocSOLVER), and an optional iterative step cleans up the answer. Output is the solution vector plus error information. [KNOWN: example and solver file names; INFERRED: typical order] Its README says development "was supported by the Exascale Computing Project (ECP)". [KNOWN: README Support section, link 195]
@@ -69,7 +69,7 @@ Take the public IEEE 39-bus test grid, which ships with GridKit. Put a fault on 
 
 ## What it is not
 - None of them is a real-time control system or connected to a utility. They're offline research tools run on test cases. [INFERRED: only synthetic and benchmark cases ship]
-- GridKit isn't an optimizer for running the grid the way ExaGO is, and ExaGO doesn't contain GridKit. [KNOWN: link 150]
+- GridKit isn't an optimizer for running the grid the way ExaGO is, and ExaGO doesn't contain GridKit; its AgentiGrid tool runs a separately built copy. [KNOWN: link 150; agentigrid README]
 - ReSolve isn't a grid tool by itself; it's a math library, still at v0.99.x. [KNOWN: tags]
 - HiOp isn't an ORNL catalog project; LLNL holds the copyright. An ORNL/hiop copy exists, and what it's for is [UNKNOWN]. [KNOWN: links 194, INDEX]
 - Hydropower Fleet Intelligence (a web app for hydropower plant data, quiet since March 2024), URBAN-NET (maps how infrastructure systems depend on each other; ORNL said in 2022 it would be folded into DOE's EAGLE-I outage monitor; no public code) and TASQC (grid timing security) share the domain but no solvers or code. [KNOWN: links 49, 86, 196, 68/88; briefs; https://www.ornl.gov/news/urban-net-infrastructure-modeling-tool-be-incorporated-eagle-i]
@@ -78,7 +78,7 @@ Take the public IEEE 39-bus test grid, which ships with GridKit. Put a fault on 
 ## Life story and who pays (from the timing notes)
 - ExaGO began at PNNL in 2019 and was an ECP-era code; its activity nearly stopped in 2024-2025 (33, then 9 commits across all branches; 22 and 9 on the default branch, author dates) (corrected in a fact-check pass, 2026-10-29) as ECP ended, then restarted in 2026 after the repo moved to ORNL (created 2026-01-08; pnnl/ExaGO archived). [KNOWN: git log, GitHub API; INFERRED, medium: that ECP's end caused the drop]
 - ReSolve dipped in 2024 and recovered in 2025-2026; what funds it now is [UNKNOWN].
-- GridKit was nearly idle from 2017 to 2024, then jumped (426 commits in 2025, 947 in 2026). An ORNL execution plan for "Next Generation Grid Simulations" (OSTI 3385022, 2025-04-01, ASCR sponsor) fits that timing but doesn't name GridKit. [KNOWN: OSTI API; INFERRED, medium: the link]
+- GridKit was nearly idle from 2017 to 2024, then jumped (426 commits in 2025, 947 in 2026, counted 2026-10-24 across all branches; 148 and 156 on the default branch). An ORNL execution plan for "Next Generation Grid Simulations" (OSTI 3385022, 2025-04-01, ASCR sponsor) fits that timing but doesn't name GridKit. [KNOWN: OSTI API; INFERRED, medium: the link]
 - DOE CODE records for GridKit, ReSolve and ExaGO v2 all name only "USDOE". [KNOWN: OSTI API]
 Full ledger: [grid-tools-timing.md](grid-tools-timing.md).
 
@@ -96,7 +96,7 @@ The cybersecurity hooks are indirect but real: TASQC works on grid timing securi
 ## Claim boundary
 | Topic | Source says | We infer | Don't say |
 |---|---|---|---|
-| Code ties | GridKit has an optional ReSolve option; HiOp has an optional ReSolve option | ExaGO could reach ReSolve via HiOp | That ExaGO uses ReSolve, or that ExaGO and GridKit share code |
+| Code ties | GridKit has an optional ReSolve option; HiOp has an optional ReSolve option | ExaGO could reach ReSolve via HiOp | That ExaGO uses ReSolve, or that ExaGO and GridKit share solver code (AgentiGrid only launches GridKit) |
 | Ownership | ORNL repos and DOE CODE records for all three; ExaGO carries a Battelle line for v1.6.0 code | ORNL's ExaGO continues PNNL's | That HiOp is an ORNL project |
 | Funding | ECP credit on ReSolve; USDOE on DOE CODE records; ASCR on OSTI 3385022 | ECP end slowed ExaGO; the ASCR plan drives GridKit | A named program funding GridKit or ExaGO now |
 | Real grids | Synthetic and benchmark cases ship | Research use only | Anything about a real utility, grid or host |
@@ -136,6 +136,7 @@ First fact-check pass against the underlying briefs, map links and GitHub.
 - Unverifiable this pass: ORNL/ExaGO creation date 2026-01-08 (GitHub API rate-limited).
 - URBAN-NET mention matches its brief, which has now had two checks.
 - No real grid, utility or host described. Nothing restricted.
+- Update 2026-12-22: "no public code link" is out of date. ExaGO's develop branch gained an AgentiGrid engine that runs GridKit on 2026-10-19.
 
 ### Second pass (2026-10-29)
 Skeptical reread of the riskiest claims against sources not leaned on in the first pass.

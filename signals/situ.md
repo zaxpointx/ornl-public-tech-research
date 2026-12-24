@@ -8,7 +8,7 @@
 - Searching OSTI for "Situ" mostly pulls up "in situ" experiment papers, which are namesakes, so there's no usable count. [KNOWN method note; those hits are UNRELATED]
 - Whether it's alive is [UNKNOWN]. There's no repo, no newer record and no Wayback data.
 - No Wayback check this round. The archive's API kept failing. [UNKNOWN]
-- Source: OSTI API (osti.gov/api/v1), ORNL-filtered by research_org. Word searches can pull namesakes, so counts are rough. No public code exists, so there are no commit or build-target signals. [KNOWN scope limit]
+- Source: OSTI API (osti.gov/api/v1), ORNL-filtered by research_org. Word searches can pull namesakes, so counts are rough. We found no public code, so there are no commit or build-target signals. [UNKNOWN: whether any exists]
 
 ### Signal ledger
 | Signal | Value | Source | Tag |
@@ -26,7 +26,7 @@ Accessed 2026-10-24 (ET). Artifacts only (RULES 16): public registry and OpenAle
 |---|---|---|---|
 | Registries | PyPI `situ` 0.5.0 is a Python-to-JS component compiler, a namesake | [UNRELATED] | https://pypi.org/pypi/situ/json |
 | Citations | "situ: Situational understanding and discovery for cyber attacks" (IEEE VAST 2012, 10.1109/vast.2012.6400503): 12 citing, 1 with ORNL author | [KNOWN] | api.openalex.org |
-| Later record | "Situ/FASGuard: Combining Anomaly Detection with Signature Generation" (OSTI 3027397, 2018, ORNL author) | [KNOWN] title | api.openalex.org |
+| Later record | "Situ/FASGuard: Combining Anomaly Detection with Signature Generation" (OSTI 3027397, 2018, ORNL author) | [KNOWN] | full text: https://www.osti.gov/servlets/purl/3027397 |
 | Namesakes | Other "streaming anomaly detection" datasets are different projects | [UNRELATED] | api.openalex.org |
 
 Reasoning: a research prototype cited by a small visual-analytics and cyber audience, inactive in public since 2018 [INFERRED, medium confidence].

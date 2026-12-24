@@ -6,7 +6,7 @@ Short answer: partly. The 2020 to 2022 restart looks like a software cleanup, no
 - The Proton Power Upgrade's long installation outage ran from August 2023 to April 2024. Beam commissioning started on 2024-06-07, and the user program resumed on 2024-07-11 at 1.7 MW. [KNOWN: [PPU completion paper, LINAC2024](https://doi.org/10.18429/jacow-linac2024-thpb045)]
 - The final key performance goal was met by November 2024. [KNOWN: [ORNL news, 2024-11-07](https://www.ornl.gov/news/spallation-neutron-source-achieves-another-major-milestone/)]
 - Beam power reached 1.9 MW in October 2025, with 2 MW planned for May 2026. [UNVERIFIED on recheck: the cited sns.gov/sts/timeline address now redirects to the general neutron facilities home page, which no longer shows these figures; the 2024 ORNL news item only says power would ramp to 2.0 MW "over the next two years"] (corrected in a fact-check pass, 2026-10-29)
-- Funding: the PPU paper credits the DOE Office of Science, Basic Energy Sciences, Scientific User Facilities. That's the same program on the Mantid and ONCat OSTI records. [KNOWN] The three plumbing repos still have no funding record of their own. [UNKNOWN]
+- Funding: the PPU paper credits the DOE Office of Science, Basic Energy Sciences, Scientific User Facilities. SNAPRed's OSTI record names the same program. Mantid's 2014 paper names only Basic Energy Sciences, or just the Office of Science, depending on the record. [KNOWN: OSTI 3012509, 1556799, 1149396] ONCat's DOE CODE record leaves the sponsor blank. [KNOWN: DOE CODE 36015] (corrected in a fact-check pass, 2026-12-22) The three plumbing repos still have no funding record of their own. [UNKNOWN]
 
 ## What the commits show (commit subjects and dates only, read from the public repos)
 - **2020 to 2022 restart = modernization.** data-workflow was moved to Docker in October 2020 and got GitHub Actions and tests. post-processing-agent switched to Python 3 in February 2021 and gained unit tests in September 2021. live-data-server was containerized in March 2022. [KNOWN: git log] Python 2 reached end of life in January 2020, which fits a catch-up wave. [INFERRED, medium]
@@ -39,3 +39,6 @@ Skeptical reread of the riskiest claims against sources not leaned on in the fir
 - live-data-server 2024 counts: same by author and committer date (28, 11, 53). Verified.
 - The causal claim stays UNKNOWN and the 1.9 MW line stays unverified; no other address was tried. Verified as tagged.
 - No corrections.
+
+### Third check (2026-12-22)
+- Corrected: the funding line said Mantid's and ONCat's records name the same program as the upgrade. Mantid's records are less specific, and ONCat's names no sponsor.

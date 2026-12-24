@@ -14,9 +14,9 @@ Public artifacts only (RULES 15-16). Contributor data is counts only. Source: a 
 | Signal | What it suggests | Tag, source | Confidence |
 |---|---|---|---|
 | Commits per year: 2020 50, 2021 427, 2022 113, 2023 45, 2024 126, 2025 126, 2026 182 (all branches, 1,069 total; 928 on default) | A 2021 burst, a 2023 lull, then steady growth since 2024 | [KNOWN: git log] | high |
-| Distinct active authors per year: 3, 14, 6, 4, 15, 24, 14 (2020-2026). New authors 2024 10, 2025 15, 2026 9. 50 total | The team roughly tripled after 2023, which coincides with the graph-foundation-model work | [KNOWN: git log, counts only; INFERRED: cause] | medium |
-| Top author 34% of commits, top three 66% | A core group with a wide outer ring | [KNOWN] | medium |
-| Last 12 months: 228 commits, peaks 2026-01 (46) and 2026-08 (32) | Actively developed | [KNOWN] | high |
+| Distinct active author emails per year: 3, 14, 6, 4, 15, 24, 14 (2020-2026). New emails 2024 10, 2025 15, 2026 9. 50 total, about 32 people once emails sharing a name are merged (4 active in 2023, 13 in 2024) | The team roughly tripled after 2023, which coincides with the graph-foundation-model work | [KNOWN: git log, counts only; INFERRED: cause] | medium |
+| Top author 36% of commits, top three 68% (emails merged by name) | A core group with a wide outer ring | [KNOWN] | medium |
+| Last 12 months: 192 commits by author date, peaks 2026-01 (46) and 2026-08 (32) | Actively developed | [KNOWN] | high |
 | `examples/multidataset_hpo_sc26/` added 2026-02-13 (38 commits), with Aurora PBS job scripts | Prepared for an SC26 (Supercomputing 2026) submission | [KNOWN: folder; INFERRED: purpose] | medium |
 | Sponsor fields: LDRD + ASCR (manuals 2224153, 3367035); LDRD + BES (3252731); OE + ASCR (3377970); SC (code-164024, code-180990). The ornl.gov news story credits ORNL's AI Initiative (AI for Scientific Discovery thrust) | A stack of funders: internal seed money, then Office of Science, now Office of Electricity too | [KNOWN: OSTI API; ornl.gov news] | high |
 | Research orgs on 2538215 and 1893210 include LBNL/NERSC | A NERSC partnership, consistent with the Perlmutter scripts | [KNOWN: OSTI API] | high |
@@ -45,6 +45,6 @@ Reasoning: PyPI presence but low downloads, no conda/Spack, no real dependents, 
 
 
 ## Sweep notes (fact-check pass, 2026-10-24)
-- Re-fetched and verified: OSTI 3377970 (OE + ASCR sponsors, 2026-07-01) and 3239722 (2026-07-14), DOE CODE code-180990 (AMD listed as research org), the ornl.gov news story ("In 2022, Lupo Pasini and his team started developing HydraGNN"; AI Initiative funding), CI.yml (`ubuntu-latest`, CPU PyTorch wheels), tags v4.0 2025-08-15 and v5.0 2026-04-14, PyPI 3.0 (tag v3.0 is 2023-12-12, so two majors behind holds).
+- Re-fetched and verified: OSTI 3377970 (OE + ASCR sponsors, 2026-07-01) and 3239722 (2026-07-14), DOE CODE code-180990 (AMD listed as research org), the ornl.gov news story ("In 2022, Lupo Pasini and his team started developing HydraGNN"; AI Initiative funding), CI.yml (`ubuntu-latest`, CPU PyTorch wheels), tags v4.0 2025-08-15 and v5.0 2026-04-14, PyPI 3.0 (tag v3.0 is 2023-11-27, so two majors behind holds).
 - Not re-run: git grep counts and per-year commit and author counts (the discovery-pass clone). Taken as reported.
 - Corrected: the job trace row (personal social post) and the lab-system author metadata row are now out of scope under rule 16.

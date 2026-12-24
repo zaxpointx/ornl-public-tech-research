@@ -3,13 +3,13 @@
 - Repo: https://github.com/ORNL-CEES/Profugus (a side org; qualifies under RULES 13 via DOE CODE code-10329, which lists ORNL) [KNOWN: catalog row; DOE CODE]
 - Official record: DOE CODE https://www.osti.gov/doecode/biblio/10329 (2018-01-18, research org ORNL) [KNOWN: catalog row, OSTI API 2026-10-28]
 - Docs: `README.rst` and `doc/` (Sphinx-style source) [KNOWN: repo tree]
-- License: BSD-2-Clause; the copyright line names ORNL's Computational Engineering & Energy Sciences group, 2014 [KNOWN: LICENSE]
-- Status: unknown (last push 2018-08-14, not archived; last commits in 2017) [KNOWN: GitHub API via catalog; git log]
+- License: BSD-2-Clause; the copyright line reads "Copyright (c) 2014, Computational Engineering & Energy Sciences Group" and doesn't name ORNL [KNOWN: LICENSE]. That this is ORNL's group is [INFERRED: the README credits ORNL].
+- Status: quiet, last commit or release 2017-11-07 [KNOWN: GitHub API, 2026-12-22]. Not archived; last push to any branch 2018-08-14 [KNOWN: GitHub API via catalog].
 
 ## Walkthrough
-Profugus is a stripped-down, open copy of the core math inside ORNL's Exnihilo reactor physics codes, which include Shift. [KNOWN: README.rst] The README says it exists because Exnihilo is export controlled, and that makes it hard to work with outside computer scientists. Profugus gives them the algorithms without the controlled code. [KNOWN: README.rst, paraphrased]
-The problem it solves is a people problem, not a physics one: HPC experts want to tune the hot loops of radiation transport codes for new hardware, but they can't see the real ones. [KNOWN: README.rst]
-What goes in: a problem description (geometry and material cross-sections, meaning the odds that a neutron hits and reacts with each material). [KNOWN: Matprop package "material properties (cross-sections)"] Input file format: see `doc/`, not read in detail. [UNKNOWN]
+Profugus is a stripped-down, open copy of the core math inside ORNL's Exnihilo reactor physics codes, which include Shift. [KNOWN: README.rst] The README says Exnihilo is production code with many users and is export controlled, and that this makes it hard to work with computer scientists. Profugus gives them the algorithms without the controlled code. [KNOWN: README.rst, paraphrased]
+The problem it solves: computer scientists need to study the algorithms and try code changes for speed, without touching the production code. [KNOWN: README.rst] So it's a people problem more than a physics one. [INFERRED]
+What goes in: a problem description (geometry and material cross-sections, meaning the odds that a neutron hits and reacts with each material). [KNOWN: Matprop package "material properties (cross-sections)"] The example inputs are XML files. [KNOWN: `packages/` example folders] What each setting means wasn't read in detail.
 What happens: one of two mini-apps runs. SPn solves a simplified deterministic transport equation (simplified spherical harmonics, a fast approximation of how neutrons spread). MC tracks individual simulated neutrons with Monte Carlo (random sampling of each particle's path). [KNOWN: README package list; method definitions are standard background]
 What comes out: flux results plus timing, since the point is performance. [INFERRED from README's purpose]
 Where humans act: a researcher builds it, sets up a test problem and measures speed on new hardware. [INFERRED]
@@ -28,8 +28,8 @@ An open-source "mini-app" (a small stand-in program that keeps the expensive cor
 
 ## How the project is organized
 - Layout: `packages/` (Alea, CudaUtils, MC, Matprop, SPn, Utils), `install/` (example configure scripts), `doc/`, `cmake/`, and TriBITS files (`PackagesList.cmake`, `TPLsList.cmake`). [KNOWN: repo tree]
-- Languages: C++ with CUDA pieces. [KNOWN: package names; INFERRED that CudaUtils is CUDA C++]
-- Platforms: `install/` has scripts for macOS (`cmake_macosx.sh`, `cmake_macosx_clang.sh`), generic x86_64, Cray XK7 (Titan-era, with PGI), and several named lab clusters. [KNOWN: file names] So Mac builds were done at some point, but nothing since 2017 has been tested here. [INFERRED]
+- Languages: C++ with a small amount of CUDA (about 1% by bytes). [KNOWN: GitHub languages API; `.cu` files in the repo]
+- Platforms: `install/` has scripts for macOS (`cmake_macosx.sh`, `cmake_macosx_clang.sh`), generic x86_64, Cray XK7 with PGI, and several other named machines. [KNOWN: file names] The XK7 was the Titan supercomputer's model. [INFERRED: background] So Mac builds were done at some point, but nothing since 2017 has been tested here. [INFERRED]
 - Contributors: 10 distinct author names on the default branch (15 across all branches; git shortlog on a fresh clone, 2026-10-29). The README lists the development team; they aren't repeated here. [KNOWN: git shortlog; README]
 - Releases: none. [KNOWN]
 - Why it was built this way: stated. It keeps export-controlled code out while letting CS collaborators work on the algorithms. [KNOWN: README]
@@ -49,7 +49,7 @@ It was a test bed for ASCR's XPRESS and MCREX projects. [KNOWN: README] Other us
 ## How it relates to Shift (public sources only)
 - Profugus holds "the fundamental computational kernels used in the Exnihilo code suite". [KNOWN: README.rst, short quote]
 - The README says Exnihilo is export controlled. [KNOWN]
-- Shift is part of the Exnihilo family. [KNOWN: per connections/map.md and the shift-exnihilo brief; not restated in the Profugus README]
+- Shift is part of the Exnihilo family. [KNOWN: SCALE manual, https://scale-manual.ornl.gov/6.3.3/CSAS-Shift.html, section 2.2.1; not restated in the Profugus README]
 - Read it as an open teaching and benchmarking copy of the core math, not a version of Shift you can use for analysis. [INFERRED, matching connections/map.md]
 - Does Profugus ship inside SCALE or VERA? No public source says so. [UNKNOWN; the fact-check pass corrected the map on this, 2026-10-29]
 
@@ -72,11 +72,11 @@ It's an unusually honest README: it says the parent code is export controlled, t
 3. Who pays: DOE CODE lists the sponsor as USDOE Office of Science, Advanced Scientific Computing Research (ASCR). [KNOWN: https://www.osti.gov/doecode/biblio/10329] (corrected in a fact-check pass, 2026-10-29)
 4. Code: C++/CUDA, TriBITS/CMake, Trilinos. [KNOWN]
 5. Alive: no, quiet since 2017-18. [KNOWN]
-6. Outside users: ASCR XPRESS and MCREX. [KNOWN]
+6. Outside users: none found. [UNKNOWN] The README names two ASCR projects, XPRESS and MCREX, that used it as a test bed, but doesn't say who ran them. [KNOWN]
 7. Connections: Exnihilo/Shift (locked), Trilinos, Minisweep. [KNOWN]
-8. What it teaches: export control shapes how ORNL shares code, through open mini-apps. [KNOWN for this case]
+8. What it teaches: export control shapes how ORNL shares code, here through an open mini-app. [INFERRED from the README's stated reason]
 9. Student path: a stretch. You'd need C++, CMake and an old Trilinos to build it, but the macOS scripts help, and reading `packages/MC` is a good way to learn how Monte Carlo transport is coded. [INFERRED; not built]
-10. Still unknown: how it compares to today's Shift, and the input format. Searched without result: any post-2018 successor named publicly.
+10. Still unknown: how it compares to today's Shift, and what each input setting means. Searched without result: any post-2018 successor named publicly.
 
 ## Known / Inferred / Unknown
 - KNOWN: purpose, the export-control reason, packages, dependencies, platform scripts, history and license.

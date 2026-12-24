@@ -22,7 +22,7 @@
 - **What happens:** the model reads a short history of states, normalizes each sample, patches it (optionally refining high-variance patches), runs space and time attention blocks, and decodes a predicted next state; training runs under PyTorch DDP or FSDP launched by Slurm. [KNOWN: `models/vit.py` L132-L162; `train.py` L197-L205]
 - **What comes out:** trained checkpoints, loss logs, and predictions; `matey/postprocess/` and `matey/trustworthiness/` hold plotting and turbulence-statistics scripts. [KNOWN: tree]
 - **Where humans act:** the researcher writes a dataset loader, registers it, edits a YAML config and a Slurm script, and picks pre-training or fine-tuning. [KNOWN: README L39-L70]
-- **What it is not:** not a pip-installable package on PyPI (a different "matey" project owns that name), not a pretrained-model download, and not a general LLM. [KNOWN: https://pypi.org/pypi/matey/json is an unrelated database tool; no weights in repo]
+- **What it is not:** not a pip-installable package on PyPI (a different "matey" project owns that name), and not a general LLM. [KNOWN: README; https://pypi.org/pypi/matey/json is an unrelated database tool] I looked for pretrained weights in the repo and found none. [UNKNOWN: whether any are public elsewhere]
 - **What's unknown:** which pretrained checkpoints exist and whether any are public; how much of the MPP seed code remains.
 - **Example:** `examples/config/Demo_JHUTDB_TT.yaml` trains the "turbt" (Turbulence Transformer) model, 192-dim embedding, 12 blocks, with a three-level hierarchy and sequence-parallel groups of 16 GPUs, on Johns Hopkins turbulence data. [KNOWN: https://github.com/ORNL/MATEY/blob/631a4139295d4f51e573d474cff7d6586f3aa310/examples/config/Demo_JHUTDB_TT.yaml#L33-L59]
 
@@ -36,7 +36,7 @@ MATEY ("multiscale adaptive transformer models") is ORNL's research framework fo
 4. **Backbone.** Choose by `model_type`: `vit_all2all` (full spatiotemporal attention), `svit` (space then time, each all-to-all), `avit` (axial spatial plus temporal attention, the MPP-style design), or `turbt` (hierarchical Turbulence Transformer that filters the field into coarser levels). [KNOWN: `models/avit.py` L43-L60, `svit.py` L46-L56, `turbt.py` L50-L90; config comments in Demo_JHUTDB_TT.yaml L33-L38] The paper found fully decoupled axial attention "less efficient and expressive". [KNOWN: OSTI 3365777 abstract]
 5. **Optional conditioning.** Lead-time MLP (predict further ahead), conditional inputs, super-resolution ratio. [KNOWN: `basemodel.py` L31, L89-L90; `time_modules.py`]
 6. **Decode and loss.** `hMLP_output` maps tokens back to fields; outputs are de-normalized. [KNOWN: `vit.py` L233-L248]
-7. **Parallel training.** `setup_dist` reads Slurm variables and starts `torch.distributed` with backend "nccl" (RCCL on AMD); the model is wrapped in FSDP (`use_orig_params=True`, size-based auto-wrap) or DDP. Ranks are grouped into sequence-parallel groups (`sp_groupsize`); each sample's 3D domain is split into blocks across the group, and attention runs through `ringX_attn_func`, a ring-style parallel attention built on flash-attention kernels. [KNOWN: https://github.com/ORNL/MATEY/blob/631a4139295d4f51e573d474cff7d6586f3aa310/matey/utils/distributed_utils.py#L27-L58 and #L120-L170; https://github.com/ORNL/MATEY/blob/631a4139295d4f51e573d474cff7d6586f3aa310/matey/train.py#L197-L205; `models/attention_modules.py` L13, L71-L83; `models/ringX_attn.py` L7, L265, L376]
+7. **Parallel training.** `setup_dist` reads Slurm variables (or `torchrun` ones) and starts `torch.distributed` with backend "nccl" (RCCL on AMD); the model is wrapped in FSDP (`use_orig_params=True`, size-based auto-wrap) or DDP. Ranks are grouped into sequence-parallel groups (`sp_groupsize`); each sample's 3D domain is split into blocks across the group, and attention runs through `ringX_attn_func`, a ring-style parallel attention built on flash-attention kernels. [KNOWN: https://github.com/ORNL/MATEY/blob/631a4139295d4f51e573d474cff7d6586f3aa310/matey/utils/distributed_utils.py#L27-L58 and #L120-L170; https://github.com/ORNL/MATEY/blob/631a4139295d4f51e573d474cff7d6586f3aa310/matey/train.py#L197-L205; `models/attention_modules.py` L13, L71-L83; `models/ringX_attn.py` L7, L265, L376]
 8. **Launch.** Example Slurm scripts run 8 ranks per node with `--gpu-bind=closest`, set per-job MIOpen caches on node-local NVMe, and source a shared ROCm 6.3.1 Conda environment on Frontier. [KNOWN: https://github.com/ORNL/MATEY/blob/631a4139295d4f51e573d474cff7d6586f3aa310/examples/submit_batch.sh#L33-L42; README L6-L13]
 
 ## How the project is organized
@@ -68,7 +68,7 @@ From templates/engineering-checklist.md, at commit 631a413.
 | 2026-09-17 | Last push: merge of fusion-related work into main (PR #57) | git log 631a413 | [KNOWN] |
 
 ## Who uses it / why it matters
-Outside use is not visible: no GitHub dependents, no PyPI/conda/Spack package. The MLST paper has six citing works in OpenAlex, four with ORNL authors and two outside-only (University of Michigan; one with no institution listed). [KNOWN: GitHub dependents page; registries; OpenAlex 2026-11-11] It matters as ORNL's public example of a physics foundation-model codebase engineered for Frontier, including a published exascale run. [KNOWN: OSTI 3367073; INFERRED: significance]
+Outside use is not visible: no GitHub dependents, no PyPI/conda/Spack package. The MLST paper has seven citing works in OpenAlex, four with ORNL authors and three from outside only (Technical University of Munich; University of Michigan; Sandia with the University of Southern California). [KNOWN: GitHub dependents page; registries; OpenAlex, checked 2026-12-22] It matters as ORNL's public example of a physics foundation-model codebase engineered for Frontier, including a published exascale run. [KNOWN: OSTI 3367073; INFERRED: significance]
 
 ## Related projects
 | Related item | Relationship | Source | Tag |
@@ -83,8 +83,8 @@ Outside use is not visible: no GitHub dependents, no PyPI/conda/Spack package. T
 | Other ORNL foundation-model work (for example ORBIT) | no reference found in repo or papers read | grep of repo | [UNKNOWN] |
 
 ## What stands out
-- Development is concentrated: 171 commits, top three authors 58%, 27% and 11%; 141 of them in 2026. Several large changes landed as squashed commits, so history understates earlier work. [KNOWN: git log; INFERRED: understatement]
-- The README credits ORNL staff and named summer interns from UIUC, Georgia Tech, UC Irvine and Vanderbilt, an internship-to-codebase pipeline visible in public. [KNOWN: README L81-L95; people by role here]
+- Development is concentrated: 171 commits, top three authors 58%, 28% and 11%; 141 of them in 2026. Several large changes landed as squashed commits, so history understates earlier work. [KNOWN: git log; INFERRED: understatement]
+- The README credits ORNL staff and named summer interns from UIUC, Georgia Tech, UC Irvine and Vanderbilt. [KNOWN: README L81-L95; people by role here] That looks like internship work feeding straight into a public codebase. [INFERRED]
 - No tests and no CI in a codebase used for an exascale paper. Correctness is checked in papers and post-processing scripts, not in the repo. [KNOWN: tree; INFERRED: where checking happens]
 - Funding on the MLST record mixes LDRD, ASCR SciDAC, BES user facilities and NERSC; the DOE CODE record lists ORNL itself as sponsor. [KNOWN: OSTI 3365777, code-173753]
 
@@ -100,8 +100,8 @@ Outside use is not visible: no GitHub dependents, no PyPI/conda/Spack package. T
 2. **Where does it sit in the tree?** ORNL AI for science, HPC; runs on OLCF Frontier. Org unit not stated. [KNOWN: README, OSTI; UNKNOWN: org unit]
 3. **Who pays for it?** MLST paper: LDRD, ASCR SciDAC, BES SUF, NERSC; DOE CODE: ORNL. [KNOWN: OSTI 3365777, code-173753]
 4. **How is the code organized?** Python package `matey/` with models, data, utils, trainer; YAML configs and Slurm scripts; Poetry build. [KNOWN]
-5. **Is it alive?** Yes: commits rose from 28 (2025) to 141 (2026), seven authors in 2026, PRs merged as recently as 2026-09-17. [KNOWN: git log]
-6. **Who outside ORNL uses or cites it?** Two outside citing works for the MLST paper; no package dependents. [KNOWN: OpenAlex]
+5. **Is it alive?** Yes: commits rose from 28 (2025) to 141 (2026), six authors in 2026, PRs merged as recently as 2026-09-17. [KNOWN: git log]
+6. **Who outside ORNL uses or cites it?** Three outside citing works for the MLST paper; no package dependents. [KNOWN: OpenAlex, checked 2026-12-22]
 7. **What does it connect to?** PyTorch, flash-attention, MPP seed, XGC and SOLPS fusion data, HydraGNN (one helper), Frontier. [KNOWN]
 8. **What does it teach about how ORNL works?** Research code grows by squashed merges and interns, gets a DOE CODE record at v1.0, and is paired with papers across fusion, turbulence and ML venues. [KNOWN: git log, OSTI; INFERRED: the pattern]
 9. **Could a student learn from it?** Partly: the model code is readable, but running it needs a GPU cluster, data downloads and editing cluster paths. [INFERRED from configs and scripts]

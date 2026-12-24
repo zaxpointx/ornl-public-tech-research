@@ -3,8 +3,8 @@
 ## History, build targets, funding (discovery pass) (accessed 2026-10-24)
 
 ### What the outside tells us that the inside doesn't
-- Daymet is a dataset, so its history isn't really in git. Its one public helper repo (daymet-single-pixel-batch) has only 15 commits from 2018 to 2025, mostly from ornl.gov addresses. [KNOWN: git log] Read: the tooling around the data is a side job. The real work happens in a non-public pipeline, which is out of scope (rule 16). [INFERRED, medium]
-- NASA pays for it. The brief already cites NASA (ESDIS and the Terrestrial Ecology Program) plus DOE BER. NASA money doesn't show up on OSTI at all, so OSTI alone would make it look DOE-funded. [KNOWN: projects/daymet.md; INFERRED about OSTI's blind spot, high]
+- Daymet is a dataset, so its history isn't really in git. Its one public helper repo (daymet-single-pixel-batch) has only 15 commits from 2018 to 2025, 7 of them from ornl.gov addresses. [KNOWN: git log] Read: the tooling around the data is a side job. The real work happens in a non-public pipeline, which is out of scope (rule 16). [INFERRED, medium]
+- NASA pays for it. The brief already cites NASA (ESDIS and the Terrestrial Ecology Program) plus DOE BER. [KNOWN: projects/daymet.md] NASA money rarely shows up on OSTI: only 8 of 181 ORNL records matching "Daymet" list NASA as a sponsor. [KNOWN: OSTI API, 2026-12-22] So OSTI alone would make it look DOE-funded. [INFERRED, high]
 - On OSTI, ORNL papers that use Daymet are spread across USDOE, Office of Science and EERE money. Read: other ORNL groups use it as an input, for energy and buildings work too. [INFERRED, medium]
 - No Wayback check this round. The archive API was rate-limiting. [UNKNOWN]
 

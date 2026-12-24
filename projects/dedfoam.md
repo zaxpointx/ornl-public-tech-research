@@ -35,7 +35,7 @@ The solver `DEDFoam` started from OpenFOAM's `compressibleInterFoam` (a two-phas
 3. **Assumed-distribution alternative.** Without particles, `alphaSuSp.H` adds a Gaussian or uniform mass source on the melt-pool surface, only in cells above liquidus temperature, scaled by catchment efficiency `eta_mass`. [KNOWN: https://github.com/ORNL/DEDFOAM/blob/d298a0020c8aea7e8024d6022a5cedfce12c049b/applications/solvers/DEDFoam/alphaSuSp.H#L1-L26]
 4. **Inner PIMPLE loop** (OpenFOAM's pressure-velocity coupling loop): solve the metal fraction (`compressibleAlphaEqnSubCycle.H`), then momentum (`UEqn.H`, including surface tension and an optional Marangoni term), temperature (`TEqn.H`), and pressure (`pEqn.H`). [KNOWN: DEDFoam.C L185-L206; https://github.com/ORNL/DEDFOAM/blob/d298a0020c8aea7e8024d6022a5cedfce12c049b/applications/solvers/DEDFoam/Marangoni.H#L30-L36]
 5. **Heat sources.** The built-in laser is a Gaussian-type surface flux applied through the interface gradient, minus the power already absorbed by the powder, plus convection and radiation losses. [KNOWN: https://github.com/ORNL/DEDFOAM/blob/d298a0020c8aea7e8024d6022a5cedfce12c049b/applications/solvers/DEDFoam/qDot.H#L66-L85] Phase change uses a liquidus/solidus mushy-zone latent-heat treatment. [KNOWN: `thermoSource.H` L14-L40] Optionally, AdditiveFOAM's moving heat-source library can be plugged in as an OpenFOAM `fvModel` (next section).
-6. **ML catchment (optional).** With `useMLmodel` on, a TensorFlow Lite model maps four inputs (scan speed, laser power, mass flow, standoff distance, judging by the variable names and ranges) to a catchment efficiency at startup; inputs outside the training range stop the run. [KNOWN: https://github.com/ORNL/DEDFOAM/blob/d298a0020c8aea7e8024d6022a5cedfce12c049b/applications/solvers/DEDFoam/createMLmodel.H#L27-L44 and createFieldsDEDFoam.H L57-L91; INFERRED: the physical meaning of "scan", "laser", "mass"] The README says it was "trained on high-fidelity, powder-resolved simulations". [KNOWN: README L2]
+6. **ML catchment (optional).** With `useMLmodel` on, a TensorFlow Lite model maps four inputs (scan speed, laser power, powder mass, standoff distance) to a catchment efficiency at startup; inputs outside the training range stop the run. [KNOWN: https://github.com/ORNL/DEDFOAM/blob/d298a0020c8aea7e8024d6022a5cedfce12c049b/applications/solvers/DEDFoam/createMLmodel.H#L27-L72 and createFieldsDEDFoam.H L57-L91; the error messages name each input and its unit] The README says it was "trained on high-fidelity, powder-resolved simulations". [KNOWN: README L2]
 7. **Output and timing.** Fields are written per OpenFOAM's normal time folders; the solver wraps each phase in `StopWatch` timers. [KNOWN: DEDFoam.C L106-L127]
 
 **AdditiveFOAM relationship (checked, binding evidence only).**
@@ -50,7 +50,7 @@ From templates/engineering-checklist.md, at commit d298a00.
 - **Languages:** C++ (OpenFOAM `.C`/`.H`), Python test scripts, shell `Allrun` scripts. GitHub reports "Metal" as the largest language (about 49 MB); this is almost certainly OpenFOAM field files named `*.metal` (for example `T.metal`, `alpha.metal`) being misread as Apple's Metal shading language. [KNOWN: GitHub languages API, file names; INFERRED: the cause]
 - **Build:** OpenFOAM `wmake` via `Allwmake`, with user toggles `USE_TFL`, `TFL_DIR`, `USE_ADDITIVEFOAM`, `ADDITIVEFOAM_LIB`. `Makefile` adds `clang-format`/`yapf` format targets. [KNOWN: https://github.com/ORNL/DEDFOAM/blob/d298a0020c8aea7e8024d6022a5cedfce12c049b/Allwmake#L9-L43, Makefile]
 - **GPU path:** GPU runs go through petsc4Foam (PETSc as OpenFOAM's linear solver) with Kokkos matrix and vector types (`mat_type mpiaijkokkos`, `vec_type kokkos`). [KNOWN: README L2, L5; https://github.com/ORNL/DEDFOAM/blob/d298a0020c8aea7e8024d6022a5cedfce12c049b/tests/gpuTests/test_depthCharge3D/depthCharge3D/system/fvSolution_gpu#L28-L37] So only the linear-algebra solves move to GPU, not the whole solver. [INFERRED from the PETSc-only offload path]
-- **Target machines:** build guides for OLCF Frontier (AMD MI250X, `craype-accel-amd-gfx90a`, ROCm, PETSc `--with-hip`), NERSC Perlmutter (NVIDIA A100), ALCF Aurora (Intel oneAPI), and ORNL CADES condos. [KNOWN: `doc/source/build-openfoam-frontier.md` L9 and L40-L42, `build-openfoam-perlmutter.md` L220, `build-openfoam-aurora.md` L5, `build-openfoam-cades-condos.md`] The TFLite tests "have only been tested on OLCF Frontier". [KNOWN: README L29]
+- **Target machines:** build guides for OLCF Frontier (AMD GPUs, `craype-accel-amd-gfx90a`, ROCm, PETSc `--with-hip`), NERSC Perlmutter (NVIDIA A100), ALCF Aurora (Intel oneAPI), and ORNL CADES condos. [KNOWN: `doc/source/build-openfoam-frontier.md` L9 and L40-L42, `build-openfoam-perlmutter.md` L220, `build-openfoam-aurora.md` L5, `build-openfoam-cades-condos.md`] The TFLite tests "have only been tested on OLCF Frontier". [KNOWN: README L29]
 - **Tests:** `regression_tests/` (pytest; singleTrackDED with and without ML, and AMB2018-02, compared to gold fields); `tests/gpuTests/` (OpenFOAM's damBreak and depthCharge3D cases run CPU vs GPU, compared to gold files); `tests/tfliteTest/` (ML as pre-processing and in the time loop). [KNOWN: `regression_tests/test_singleTrackDED/test_singleTrackDED.py` L11, L34; `tests/gpuTests/README.md` L1-L9]
 - **CI:** none in the public repo (no `.github/workflows`). [KNOWN: tree]
 - **Docs:** README, Sphinx source in `doc/source/` (not seen hosted). [KNOWN]
@@ -70,7 +70,7 @@ From templates/engineering-checklist.md, at commit d298a00.
 | 2025-04-15 | Date written in the GPU test README (predates the public repo) | `tests/gpuTests/README.md` L2 | [KNOWN]; meaning [INFERRED: internal development before release] |
 
 ## Who uses it / why it matters
-No outside users found: 5 stars, 2 forks, 0 GitHub dependents, no papers citing the software DOI. [KNOWN: GitHub API and dependents page, OpenAlex, 2026-11-11] It matters to this catalog because it fills the DED gap next to the powder-bed-oriented AdditiveFOAM and the conduction-only 3DThesis and Finch, and because it is ORNL's first public AM code we have seen with a GPU solver path and an embedded ML surrogate. [INFERRED]
+One outside citation so far: a Hunan University paper on 3D-printed 316L steel (published online 2026-11-16) lists the DEDFoam v1.0 release in its references. We didn't read how it was used. [KNOWN: OpenAlex and the Crossref reference list for https://doi.org/10.1016/j.matchar.2026.117391, 2026-12-22] GitHub shows 5 stars, 2 forks and 0 dependents. [KNOWN: GitHub API and dependents page, 2026-12-22] It matters to this catalog because it fills the DED gap next to the powder-bed-oriented AdditiveFOAM and the conduction-only 3DThesis and Finch, and because it is ORNL's first public AM code we have seen with a GPU solver path and an embedded ML surrogate. [INFERRED]
 
 ## Related projects
 | Related item | Relationship | Source | Tag |
@@ -85,10 +85,10 @@ No outside users found: 5 stars, 2 forks, 0 GitHub dependents, no papers citing 
 | Frontier (OLCF) | same facility target (build guide) | `doc/source/build-openfoam-frontier.md` | [KNOWN] |
 
 ## What stands out
-- The DOE CODE record lists ten authors, nine at ORNL and one at Argonne; one AdditiveFOAM developer appears on both author lists. Shared authorship proves a shared contributor, not a shared team (rule 19). [KNOWN: OSTI code-186894; AdditiveFOAM README]
+- The DOE CODE record lists ten authors, nine at ORNL and one at Argonne; two of them are also on AdditiveFOAM's contributor list. Shared names prove shared contributors, not a shared team (rule 19). [KNOWN: OSTI code-186894; AdditiveFOAM README]
 - The repo landed as a two-commit "OS release" dump from an internal repository, so public history says nothing about how long it was developed. The GPU test README's 2025 date hints at at least a year of internal work. [KNOWN: git log, README date; INFERRED: duration]
 - The ML piece is small and specific: a fixed normalization table baked into C++ plus a `.tflite` file, called once at startup to set one scalar. That is a cheap way to put a learned surrogate inside a legacy solver without a Python runtime. [KNOWN: createMLmodel.H; INFERRED: the design reading]
-- Sponsor is EERE's Advanced Materials & Manufacturing Technologies Office, the same office on several AdditiveFOAM-adjacent OSTI records. [KNOWN: OSTI code-186894, 3002891]
+- Sponsor is EERE's Advanced Materials & Manufacturing Technologies Office. [KNOWN: OSTI code-186894] The AdditiveFOAM paper's OSTI record also names EERE, but not which office inside it. [KNOWN: OSTI 3002891]
 
 ### Reusable ideas [INFERRED]
 - Optional coupling through a plugin (`fvModel`) and a build flag lets a solver reuse a sibling project's physics without forking it. The same pattern works for any framework with runtime-selectable source terms.
@@ -102,7 +102,7 @@ No outside users found: 5 stars, 2 forks, 0 GitHub dependents, no papers citing 
 3. **Who pays for it?** EERE AMMTO per DOE CODE. [KNOWN: OSTI code-186894]
 4. **How is the code organized?** OpenFOAM solver plus utilities, optional TFLite and AdditiveFOAM modules, `wmake` build, pytest regression tests, per-machine build guides. [KNOWN: tree]
 5. **Is it alive?** Too young to say: two commits on one day and one release, nothing since 2026-07-30. [KNOWN: git log]
-6. **Who outside ORNL uses or cites it?** None found; one Argonne co-author on the DOE CODE record. [KNOWN: OpenAlex, GitHub dependents, OSTI]
+6. **Who outside ORNL uses or cites it?** One citing paper, from Hunan University (November 2026), and one Argonne co-author on the DOE CODE record. [KNOWN: OpenAlex, Crossref, OSTI, 2026-12-22]
 7. **What does it connect to?** OpenFOAM, PETSc/petsc4Foam, Kokkos (through PETSc), TensorFlow Lite, optionally AdditiveFOAM. [KNOWN: README]
 8. **What does it teach about how ORNL works?** Code developed on an internal repository and released as a snapshot with a DOE CODE record and Zenodo DOI the same day. [KNOWN: git log, OSTI, Zenodo; INFERRED: the pattern]
 9. **Could a student learn from it?** Yes, if they already know OpenFOAM: the solver is about 2,300 lines of readable headers and the tutorials are small. GPU and ML paths need PETSc or TensorFlow Lite builds. [KNOWN: line counts; INFERRED: difficulty]
@@ -110,7 +110,7 @@ No outside users found: 5 stars, 2 forks, 0 GitHub dependents, no papers citing 
 
 ## Known / Inferred / Unknown
 - KNOWN: ownership (ORNL org, LICENSE, DOE CODE), license, sponsor, dates, solver base, physics modules, optional dependencies, machine build guides, tests, release.
-- INFERRED: physical meaning of ML inputs, GPU offload scope, "Metal" language misclassification, internal development before release, reusable ideas.
+- INFERRED: GPU offload scope, "Metal" language misclassification, internal development before release, reusable ideas.
 - UNKNOWN: org unit, validation data, users, ML training data, why the OpenCFD line was chosen, bridge compatibility with AdditiveFOAM 2.x.
 
 ## Verification notes
@@ -133,7 +133,7 @@ All accessed 2026-11-11.
 - https://github.com/ORNL/DEDFOAM/blob/d298a0020c8aea7e8024d6022a5cedfce12c049b/doc/source/build-openfoam-frontier.md (Frontier build)
 - https://www.osti.gov/doecode/biblio/186894 and https://www.osti.gov/api/v1/records/code-186894 (DOE CODE: ORNL research org, AMMTO sponsor, authors, contract)
 - https://zenodo.org/records/21708850 (release 1.0 DOI, gpl-3.0-or-later)
-- https://api.openalex.org/works/doi:10.5281/zenodo.21708850 (0 citations)
+- https://api.openalex.org/works/doi:10.5281/zenodo.21708850 (0 citations on 2026-11-11, 1 on 2026-12-22)
 - https://github.com/ORNL/AdditiveFOAM (comparison clone at 8314d3c plus all branches)
 
 ## Quality gate

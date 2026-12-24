@@ -4,8 +4,8 @@ Short brief (RULES 21): built from an OSTI paper record and a DOE CODE software 
 
 - Official page: https://www.osti.gov/biblio/1866690 ("Detecting CAN Masquerade Attacks with Signal Clustering Similarity", AutoSec 2022 at NDSS; arXiv 2201.02665) [KNOWN: OSTI record, re-fetched by referee 2026-11-15]
 - DOE CODE: https://www.osti.gov/doecode/biblio/134139 (research org ORNL, developer affiliation ORNL, project type closed source, no repository, release 2024-07-10) [KNOWN: DOE CODE API, referee re-fetch 2026-11-15]
-- Repo / Docs: none public [KNOWN]
-- License: closed source [KNOWN: DOE CODE]
+- Repo / Docs: none found. DOE CODE lists no repository and marks the project closed source [KNOWN: DOE CODE]
+- License: not stated; DOE CODE marks the project closed source [KNOWN: DOE CODE]
 - Status: unknown
 
 ## Walkthrough
@@ -15,7 +15,7 @@ What goes in: a whole capture translated into signal time series (speed, RPM and
 What happens: the detector computes how every pair of signals correlates, clusters the signals into a tree (a dendrogram), and compares that tree against trees from known-benign captures using the CluSim element-centric similarity. If the new capture's similarities to benign captures are lower than benign captures' similarities to each other (Mann-Whitney test), it is flagged. [KNOWN: paper §III]
 What comes out: a per-capture verdict. DOE CODE describes the closed code as giving a probability score. [KNOWN: DOE CODE description; meaning of the score UNKNOWN]
 Where humans act: someone chooses the benign baseline captures and reviews flagged captures. [INFERRED]
-What it is not: not a real-time per-message detector. It works on whole files after the fact. [KNOWN: paper, Fig. 3 caption]
+What it is not: not a real-time per-message detector. It works on whole files after the fact. [KNOWN: paper §V, "Not real-time detection"]
 Example: a forged speedometer stream no longer moves with wheel speed, so the speed signals land in different clusters than in benign drives. (Illustrative.)
 Unknown: which signals the paper kept, how it handled slow IDs, and how the closed 2024 code differs from the paper.
 
@@ -43,7 +43,7 @@ UNKNOWN beyond the paper and its later ORNL follow-ups. It matters as a rare pub
 | Related item | Relationship | Source | Tag |
 |---|---|---|---|
 | [Time-Based CAN IDS Benchmark](can-time-ids-benchmark.md) | same ROAD data; this method targets its measured blind spot | both labs | [KNOWN] |
-| [CAN-D](can-d.md) | paper says the work leverages CAN-D signal translation | paper p.1 §I | [KNOWN] |
+| [CAN-D](can-d.md) | paper says the work leverages CAN-D signal translation | paper abstract, p.1 | [KNOWN] |
 | ROAD dataset (lead `road-can-dataset`) | evaluation data | paper §III-C | [KNOWN] |
 
 ## What stands out
@@ -58,7 +58,7 @@ Our independent rebuild, on ROAD's released signal files, did not reproduce the 
 6. Outside users: UNKNOWN; citations not checked.
 7. Connections: CAN-D, ROAD, the timing benchmark. [KNOWN]
 8. What it teaches about ORNL: closed code with an open paper and a later open variant is one way ORNL releases cyber work. [INFERRED]
-9. Student angle: the whole pipeline can be rebuilt from public pieces (ROAD, CluSim, scipy), as the lab shows. [KNOWN]
+9. Student angle: a version of the pipeline can be rebuilt from public pieces (ROAD, CluSim, scipy), as the lab shows, though it did not reproduce the paper's tables. [KNOWN]
 10. Unknown: the closed code's choices and inputs; whether it reproduces its own tables on ROAD's released files.
 
 ## Sources (accessed 2026-11-15)

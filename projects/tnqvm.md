@@ -1,9 +1,9 @@
 # TNQVM (Tensor Network Quantum Virtual Machine)
 - Official docs: none of its own. The README points to the XACC docs at https://xacc.readthedocs.io. [KNOWN: README]
 - Repo: https://github.com/ORNL-QCI/tnqvm (default branch `master`). GitHub's description is "Tensor Network QPU Simulator for Eclipse XACC". [KNOWN: GitHub API]
-- License: BSD 3-Clause per the README ("TNQVM is licensed - BSD 3-Clause"). There's no LICENSE file in the repo, and the GitHub API license is null. Source headers carry "Copyright (c) 2019, UT-Battelle". [KNOWN: README, repo file list, `CMakeLists.txt` lines 1-3; this wording follows the editorial decision recorded in the catalog row]
-- Status: unknown (rule 14). The last commit and push were 2025-03-05 (commit at 15:50 ET). There are no releases or tags, and the repo isn't archived. The `VERSION` file says 0.1.9. More than a year with no push and no tagged release counts as unknown under the team's status convention. Quiet doesn't mean dead (rule 10). [KNOWN: git log, GitHub API, VERSION]
-- Scope (rule 13): CORROBORATED. UT-Battelle holds the copyright in the source headers. OSTI 2583844 (a 2022 journal article on TNQVM at exascale) and OSTI 2251617 (a PEPS plugin record, 2023) list ORNL as research org. [KNOWN: CMakeLists.txt; OSTI API records 2583844 (journal article, 2022-10-21) and 2251617 (conference paper, 2023-11-01), re-fetched in the fact-check pass 2026-10-24]
+- License: BSD 3-Clause per the README ("TNQVM is licensed - BSD 3-Clause"). There's no LICENSE file in the repo (the README's link to one is dead), and the GitHub API license is null. Source headers carry "Copyright (c) 2019, UT-Battelle". [KNOWN: README, repo file list, `CMakeLists.txt` lines 1-3; this wording follows the editorial decision recorded in the catalog row]
+- Status: quiet, last commit or release 2025-03-05 [KNOWN: GitHub API, 2026-12-22]. The last commit and push were 2025-03-05 (commit at 15:50 ET). There are no releases or tags, and the repo isn't archived. The `VERSION` file says 0.1.9. Quiet doesn't mean dead (rule 10). [KNOWN: git log, GitHub API, VERSION]
+- Scope (rule 13): CORROBORATED. UT-Battelle holds the copyright in the source headers. DOE CODE record 5049 (2017-01-20, https://www.osti.gov/doecode/biblio/5049), OSTI 2583844 (a 2022 journal article on TNQVM at exascale) and OSTI 2251617 (a 2023 conference paper on a PEPS plugin) list ORNL as research org. [KNOWN: CMakeLists.txt; OSTI API records 2583844 (journal article, 2022-10-21) and 2251617 (conference paper, 2023-11-01), re-fetched in the fact-check pass 2026-10-24]
 - Org unit: ORNL-QCI GitHub org, same as ExaTN and QIR-EE. [INFERRED: a quantum computing group, no division named]
 
 ## Plain-language walkthrough
@@ -27,7 +27,7 @@
 - **Example:** `examples/sycamore/` contains programs that compute amplitudes of circuits shaped like Google's Sycamore supremacy experiment, plus a parser for circuit files in qFlex format. [KNOWN: folder and file names; INFERRED: the Sycamore meaning]
 
 ## How it works
-- `tnqvm/base/Gates.hpp` defines the gate tensors. `tnqvm/visitors/` holds one folder per back end (`exatn`, `exatn-mps`, `exatn-mpo`, `exatn-dm`, `exatn-gen`, `itensor`). Each folder has an `Activator.cpp` and a `manifest.json`, which is how CppMicroServices (the plug-in loader XACC and ExaTN also use) finds them. [KNOWN: tree; per the xacc and exatn briefs]
+- `tnqvm/base/Gates.hpp` defines the gate tensors. `tnqvm/visitors/` holds one folder per back end (`exatn`, `exatn-mps`, `exatn-mpo`, `exatn-dm`, `exatn-gen`, `itensor`). Each folder has a `manifest.json`, and all but `exatn-dm` have an activator file (such as `ExatnActivator.cpp`), which is how CppMicroServices (the plug-in loader XACC and ExaTN also use) finds them. [KNOWN: tree; per the xacc and exatn briefs]
 - The ExaTN path is optional at build time (`-DEXATN_DIR`), and MPI is optional (`-DTNQVM_MPI_ENABLED=TRUE`). [KNOWN: README]
 
 ## How the project is organized
@@ -38,7 +38,7 @@
 - Contributors: 11 including anonymous commit authors, 5 GitHub accounts. [KNOWN: GitHub API]
 
 ## Who uses it / why it matters
-It was XACC's tensor-network simulator, and the bridge between XACC and ExaTN. Together the three were ORNL's quantum software stack for simulating circuits on supercomputers; the README mentions "Summit-like architectures". [KNOWN: README; INFERRED: the stack framing] The few commits in 2024-2025 are small compatibility fixes, which suggests light upkeep rather than active development. [KNOWN: commit messages; INFERRED] Usage evidence goes in `signals/tnqvm.md` once it exists.
+It is the simulator XACC's README calls its default, [KNOWN: https://github.com/eclipse-xacc/xacc] and the bridge between XACC and ExaTN. Together the three were ORNL's quantum software stack for simulating circuits on supercomputers; the README mentions "Summit-like architectures". [KNOWN: README; INFERRED: the stack framing] The few commits in 2024-2025 are small compatibility fixes, which suggests light upkeep rather than active development. [KNOWN: commit messages; INFERRED] No usage page exists for it yet.
 
 ## Related projects
 - XACC (`xacc`): TNQVM is an Accelerator plug-in for it. [KNOWN: README, map]
@@ -49,7 +49,7 @@ It was XACC's tensor-network simulator, and the bridge between XACC and ExaTN. T
 ## Known / Inferred / Unknown
 - KNOWN: license wording and its missing file, copyright header, dates, no tags, VERSION, visitors, build flags, layout, counts, citation.
 - INFERRED: the term explanations, the Sycamore meaning, the era link, the upkeep reading.
-- UNKNOWN: maintenance, whether it builds with current dependencies, users, any successor (none named).
+- UNKNOWN: maintenance, whether it builds with current dependencies, users, any successor (none named in the README or repo).
 
 ## Sources (accessed 2026-10-24)
 - https://github.com/ORNL-QCI/tnqvm (README.md, CMakeLists.txt, VERSION, tnqvm/, examples/, .github/workflows/build.yml)
@@ -64,6 +64,6 @@ It was XACC's tensor-network simulator, and the bridge between XACC and ExaTN. T
 ## GOAL.md questions (added 2026-10-24)
 - **Who pays (Q3):** OSTI 2583844 lists USDOE, and OSTI 2251617 lists USDOE Office of Science, with no office below that. [KNOWN: OSTI API, accessed 2026-10-24]
 - **Where in the tree (Q2):** ORNL, then quantum computing (ORNL-QCI org), as a simulator plugin for XACC that uses ExaTN. [KNOWN, above]
-- **What it teaches about ORNL (Q8):** research codes can go quiet without being archived. Its last push was 2025-03 with no tags, so the status is unknown rather than dead. [KNOWN; per rule 14]
+- **What it teaches about ORNL (Q8):** research codes can go quiet without being archived. Its last push was 2025-03 with no tags, so the status is quiet rather than dead. [KNOWN; per rule 14]
 - **Student angle (Q9):** there's no CONTRIBUTING file and no LICENSE file (only a README line). [KNOWN] It's good for reading how a quantum-circuit simulator is structured, but contributing to a quiet repo is unlikely to get reviewed. [INFERRED]
-- **Searched without result (Q10):** a successor, outside users beyond citations (see signals).
+- **Searched without result (Q10):** a successor, outside users beyond citations.

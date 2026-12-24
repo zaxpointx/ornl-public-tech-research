@@ -1,11 +1,11 @@
 # XACC (eXtreme-scale ACCelerator programming framework)
-- Official page: https://xacc.readthedocs.io (the repo homepage) and the Eclipse project page https://eclipse.org/xacc [KNOWN: GitHub API, NOTICE]
+- Official page: https://xacc.readthedocs.io (the repo homepage) and the Eclipse project page https://eclipse.org/xacc (dead link on 2026-12-22) [KNOWN: GitHub API, NOTICE]
 - Repo: https://github.com/eclipse-xacc/xacc (default branch `master`). The README and NOTICE still link the older path `github.com/eclipse/xacc`. [KNOWN: README, NOTICE]
 - Docs: the Read the Docs site above, plus API docs at https://ornl-qci.github.io/xacc-api-docs/ [KNOWN: README]
 - License: dual-licensed under the Eclipse Public License 1.0 (`LICENSE.EPL`) or the Eclipse Distribution License 1.0 (`LICENSE.EDL`, a BSD-3-style text). GitHub's API reports BSD-3-Clause, which matches only the EDL half. [KNOWN: NOTICE "Declared Project Licenses", LICENSE files, GitHub API]
-- Copyright: NOTICE lists "Copyright (c) 2016-2018 UT-Battelle" as copyright holder. 471 source files carry UT-Battelle headers dated 2017 to 2021. The EDL file's own line names the Eclipse Foundation "and its licensors". [KNOWN: NOTICE, source headers, LICENSE.EDL line 1]
+- Copyright: NOTICE lists "Copyright (c) 2016-2018 UT-Battelle" as copyright holder. 589 source files carry UT-Battelle headers, dated 2017 to 2021 plus one from 2023. The EDL file's own line names the Eclipse Foundation "and its licensors". [KNOWN: NOTICE, source headers counted 2026-12-22, LICENSE.EDL]
 - Trademark: "Eclipse XACC" and "XACC" are trademarks of the Eclipse Foundation. [KNOWN: NOTICE]
-- Status: unknown (rule 14).
+- Status: quiet, last commit or release 2023-08-01 [KNOWN: GitHub API, 2026-12-22].
   - The last commit on `master` was 2023-08-01 UTC, and the last commit on `xacc-devel` was 2023-03-02 UTC. [KNOWN: git log, GitHub API]
   - GitHub's last-push date is 2024-08-13 UTC, presumably a push to some other branch that I didn't trace. [KNOWN: date; INFERRED: cause]
   - It isn't archived, and there are no GitHub releases or tags. `VERSION` reads 0.1.16. [KNOWN]
@@ -52,7 +52,7 @@ XACC was an early attempt at a vendor-neutral quantum software stack from a nati
 
 ## Related projects
 - QIR-EE (`qiree`): depends on XACC optionally. [KNOWN]
-- TNQVM (ornl-qci/tnqvm): a tensor-network simulator backend linked from the README. It isn't in our catalog. [KNOWN: catalog row note]
+- TNQVM (ornl-qci/tnqvm): a tensor-network simulator backend that the README calls XACC's default simulator. [KNOWN: README] See [its page](tnqvm.md).
 
 ## Known / Inferred / Unknown
 - KNOWN: license pair, UT-Battelle copyright, DOE CODE, backends, algorithms, layout, CI files, commit dates, counts.

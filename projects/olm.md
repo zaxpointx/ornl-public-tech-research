@@ -1,7 +1,7 @@
 # ORIGEN Library Manager (OLM)
 - Official docs: https://scale-olm.readthedocs.io [KNOWN: PyPI project links, README]
 - Repo: ORNL's GitLab mirror https://code.ornl.gov/scale/code/olm and the PyPI page https://pypi.org/project/scale-olm/. Main development happens in a developer's personal GitHub repo, linked from PyPI and named in the README as "the main development repository"; we leave that account out of this brief. [KNOWN: README, PyPI] The reading pass didn't follow the GitLab mirror link (team rule), so the mirror is cited from the README and DOE CODE.
-- Package: https://pypi.org/project/scale-olm/ (latest on PyPI 0.14.2, 2025-05-29; repo README says latest stable v0.14.3) [KNOWN: PyPI JSON API, README]
+- Package: https://pypi.org/project/scale-olm/ (latest on PyPI 0.14.2, 2025-05-29; repo README and pyproject.toml say v0.14.3, but on 2026-12-22 that version had no git tag and was not on PyPI; both stop at 0.14.2) [KNOWN: PyPI JSON API, README, pyproject.toml, git tags]
 - DOE CODE: code-122128, "ORIGEN Library Manager", DOI 10.11578/dc.20240212.1, research org ORNL, sponsor NNSA [KNOWN: OSTI API, accessed 2026-10-24]
 - License: BSD-3-Clause, "Copyright 2024 UT-Battelle, LLC" [KNOWN: PyPI license field, GitHub API]
 - Status: active (last push 2026-06-12) [KNOWN: GitHub API]
@@ -33,14 +33,14 @@
 - **Example:** `olm init --variant triton_pin_uox_quick uox_quick` sets up a config for a single fuel pin of a common 17x17 assembly. Running the generate step then writes six SCALE input files. Each one describes the fuel, the cladding (the metal tube around the fuel) and boron-laced water, at a different setting. [KNOWN: tested 2026-10-28]
 
 ## What it is (plain English, 2-4 sentences)
-OLM is a small, open, pip-installable wrapper around a big licensed code. It automates making and checking SCALE's spent-fuel data libraries. It's the rare piece of ORNL's nuclear tool chain with public code you can read and run. [KNOWN: README, OSTI, PyPI]
+OLM is a small, open, pip-installable wrapper around a big licensed code. It automates making and checking SCALE's spent-fuel data libraries. [KNOWN: README, OSTI, PyPI] Among the ORNL nuclear tools read for this project, public code you can read and run is unusual. [INFERRED]
 
 ## Getting it running on a Mac (focus asked by the lead)
 Tested on the team's Linux box on 2026-10-28, not on a Mac. Steps that are plain Python should carry over. [KNOWN: tested; INFERRED: carries over]
 1. **Use Python 3.9 to 3.12.** The package says `>=3.9,<3.13`. [KNOWN: pyproject.toml] A recent Homebrew Python may be 3.13, so make a 3.12 environment, for example with `uv venv -p 3.12`. [INFERRED: the Homebrew default]
 2. **Install from the source repo, not PyPI.** The PyPI 0.14.2 release lists only six dependencies (click, matplotlib, scipy, numpy, pytest, pydantic). It crashed for us on missing `h5py`, then `tqdm`. [KNOWN: PyPI requires_dist; tested] Cloning the repo and running `pip install .` installed v0.14.3, and `olm` worked. [KNOWN: tested]
 3. **What works with no SCALE:** `olm init`, `olm schema`, and `olm create --generate --norun --noassemble --nocheck --noreport`. That last one writes real SCALE input files you can read. [KNOWN: tested]
-4. **What needs SCALE:** run, assemble and check stop and ask for `SCALE_DIR` or `OLM_SCALERTE`. [KNOWN: tested error message] Generating a library needs SCALE 6.3.2 or later. [KNOWN: quickstart note] The docs' example path is a macOS SCALE app bundle, so SCALE itself has a Mac build. [KNOWN: docs step-by-step] SCALE is licensed, though, so we stop there. [KNOWN: scale brief]
+4. **What needs SCALE:** run, assemble and check stop and ask for `SCALE_DIR` or `OLM_SCALERTE`. [KNOWN: tested error message] Generating a library needs SCALE 6.3.2 or later. [KNOWN: quickstart note] The docs' example path is a macOS SCALE app bundle (`/Applications/SCALE-6.3.2.app`). [KNOWN: docs step-by-step] That suggests SCALE itself has a Mac build. [INFERRED] SCALE is licensed, though, so we stop there. [KNOWN: scale brief]
 5. **Realistic M4 Mac mini plan:** install from source and generate the quick UOX inputs. Then read them side by side with `data.olm.json` to see how one setting becomes a physics input. That's the learning; the heavy runs need the license. [INFERRED]
 
 ## How the project is organized
@@ -61,7 +61,7 @@ Tested on the team's Linux box on 2026-10-28, not on a Mac. Steps that are plain
 | 2024-02-15 | First PyPI releases; earliest commit by committer date (earliest author date is 2023-03-27) | PyPI, git log | KNOWN (corrected in a fact-check pass, 2026-10-29) |
 | 2024 to 2026 | 27, 17, then 49 commits (default branch, committer date; all branches give 32, 41, 53; 126 commits on all branches, 93 on default) | git log, fresh clone 2026-10-29 | KNOWN (corrected in a fact-check pass, 2026-10-29) |
 | 2025-05-29 | PyPI 0.14.2 | PyPI | KNOWN |
-| 2026-06-12 | Last push; README names v0.14.3 as stable | GitHub API, README | KNOWN |
+| 2026-06-12 | Last push (still the newest on 2026-12-22); README names v0.14.3 as stable, with no tag or PyPI release for it | GitHub API, README | KNOWN |
 
 ## Who uses it / why it matters
 - SCALE users who need custom ORIGEN libraries, for example for spent-fuel storage and transport analyses. [INFERRED from the OSTI description] Outside users are [UNKNOWN].

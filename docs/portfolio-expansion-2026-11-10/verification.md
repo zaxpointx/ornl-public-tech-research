@@ -393,3 +393,12 @@ The owner set a new direction: a broad view of the whole lab plus extremely deep
 - **Measured.** Over 83 questions, an expected page ranks first for 57 with blended search, against 41 for words alone (top five: 73 against 68). It still misses 5 of 15 plain-words questions and is slightly worse than words on the 2026 set (6 of 8 against 8).
 - **Limits.** None of the listed projects was run. The full CISA agent guide could not be read. Outside projects stay out of the catalog.
 - **Next bounded question.** Can Osprey's mock control system run locally, and does its approval step hold when an agent is told to skip it?
+
+## Result, 2026-12-22: CAISER coverage check
+
+**State: ten papers added, refereed once, corrected.** On branch `claude/atlas-rebuild`.
+
+- **Question.** Does the atlas hold everything CAISER has published?
+- **Answer.** No complete public list was found. The tools CAISER names were covered; ten papers were missing or named only by title.
+- **Saved.** The [CAISER page](../../atlas/cyber/caiser.md), ten rows in `discovery/leads.csv`, and the checks in `verification/log.md`.
+- **Next bounded question.** Can the FATHOMS-RAG scoring idea measure how often atlas search should have said "not covered"?

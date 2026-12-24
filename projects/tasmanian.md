@@ -3,8 +3,8 @@
 - Repo: https://github.com/ORNL/TASMANIAN (default branch `master`)
 - Docs: stable docs at https://ornl.github.io/TASMANIAN/stable/ and rolling docs at https://ornl.github.io/TASMANIAN/. There's also a separate PDF Math Manual, linked from the README, hosted on a developer's personal GitHub Pages site. [KNOWN: README]
 - License: BSD 3-Clause, with copyright stated as "Copyright (c) 2017, Miroslav Stoyanov". The file adds a disclaimer that "UT-BATTELLE, LLC AND THE UNITED STATES GOVERNMENT MAKE NO REPRESENTATIONS" about the software. [KNOWN: https://github.com/ORNL/TASMANIAN/blob/master/LICENSE, lines 3 and 31] GitHub's API shows NOASSERTION, probably because of that extra paragraph. [KNOWN: API; INFERRED: the reason]
-- Status: active [KNOWN: last commit 2026-10-19, release v8.2 on 2025-12-09 UTC, not archived, GitHub API]
-- Scope (rule 13): ORNL is the repo owner (github.com/ORNL), and the LICENSE carries a UT-Battelle (ORNL's managing contractor) disclaimer. [KNOWN] The copyright line names an individual, not UT-Battelle. Why is [UNKNOWN]. A second source ties it to ORNL: the DOE CODE record (code-6305, OSTI 1231809, 2013) lists Oak Ridge National Laboratory as research org, so rule 13 is [CORROBORATED]. [KNOWN: https://www.osti.gov/biblio/1231809]
+- Status: active [KNOWN: last commit 2026-12-09, release v8.3 on 2026-11-04, not archived, GitHub API; PyPI 8.3.1 on 2026-12-09; checked 2026-12-22]
+- Scope (rule 13): ORNL is the repo owner (github.com/ORNL), and the LICENSE carries a UT-Battelle (ORNL's managing contractor) disclaimer. [KNOWN] The copyright line names an individual, not UT-Battelle. Why is [UNKNOWN]. A second source ties it to ORNL: DOE CODE record 6305 and OSTI software record 1231809 (both 2013) list Oak Ridge National Laboratory as research org. [KNOWN: https://www.osti.gov/doecode/biblio/6305, https://www.osti.gov/biblio/1231809] These are ORNL's own filings, so they confirm the tie but aren't independent corroboration.
 
 ## Plain-language walkthrough
 - **What it is:** a math toolkit whose name stands for "Toolkit for Adaptive Stochastic Modeling and Non-Intrusive ApproximatioN". It builds cheap stand-in models of expensive simulations, and it works out which input settings best explain observed data. [KNOWN: README]
@@ -28,14 +28,14 @@
 - `SparseGrids/` (the core grids, plus CUDA, HIP and DPC++ kernels), `DREAM/` (the sampler and optimization), `Addons/` (MPI helpers, surrogate construction), `InterfaceTPL/` (wrappers for BLAS, a standard linear-algebra library, and for GPU libraries), `InterfacePython/`, `InterfaceMATLAB/`, `InterfaceSwig/` (generated bindings, used for Fortran), `Tasgrid/` (a command-line tool), `Testing/`, `Doxygen/`, `docker/`, `Config/`. [KNOWN: repo tree; INFERRED: the SWIG-for-Fortran role, from the Fortran byte count and the removed F90 module in CHANGELOG 8.2]
 - Languages: C++ (about 69% by bytes), Python, Fortran, MATLAB and CMake, with a little CUDA. [KNOWN: GitHub languages API]
 - Build: CMake on Linux, macOS and Windows, or plain GNU Make on Linux and macOS. It's also on PyPI as `Tasmanian`. [KNOWN: README] CI builds on Ubuntu, macOS and Windows. [KNOWN: `.github/workflows/`]
-- Contributors: 12 including anonymous commit authors, 8 GitHub accounts without them. Created 2017-10-16. [KNOWN: GitHub API]
-- Release cadence: about one a year, recently v7.9 (2022-10-26), v8.0 (2023-10-11), v8.1 (2024-10-21) and v8.2 (2025-12-09). The CHANGELOG already lists 8.3, which requires C++17. [KNOWN: GitHub API, CHANGELOG]
+- Contributors: 13 including anonymous commit authors, 8 GitHub accounts without them. Created 2017-10-16. [KNOWN: GitHub API, checked 2026-12-22]
+- Release cadence: about one a year, recently v7.9 (2022-10-26), v8.0 (2023-10-11), v8.1 (2024-10-21), v8.2 (2025-12-09) and v8.3 (2026-11-04), which requires C++17. PyPI also has 8.3.1 (2026-12-09). [KNOWN: GitHub API, CHANGELOG, PyPI, checked 2026-12-22]
 
 ## Who uses it / why it matters
 UQ underpins any claim that "the simulation says X, plus or minus Y". [INFERRED] Named users beyond its own papers are [UNKNOWN]; the README asks users to cite the Manual and related papers. The sampling ideas behind DREAM (MCMC) also show up in security, for example in probabilistic attack-graph analysis. [INFERRED: a general connection; not about Tasmanian specifically]
 
 ## Related projects
-- IRIS (`iris`) and HeCBench (`hecbench`): other ORNL HPC libraries with CUDA and HIP backends. The connections pass found no source tying IRIS to Tasmanian. [KNOWN per map, map pass on IRIS]
+- IRIS (`iris`) and HeCBench (`hecbench`): other ORNL HPC libraries with CUDA and HIP backends. The connections pass looked for a source tying IRIS to Tasmanian and found none. [UNKNOWN: whether they connect]
 - MAGMA: an outside GPU linear-algebra library from the University of Tennessee ("UTK Magma" in the build options). [KNOWN: CMakeLists.txt line 83]
 
 ## Known / Inferred / Unknown

@@ -2,15 +2,15 @@
 - Official docs: https://ornl.github.io/AdditiveFOAM/ (GitHub Pages, built with the Just the Docs theme). It has a user guide, governing equations, heat-source models, adaptive mesh refinement, tutorials, and an archive of the 1.0.0 docs. [KNOWN: docs site, README]
 - Repo: https://github.com/ORNL/AdditiveFOAM (default branch `main`). GitHub's description is "A continuum physics code for additive manufacturing built on OpenFOAM". [KNOWN: GitHub API]
 - License: GPL version 3 or (at your option) any later version. The LICENSE file carries "Copyright (C) 2011-2017 OpenFOAM Foundation" and "Copyright (C) 2023-2026 Oak Ridge National Laboratory". The GitHub API says NOASSERTION. [KNOWN: LICENSE header, README License section, GitHub API]
-- Status: active (rule 14). Release 2.0.0 came out 2026-08-31, and the last commit was 2026-09-21 11:34 ET. Not archived. [KNOWN: GitHub API, git log]
-- Scope (rule 13): CORROBORATED, by three things:
+- Status: active (rule 14). Release 2.0.0 came out 2026-08-31, and the last commit on `main` was 2026-09-21 11:34 ET. A side branch, `develop-v3.0.0`, has a commit from 2026-12-08. Not archived. [KNOWN: GitHub API and git log, checked 2026-12-22]
+- Scope (rule 13): ORNL software, shown by three things that all come from ORNL itself:
   - The README calls it software "released by Oak Ridge National Laboratory".
   - ORNL is named as a copyright holder.
   - DOE CODE code-108345 (version 1.0.0, released 2023-06-13) lists "Research Org.: Oak Ridge National Laboratory (ORNL), Oak Ridge, TN" with sponsors DOE Office of Science and NNSA. [KNOWN: README, LICENSE, https://www.osti.gov/doecode/biblio/108345]
 - Org unit: not stated. The README's wordmark image is hosted in an `ORNL-MDF/additivefoam-website-assets` repo, which ties it to the same GitHub org as Finch and 3DThesis. [KNOWN: README image URL; INFERRED: the manufacturing-group tie]
 
 ## Plain-language walkthrough
-- **What it is:** a simulation code for metal 3D printing that models heat and the flow of molten metal in the tiny melt pool under a laser or electron beam. It's built as an add-on to OpenFOAM. [KNOWN: README, docs]
+- **What it is:** a simulation code for metal 3D printing that models heat and the flow of molten metal in the tiny melt pool under a moving heat source such as a laser. It's built as an add-on to OpenFOAM. [KNOWN: README, docs, tutorial READMEs]
 - **Key terms:**
   - *CFD* (computational fluid dynamics) means simulating liquids and gases by solving flow equations on a mesh.
   - *OpenFOAM* is a big free CFD toolkit from the OpenFOAM Foundation.
@@ -18,13 +18,13 @@
   - The *mushy zone* is the half-solid, half-liquid region.
   - *Adaptive mesh refinement* (AMR) means using small mesh cells only near the beam, where detail matters, to save compute. [KNOWN: the docs' capability list; INFERRED: the explanations]
 - **The problem:** the conduction-only models (3DThesis, Finch) are fast but ignore fluid motion, which changes melt-pool shape and so the final grain structure. AdditiveFOAM includes that physics. DOE CODE's abstract stresses "process-structure relationships". [KNOWN: DOE CODE abstract; INFERRED: the comparison]
-- **What goes in:** an OpenFOAM "case" folder, which holds the mesh, material files (bundled examples are AlSi10Mg, IN625 and SS316L), heat-source settings (beam profile, absorption, projection, refinement) and a scan path. A `createScanPath` utility helps make the path. [KNOWN: `etc/materials/`, `etc/heatSources/`, `applications/utilities/`, CHANGELOG 2.0.0]
+- **What goes in:** an OpenFOAM "case" folder, which holds the mesh, material files (bundled examples are AlSi10Mg, IN625 and SS316L), heat-source settings (beam profile, absorption, projection, refinement) and a scan path. A `createScanPath` utility helps make the path. [KNOWN: `etc/materials/`, `etc/heatSources/`, `applications/utilities/`, CHANGELOG 1.1 (scan-path utility) and 2.0.0]
 - **What happens:** the `additiveFoam` solver steps time forward. Each step it:
-  1. Moves the beam or beams.
-  2. Adds their heat.
-  3. Solves for temperature, phase change and flow.
-  4. Refines the mesh around the hot region.
-  5. Records melt-pool measurements. [KNOWN: `applications/solvers/additiveFoam/` file names, docs; INFERRED: the order]
+  1. Moves the beam or beams and updates their heat.
+  2. Refines the mesh around the hot region, if refinement is on.
+  3. Solves the flow, if there is liquid in the domain.
+  4. Solves for temperature and phase change.
+  5. Updates material properties and writes results and measurements. [KNOWN: the time loop in `applications/solvers/additiveFoam/additiveFoam.C`]
 - **What comes out:** temperature and flow fields, melt-pool size, solidification conditions, and thermal histories formatted for ExaCA (a grain-growth code). Helper scripts in `bin/` (for example `reconstructExaCAData`, `runLayers`, `plotCET`) post-process them. [KNOWN: docs, `bin/`]
 - **Where humans act:** a researcher sets up the case and picks materials. They can also calibrate the heat-source model against experiments with the `calibrateHeatSource` tool, which uses a Bayesian workflow per CHANGELOG 2.0.0. [KNOWN: README, CHANGELOG]
 - **What it is not:** it isn't a full-part distortion or stress model, and it isn't standalone: OpenFOAM-14 has to be installed first. [KNOWN: README install; INFERRED: the scope limit]
@@ -43,9 +43,9 @@
 - Top level: `applications/` (solver and utilities), `src/AdditiveFOAM/`, `etc/` (bashrc, materials, heat sources), `bin/` (Python and shell helpers), `tutorials/`, `test/marangoni`, `Allwmake` (the OpenFOAM-style build script), `requirements.txt`, `CHANGELOG.md` and `CITATION.bib`. [KNOWN: tree]
 - Languages: C++ about 41.6% by bytes, C 36.3%, Python 17.6%, Shell 4.4%. GitHub counts OpenFOAM's `.H` headers as C, which likely explains the high C share. [KNOWN: GitHub languages API; INFERRED: the explanation]
 - Build: OpenFOAM-14 from the OpenFOAM Foundation, then `./Allwmake`. The Python utilities need Python 3.10 to 3.12. [KNOWN: README]
-- CI: one GitHub Actions workflow that installs OpenFOAM-14 and builds. [KNOWN: `.github/workflows/CI.yml`]
+- CI: one GitHub Actions workflow that installs OpenFOAM-14, builds, and runs the `AMB2018-02-B` tutorial on 8 MPI processes. [KNOWN: `.github/workflows/CI.yml`]
 - Releases: 1.0.0 (2023-06-13), 1.1.0 (2025-05-14), 1.2.0 (2026-06-29) and 2.0.0 (2026-08-31). [KNOWN: GitHub API]
-- History: 68 commits since 2023-03-28. By year there are 33 in 2023, 11 in 2024, 17 in 2025 and 7 in 2026. 78 stars and 22 forks. [KNOWN: git log, GitHub API]
+- History on `main`: 68 commits since 2023-03-28. By year there are 33 in 2023, 11 in 2024, 17 in 2025 and 7 in 2026. 78 stars and 22 forks on 2026-10-24. [KNOWN: git log, GitHub API]
 - Contributors: 6 including anonymous commit authors, 5 GitHub accounts. The README credits a list of ORNL staff, which isn't reproduced here. [KNOWN: GitHub API, README]
 - Citation: a JOSS (Journal of Open Source Software) paper, DOI 10.21105/joss.07770, plus Zenodo DOIs. [KNOWN: README]
 

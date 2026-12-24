@@ -15,12 +15,12 @@ Independent research, not affiliated with ORNL. Sweep 1 and spot checks done 202
 | Claim | API value | Fresh clone | Verdict |
 |---|---|---|---|
 | Cyberwheel has 352 commits, last on 2025-08-26 | 352, 2025-08-26 | 352, 2025-08-26T18:30-04:00 | verified |
-| Systemd Snapshot has 3 commits and no license file | 3, no license | 3, no LICENSE file | verified |
+| Systemd Snapshot has 3 commits and no license file | 3, no license | 3, no LICENSE file | verified. Second sweep (2026-12-22): the source files carry Apache-2.0 headers |
 | AVUD and Hyperion share credited authors | n/a | OSTI 1231925 authors vs AVUD page authors: six names in common | verified (participation only) |
 | ROAD and CAN-D share a credited author | n/a | OSTI 1822873 vs Zenodo creators: one name in common | verified (participation only) |
 
 ## Claims kept at a lower tag on purpose
-- The DHS archive page for STUCCO, the GovCIO interview about Photon's release timing, the 2011 SPIE paper on ORCA, the ORNL research-portal group profile, an ORNL staff page for the Embedded Systems Security group, the VAAF technology listing and the DOE.jobs group-lead listing were seen only in search results. They are marked "seen in search results" or KNOWN-from-search-result and are not load-bearing.
+- The 2011 SPIE paper on ORCA, an ORNL staff page for the Embedded Systems Security group, the VAAF technology listing and the DOE.jobs group-lead listing were seen only in search results. They are marked "seen in search results" or KNOWN-from-search-result and are not load-bearing. (The DHS archive page for STUCCO, the GovCIO interview on Photon and the archived group profile were opened on 2026-12-22.)
 - Photon's performance numbers are ORNL's own claims.
 
 ## Searched, nothing found (bounded negative evidence)

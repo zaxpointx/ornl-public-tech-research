@@ -54,5 +54,5 @@ Commit totals come from the API's last-page link with one commit per page; first
 
 ## Namesakes checked
 - "Photon" and "Lantern" are common software names; only the ORNL CAISER pages and the March 2026 story are used. [UNRELATED: other projects with these names were not used]
-- "OSCAR" is also a well-known HPC cluster toolkit; this atlas means ORNL's Open Source Central Alarm Monitoring. [UNRELATED: the cluster toolkit]
+- "OSCAR" is also a well-known HPC cluster toolkit; this atlas means ORNL's Open Source Central Alarm and Response. [UNRELATED: the cluster toolkit]
 - "SHIELD" here is ORNL's CAN monitoring capability, not any other program of that name. [UNRELATED]

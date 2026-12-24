@@ -3,8 +3,8 @@
 ## History, build targets, funding (discovery pass) (accessed 2026-10-24)
 
 ### What the outside tells us that the inside doesn't
-- Young and lumpy. It started in 2023-05, peaked at 205 commits in 2024, dipped to 126 in 2025 and is back up to 169 in 2026. Active authors went 2, 9, 2, 6. [KNOWN: git log --all] Read: one core developer, plus helpers who come and go with projects or internships. [INFERRED, low]
-- One author has 79% of commits. [KNOWN]
+- Young and lumpy. It started in 2023-05, peaked at 205 commits in 2024, dipped to 126 in 2025 and is back up to 169 in 2026. Active author emails went 2, 9, 2, 6. [KNOWN: git log --all] Read: one core developer, plus helpers who come and go with projects or internships. [INFERRED, low]
+- One author email has 79% of commits. [KNOWN]
 - The DOE CODE record (code-141169) is dated 2024-08-19, the same day as the 1.0.0 tag. [KNOWN] Read: the software release was registered right at the first release. [INFERRED, high]
 - No supercomputer or GPU target in the code. It's a Python workflow tool, tested on plain ubuntu runners. [KNOWN]
 
@@ -13,7 +13,7 @@
 |---|---|---|---|
 | History | First commit 2023-05-11, last 2026-10-13. 538 commits on all branches, 475 on main | git | [KNOWN] |
 | Commits per year | 38, 205, 126, 169 (2023 to 2026) | git log --all | [KNOWN] |
-| Active authors per year | 2, 9, 2, 6. 13 emails. Top 79% | git log | [KNOWN] |
+| Active author emails per year | 2, 9, 2, 6. 13 emails. Top 79% | git log | [KNOWN] |
 | Tags | 1.0.0 2024-08-19, 1.1.0 2025-04-09 | git | [KNOWN] |
 | CI | CI, docs deployment and pre-commit on ubuntu-latest | .github/workflows | [KNOWN] |
 | Funding | code-141169 lists ORNL as research org and Office of Science as sponsor. Other Myna hits add EERE and Nuclear Energy once each | OSTI API | [KNOWN] |

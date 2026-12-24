@@ -45,24 +45,24 @@
 - Build: a C++ compiler plus OpenMP, with MPI optional. CMake is the main path. [KNOWN: README]
 - CI: GitHub Actions with g++ and clang++ in containers from the ORNL-MDF org, plus a Windows job. [KNOWN: `.github/workflows/CI.yml`]
 - Releases: 1.0.0, 2.0.0 and 3.0.0 were all published 2024-09-04 (looks like back-filled history), then 4.0.0 on 2025-05-29. [KNOWN: GitHub API; INFERRED: the back-fill]
-- History: 119 commits. The first is 2019-06-11, before the GitHub repo was created on 2024-08-28. By year there's 1 in 2019, 1 in 2020, 3 in 2021, 8 in 2023, 85 in 2024, 14 in 2025 and 7 in 2026. 17 stars and 3 forks. [KNOWN: git log, GitHub API]
+- History: 119 commits on `master` (side branches add about 40 more). The first is 2019-06-11, before the GitHub repo was created on 2024-08-28. By year there's 1 in 2019, 1 in 2020, 3 in 2021, 8 in 2023, 85 in 2024, 14 in 2025 and 7 in 2026. 17 stars and 3 forks on 2026-10-24. [KNOWN: git log, GitHub API]
 - Contributors: 5 including anonymous commit authors, 5 GitHub accounts. [KNOWN: GitHub API]
 
 ## Who uses it / why it matters
 **Research update, 2026-11-07:** In a 2025 MDF study, Myna configured 54 3DThesis simulations to compare solidification characteristics across parts in one layer; researchers manually selected regions for more detailed modeling and measurement. Benjamin Stump and Alex Plotkowski are credited among the software's authors in the 2018 [DOE CODE record](https://www.osti.gov/doecode/biblio/26241); both are coauthors of the [2025 study](https://www.osti.gov/pages/servlets/purl/3002570). Authorship is not proof of current leadership. The simulated downstream grain patterns did not closely match the measured variation in the tested samples. [KNOWN: Y01 in ../docs/public-research-sources.md; accessed 2026-11-07]
 
-It's the "quick estimate" tier of ORNL's AM thermal tools. It's fast enough to sweep a whole layer and hand G and V to grain-growth models. [INFERRED] Myna wraps it as one of its applications. [KNOWN per myna brief] Usage evidence goes in `signals/3dthesis.md` once it exists.
+It's the "quick estimate" tier of ORNL's AM thermal tools. It's fast enough to sweep a whole layer and hand G and V to grain-growth models. [INFERRED] Myna wraps it as one of its applications. [KNOWN per myna brief] There is no `signals/3dthesis.md` yet, so outside use hasn't been written up. As a first signal, the 2019 method paper has 77 citing works, 24 with an ORNL author. [KNOWN: OpenAlex, 2026-12-22]
 
 ## Related projects
 - Myna (`myna`): has a `thesis` application wrapper. [KNOWN per myna brief]
 - ExaCA (an outside project in the map): reads its RDF output. [KNOWN: README]
 - Finch and AdditiveFOAM: other AM thermal models in the catalog. Finch is grid-based and AdditiveFOAM handles fluid flow. [KNOWN: their READMEs; INFERRED: the tiering]
-- "Stork": a tracking mode name shared with Finch's latest commit ("Optional coupling with stork for interpolation"). What stork is wasn't found on any page I read. [KNOWN: both repos; UNKNOWN: what stork is]
+- "Stork": a tracking mode name shared with Finch's latest commit ("Optional coupling with stork for interpolation"). [ORNL/Stork](https://github.com/ORNL/Stork) (created 2026-09-20, BSD 3-Clause) is middleware that turns sparse thermal data into fine-grid RDF events "for use by a microstructure simulation". [KNOWN: both repos, Stork README; checked 2026-12-22] That 3DThesis's "Stork" mode writes data for this library is [INFERRED: shared name].
 
 ## Known / Inferred / Unknown
 - KNOWN: license, DOE CODE record and abstract, sponsors, inputs and outputs, layout, build, CI, releases, dates, counts.
 - INFERRED: the term explanations, the MDF meaning, the release back-fill, the tool tiering.
-- UNKNOWN: org unit, what stork is, users outside ORNL.
+- UNKNOWN: org unit, users outside ORNL.
 
 ## Sources (accessed 2026-10-24)
 - https://github.com/ORNL-MDF/3DThesis (README.md, LICENSE, CITATION.bib, src/, examples/, .github/workflows/CI.yml)
@@ -79,4 +79,4 @@ It's the "quick estimate" tier of ORNL's AM thermal tools. It's fast enough to s
 - **Where in the tree (Q2):** ORNL, then additive manufacturing, then the Manufacturing Demonstration Facility's GitHub org (ORNL-MDF), on the 3D-printing ladder feeding ExaCA. [KNOWN: repo org, ExaCA output; INFERRED: the ladder framing]
 - **What it teaches about ORNL (Q8):** a tool can start under one funder (energy efficiency and grid hardware) and then move into a facility's shared toolchain. Here an older personal-account GitLab home was followed by a lab GitHub org and a burst of releases in 2024. [KNOWN: DOE CODE, releases; INFERRED: the story]
 - **Student angle (Q9):** there's no CONTRIBUTING file. [KNOWN: tree] It's small (about 119 commits), plain C++ with OpenMP, and has six worked example folders. That makes it one of the easiest physics codes in the catalog to build and read. [KNOWN: examples; INFERRED]
-- **Searched without result (Q10):** what Stork is (logged in not-found), and outside users.
+- **Searched without result (Q10):** outside users. (What Stork is was also not found in October; it is answered above.)

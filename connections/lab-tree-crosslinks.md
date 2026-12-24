@@ -83,7 +83,7 @@ Independent research from public sources only; not affiliated with ORNL. Prepare
 ## Grid and energy
 55. GridKit uses ReSolve. map 1 [KNOWN] (same as 14; place under both branches)
 56. ExaGO continues archived PNNL ExaGO. map 148 [KNOWN code reuse; continuation INFERRED]
-57. ExaGO and GridKit: no code link, shared contributor accounts. map 150 [KNOWN]
+57. ExaGO and GridKit: no core build dependency, but ExaGO's optional AgentiGrid tool runs GridKit; shared contributor accounts. map 150 [KNOWN]
 58. HydraGNN power-grid models funded by OE. map 127 [CORROBORATED]
 
 ## Workflows and data

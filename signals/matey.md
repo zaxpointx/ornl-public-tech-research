@@ -2,7 +2,7 @@
 ## History, build targets, funding (discovery pass) (accessed 2026-11-11)
 
 ### What the outside tells us that the inside doesn't
-- The project is accelerating: 28 commits in 2025, 141 in 2026 so far, and authors went from 5 to 7, with 4 new in each year. [KNOWN: git log --all, author date] Read: staffing up during 2026, consistent with the cluster of 2026 papers. [INFERRED, medium]
+- The project is accelerating: 28 commits in 2025, 141 in 2026 so far, and author emails went from 5 to 7, with 4 new in each year (about 4 to 6 people). [KNOWN: git log --all, author date] Read: staffing up during 2026, consistent with the cluster of 2026 papers. [INFERRED, medium]
 - Public history compresses the first year and a half into two squashed commits (2024-01-24 and 2025-07-01), on top of a seed commit that is a snapshot of an outside project (PolymathicAI MPP; author date 2023-10-07). [KNOWN: git log e30068e, 8287288, 856c13f] Read: commit counts understate pre-2025 work; do not read 2023-2024 counts as activity. [INFERRED, high]
 - Frontier is the clear target: the only ready environment is a shared ROCm 6.3.1 Conda env on Frontier, Slurm scripts use an OLCF allocation (ID left out under rule 16), MIOpen caches on node-local NVMe, 8 ranks per node, and the IPDPS 2026 paper reports a 32,768-GPU run on Frontier. There is no CI and no test suite. [KNOWN: README L6-L13; `examples/submit_batch.sh` L2, L9, L33-L41; OSTI 3367073] Two example inference scripts also carry an `--on_perlmutter` flag. [KNOWN: `examples/basic_inference.py` L19] Read: developed and validated by hand on Frontier, with NERSC Perlmutter as a secondary inference target. [INFERRED, high for Frontier, medium for Perlmutter]
 - Funding on the MLST paper record is broad: LDRD, ASCR SciDAC, BES Scientific User Facilities and NERSC; the DOE CODE record names ORNL itself as sponsor. [KNOWN: OSTI API 3365777, code-173753] Read: seed money (LDRD) plus program money; NERSC listed suggests some runs there too. [INFERRED, low]
@@ -11,9 +11,9 @@
 ### Signal ledger
 | Signal | Value | Source | Tag |
 |---|---|---|---|
-| History | Seed commit author date 2023-10-07; last commit 2026-09-17; 171 commits all branches, 169 on default; 3 remote branches besides main | git log --all, git rev-list, git branch -r | [KNOWN] |
+| History | Seed commit author date 2023-10-07; last commit 2026-09-17; 171 commits all branches, 169 on default; 2 remote branches besides main | git log --all, git rev-list, git branch -r | [KNOWN] |
 | Commits per year | 2023: 1 (seed snapshot), 2024: 1 (squash), 2025: 28, 2026: 141 | git log --all, author date | [KNOWN] |
-| Active / new authors per year | 2023: 1/1 (upstream seed author), 2024: 1/1, 2025: 5/4, 2026: 7/4; 10 emails in total; top three authors 58%, 27%, 11% | git log | [KNOWN] |
+| Active / new author emails per year | 2023: 1/1 (upstream seed author), 2024: 1/1, 2025: 5/4, 2026: 7/4; 10 emails in total; top three authors 58%, 27%, 11% | git log | [KNOWN] |
 | Tags | v1.0.0 2026-01-26 ("Add MIT license headers and finalize v1.0.0"); pyproject still 0.1.0 | git for-each-ref; pyproject.toml L3 | [KNOWN] |
 | Issues / PRs | 4 issues (all open); 53 PRs (4 open) | GitHub search API | [KNOWN] |
 | CI | None; `tests/` empty | tree | [KNOWN] |

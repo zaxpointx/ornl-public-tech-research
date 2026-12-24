@@ -3,16 +3,16 @@
 ## History, build targets, funding (discovery pass) (accessed 2026-10-24)
 
 ### What the outside tells us that the inside doesn't
-- The team is broad and has outlasted ECP, the DOE program that funded CoPA. There are 57 author emails, and no author has more than 25% of commits. 17 authors were active in 2025, after ECP ended. [KNOWN: git log] Read: it survived the end of its founding program. [INFERRED, medium]
+- The team is broad and has outlasted ECP, the DOE program that funded CoPA. There are 57 author emails, and the top email has about 26% of commits. 17 emails were active in 2025. [KNOWN: git log] Read: it survived the end of its founding program. [INFERRED, medium; the ECP end date wasn't checked against an ECP source]
 - Commits have slowed, from 818 in 2019 to 123 a year in 2024 and 2025 and 15 so far in 2026, while releases continue (0.7.0 2024-09-26, 0.8.0 2026-05-29). [KNOWN] Read: a mature library. [INFERRED, medium]
-- Besides GitHub Actions, there's a `.gitlab-ci.yml` and an `.ecp-gitlab-ci.yml`. Read: there's a non-public pipeline, which is out of scope (rule 16). No named supercomputer appears in the code. GPU backends show up through Kokkos (cuda in 19 files, hip in 9, sycl in 8). [KNOWN]
+- Besides GitHub Actions, there's a `.gitlab-ci.yml` and an `.ecp-gitlab-ci.yml`. [KNOWN: repo tree] Read: there's a non-public pipeline, which is out of scope (rule 16). [INFERRED] No named supercomputer appears in the code. GPU backends show up through Kokkos (cuda in 19 files, hip in 9, sycl in 8). [KNOWN]
 
 ### Signal ledger
 | Signal | Value | Source | Tag |
 |---|---|---|---|
 | History | First commit 2018-01-10, last commit 2026-09-16. 3,117 commits across all branches, 2,843 on the default branch | git | [KNOWN] |
 | Commits per year | 418, 818, 553, 449, 324, 294, 123, 123, 15 (2018 to 2026) | git log --all | [KNOWN] |
-| Active authors per year | 12, 21, 16, 15, 13, 11, 11, 17, 4. 57 emails. Top three 25%, 14%, 12% | git log | [KNOWN] |
+| Active author emails per year | 12, 21, 16, 15, 13, 11, 11, 17, 4. 57 emails. Top three 26%, 15%, 12% | git log | [KNOWN] |
 | Tags | 0.6.1 2023-11-20, 0.7.0 2024-09-26, 0.8.0 2026-05-29 | git | [KNOWN] |
 | CI | GitHub CI, Nightly, Docker and format checks on ubuntu-latest and arm64 | .github/workflows | [KNOWN] |
 | Funding | code-45702 lists USDOE generically. The README credits ECP | OSTI API, README | [KNOWN] |

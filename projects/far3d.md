@@ -3,7 +3,7 @@
 - Official page: DOE CODE record https://www.osti.gov/doecode/biblio/144364 (DOI 10.11578/dc.20240924.1) [KNOWN]
 - Repo: https://github.com/DSfusion/FAR3d (a side account, not the main ORNL org; it qualifies under RULES 13 through the DOE CODE record, which lists ORNL) [KNOWN: DOE CODE record, accessed 2026-10-24]
 - Docs: `User_guide.pdf` and the `Help/` PDFs in the repo [KNOWN: repo tree]
-- License: no license file in the repo. The User's Guide says it is "a freely distributed code under the GNU license" without naming a version. The source header carries a 2024 copyright held by the developers personally, not UT-Battelle. [KNOWN: `User_guide.pdf` p.2; `src/far3d.f90` line 4; accessed 2026-10-28] The DOE CODE record's license field says "MIT License", which conflicts with the guide's GNU wording; GitHub's API reports no license. Which license really applies is [UNKNOWN]. [KNOWN: https://www.osti.gov/doecode/biblio/144364; GitHub API, accessed 2026-10-29] (corrected in a fact-check pass, 2026-10-29)
+- License: no license file in the repo. The User's Guide says it is "a freely distributed code under the GNU license" without naming a version. The source header carries a 2024 copyright held by the developers personally, not UT-Battelle. [KNOWN: `User_guide.pdf` p.2; `src/far3d.f90` line 4; accessed 2026-10-28] That same header says the code is under the open-source MIT license, and the DOE CODE record's license field also says "MIT License". Both conflict with the guide's GNU wording; GitHub's API reports no license. MIT looks like the current one, since the code itself says so [INFERRED], but the authors haven't cleared up the conflict [UNKNOWN]. [KNOWN: `src/far3d.f90` lines 2 and 7, read 2026-12-22] [KNOWN: https://www.osti.gov/doecode/biblio/144364; GitHub API, accessed 2026-10-29] (corrected in a fact-check pass, 2026-10-29)
 - Status: active (last push 2026-10-15) [KNOWN: GitHub API, accessed 2026-10-24]
 
 ## Walkthrough
@@ -22,7 +22,7 @@ A Fortran code that predicts whether fast particles in a fusion plasma will driv
 
 ## How it works (plain English, no jargon without definition)
 1. Build the field map: start from a VMEC equilibrium and convert it with BOOZ_XFORM into "Boozer coordinates", a coordinate system where magnetic field lines look straight, which makes the math simpler. [KNOWN: `BOOZ_XFORM/` folder and its PDF; User's Guide 6]
-2. Add the plasma: read the profiles (`profiles.dat`, `profiles_ex.dat`) and the `Input_Model` settings. [KNOWN: file names in `src/*.f90`; User's Guide 2-3]
+2. Add the plasma: read the `Input_Model` settings and, if you have measured profiles, an external text file of them (`Data.txt` in the guide's example). [KNOWN: User's Guide 0.2, 2-3] (`profiles.dat` and `profiles_ex.dat` are output files that record the profiles used. [KNOWN: User's Guide 5])
 3. Solve: evolve three reduced equations (for pressure, an electric-potential-like stream function and the magnetic flux), plus two moment equations for the fast ions' density and parallel speed. "Landau closure" terms stand in for the particle effects a fluid model can't see directly. [KNOWN: User's Guide 1.1]
 4. Optional eigensolver: the `Eigensolver/` add-on (built on the JDQZ library) finds the modes directly instead of waiting for them to grow in time. [KNOWN: folder contents; User's Guide 7.1]
 5. Output: `farprt` with growth rate and frequency, plus eigenfunction files. [KNOWN: User's Guide 5]
@@ -33,7 +33,7 @@ A Fortran code that predicts whether fast particles in a fusion plasma will driv
 - Languages and build: Fortran with some C. CMake 3.10+ finds MPI and OpenMP, both marked REQUIRED (a comment calls OpenMP optional, but the line says REQUIRED). [KNOWN: `CMakeLists.txt`] The GPU build uses `ftn` with `-acc=gpu -cuda`, which are NVIDIA HPC compiler flags for OpenACC (directives that move loops onto the GPU). `ftn` is the Cray compiler wrapper used on HPE/Cray supercomputers. [KNOWN: `src/gpu_make`; the Cray reading is INFERRED]
 - Docs drift: the guide's quick start describes an older layout (`Models/`, `Config.sh`, `Input_basic/`, a tar file) and a download link under another GitHub owner, none of which match the current tree. [KNOWN: User's Guide p.4 versus repo tree]
 - Branches: PreviousFar3d (the old serial version), Nonlinear_helical_couplings, eigen_lib, imas, library, plus a merged patch branch, yashugh92-patch-1 (corrected in a fact-check pass, 2026-10-29). [KNOWN: GitHub branch list, 2026-10-24; fresh clone 2026-10-29] The `imas` branch name suggests work toward IMAS, ITER's data standard. [INFERRED from the name only]
-- Contributors: 4 counting anonymous authors, 3 accounts. [KNOWN: GitHub contributors API] 8 stars, 4 forks, 1 open issue. [KNOWN: GitHub API, 2026-10-24]
+- Contributors: 4 counting anonymous authors, 3 accounts. [KNOWN: GitHub contributors API] 10 stars, 5 forks, 2 open issues. [KNOWN: GitHub API, 2026-12-22]
 - Releases: tag v2.0 on 2024-09-13. [KNOWN]
 - Tests and CI: none visible. [KNOWN: repo tree]
 - Why it was built this way: UNKNOWN.
@@ -42,14 +42,14 @@ A Fortran code that predicts whether fast particles in a fusion plasma will driv
 | Date | Event | Source | Tag |
 |---|---|---|---|
 | 2020-05-18 | GitHub repo created | GitHub API | [KNOWN] |
-| 2020-2022 | 44, 18 and 6 commits (committer date; by author date 44, 21 and 11; same on all branches and master) | git log, fresh clone 2026-10-29 | [KNOWN] (corrected in a fact-check pass, 2026-10-29) |
+| 2020-2022 | 44, 18 and 6 commits on master; 44, 21 and 11 on all branches (author and committer dates agree) | git log, fresh clone 2026-12-22 | [KNOWN] (corrected 2026-12-22) |
 | 2024-09-13 | v2.0 tag (parallel MPI version) | GitHub tags | [KNOWN] |
 | 2024-09-24 | DOE CODE record, DOI 10.11578/dc.20240924.1, ORNL, sponsor Fusion Energy Sciences | https://www.osti.gov/doecode/biblio/144364 | [KNOWN] |
 | 2026-03-13 | master commit "Replace with updated code" | git log | [KNOWN] |
 | 2026-10-15 | latest push (on another branch) | GitHub API | [KNOWN] |
 
 ## Who uses it / why it matters
-An OSTI search for "FAR3d" showed 20 hits on its first page; the OSTI records API reports 61 records matching "FAR3d" on 2026-10-29, so 20 was a page count, not a total (corrected in a fact-check pass, 2026-10-29). The hits include 2025-26 papers applying it to JET, LHD, ITER, TJ-II and ARC, many sponsored by DOE Fusion Energy Sciences. [KNOWN: OSTI search, accessed 2026-10-24; individual papers not re-read for this brief] That means it is used on real machines in Europe, Japan and the US, and on the ITER design. [INFERRED from the paper titles] Fast-particle-driven waves are a known risk for burning plasmas, so a quick stability check is useful before running expensive kinetic codes. [INFERRED: User's Guide 1.1 frames it as the fast option]
+An OSTI search for "FAR3d" showed 20 hits on its first page; the OSTI records API reports 61 records matching "FAR3d" on 2026-10-29, so 20 was a page count, not a total (corrected in a fact-check pass, 2026-10-29). By 2026-12-22 the API count was 63. The hits include 2025-26 papers whose abstracts name FAR3d and study JET, LHD, ITER and TJ-II plasmas. [KNOWN: OSTI records API, 2026-12-22] A paper on the ARC design also comes up, but its abstract doesn't name FAR3d. [UNKNOWN: how ARC used it] That means it is used on real machines in Europe, Japan and the US, and on the ITER design. [INFERRED from the paper titles] Fast-particle-driven waves are a known risk for burning plasmas, so a quick stability check is useful before running expensive kinetic codes. [INFERRED: User's Guide 1.1 frames it as the fast option]
 
 ## Related projects
 Filled by the connections pass, matching connections/map.md.
@@ -60,7 +60,7 @@ Filled by the connections pass, matching connections/map.md.
 | Stellarator-Tools | related topic (stellarator equilibria); map link 67 | https://github.com/ORNL-Fusion/Stellarator-Tools | [INFERRED] |
 
 ## What stands out
-The paperwork lags the code: the README is a stub, the guide describes an older layout, and the license is stated only in a PDF. The physics output, meanwhile, is steady (papers on five machines in two years), and the build files show it is being moved onto GPU supercomputers. It looks like a small expert team's working code more than a packaged product.
+The paperwork lags the code: the README is a stub, the guide describes an older layout, and the license wording in the PDF guide disagrees with the source code. The physics output, meanwhile, is steady (papers on at least four machines in 2025-26), and the build files show it is being moved onto GPU supercomputers. It looks like a small expert team's working code more than a packaged product.
 
 ## Ten questions (GOAL.md)
 1. Problem and audience: fast-particle-driven instability in fusion plasmas, for fusion physicists. [KNOWN: guide]
@@ -72,12 +72,12 @@ The paperwork lags the code: the README is a stub, the guide describes an older 
 7. Connections: upstream VMEC and BOOZ_XFORM; downstream, papers and comparisons with kinetic codes. [KNOWN/INFERRED]
 8. What it teaches: lab scientists may keep a code on a side GitHub account while registering it with DOE CODE under ORNL. [KNOWN]
 9. Student path: hard. You'd need plasma physics, Fortran and MPI. A student could still help by updating the README to match the current tree. [INFERRED]
-10. Still unknown: exact license version and which ORNL machines it targets. Searched without result: a public test-case folder in the current tree.
+10. Still unknown: whether the guide's GNU wording is just out of date, and which ORNL machines it targets. Searched without result: a public test-case folder in the current tree.
 
 ## Known / Inferred / Unknown
 - KNOWN: the DOE CODE record (ORNL, FES), the physics model from the guide, the build files, the GPU flags, the history and the docs drift.
 - INFERRED: the Cray reading of `ftn`, the IMAS branch purpose, and outside use from paper titles.
-- UNKNOWN: which license applies (guide says GNU with no version, DOE CODE says MIT, no license file), the GPU targets and the current funding level.
+- UNKNOWN: which license applies (guide says GNU with no version, the source header and DOE CODE say MIT, no license file), the GPU targets and the current funding level.
 
 ## Verification notes
 Filled by the fact-check pass.

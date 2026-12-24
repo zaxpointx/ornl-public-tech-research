@@ -1,12 +1,13 @@
-Short brief: news story and DOE CODE record; licensed; studied at description level only. Independent research, not affiliated with ORNL. People by role only. Last checked: 2026-11-21.
+Short brief: news story and DOE CODE record; licensed; studied at description level only. Independent research, not affiliated with ORNL. People by role only. Last checked: 2026-12-22.
+Second fact-check: 2026-12-22. Core claims hold, on ORNL's word only; the intern claim was narrowed. Local press repeats the ORNL release.
 
 # AMIGO (Adversarial Malware Input Generator)
 
 - News: https://www.ornl.gov/news/ornl-malware-vaccine-generator-licensed-evasiveai-platform (2023-03-23) [1]
 - DOE CODE: https://www.osti.gov/doecode/biblio/95906 [2]
-- License: Licensed to a startup for its commercial platform. [KNOWN: 1]
-- Status: unknown at ORNL (commercialized)
-- ORNL relationship (RULES 13): KNOWN: created in ORNL's Cyber Resilience and Intelligence Division [1]; OSTI research org ORNL [2].
+- License: Closed source [KNOWN: 2]; licensed to a startup, co-founded by the tool's creator, for its Evasive.ai platform. [KNOWN: 1]
+- Status: unknown (no public code; software record dated 2022-06-01, license story 2023-03-23)
+- ORNL relationship (RULES 13): KNOWN: created by a scientist in ORNL's Cyber Resilience and Intelligence Division [1]; OSTI research org ORNL [2].
 - Years visible in public sources: 2019 to 2023
 
 ## Walkthrough (plain language)
@@ -24,18 +25,18 @@ Short brief: news story and DOE CODE record; licensed; studied at description le
 1. Description level only. [KNOWN: 2]
 
 ## Outside-in signals
-- A 2019 SULI undergraduate intern wrote its binary instrumentation code. [KNOWN: 1]
+- Someone who joined the team in 2019 as a SULI undergraduate intern wrote its binary instrumentation code, under the creator's direction. [KNOWN: 1] The story doesn't say how much of it was written during the internship; by 2023 the author was a doctoral student at ORNL. [KNOWN: 1]
 - It was built at the request of the Department of Defense. [KNOWN: 1]
 
 ## What stands out (interpretation)
-The SULI detail is the lesson for Cayden: an undergraduate intern's code ended up inside a licensed product.
+The internship detail is the lesson for students: someone who started as an undergraduate intern wrote code that ended up inside a licensed product.
 
 ## Related
 - [Photon](photon.md), [Lantern](lantern.md). [INFERRED: adversarial ML theme]
 - [AI/ML cyber range](ai-ml-cyber-range.md). [INFERRED]
 
 ## Known / Inferred / Unknown
-- KNOWN: Purpose, licensing, the intern's role.
+- KNOWN: Purpose, licensing, the former intern's role.
 - INFERRED: Range link.
 - UNKNOWN: Implementation (deliberately not pursued).
 
@@ -44,4 +45,4 @@ The SULI detail is the lesson for Cayden: an undergraduate intern's code ended u
 2. https://www.osti.gov/doecode/biblio/95906 (DOE CODE record via OSTI API); supports: description
 
 ## Verification
-Sweep 1 done on 2026-11-21: each load-bearing source above was fetched that day unless it is marked as seen in a search result. Sweep 2 (an independent re-read) has not been done, so this brief is not yet promoted to `discovery/catalog.csv`. See the [cyber atlas verification notes](../verification.md).
+Sweep 1 done on 2026-11-21: each load-bearing source above was fetched that day unless it is marked as seen in a search result. Sweep 2 (an independent re-read) was done on 2026-12-22 and its fixes are in the text above. This project is listed in [cyber-catalog.csv](../cyber-catalog.csv). See the [cyber atlas verification notes](../verification.md).

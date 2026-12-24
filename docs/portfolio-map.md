@@ -36,8 +36,8 @@ flowchart LR
 | [HydraGNN](https://github.com/ORNL/HydraGNN) | active | [brief](../projects/hydragnn.md); [public traces](../signals/hydragnn.md) |
 | [Flowcept](https://github.com/ORNL/flowcept) | active | [brief](../projects/flowcept.md); [public traces](../signals/flowcept.md) |
 | [DataFed](https://github.com/ORNL/DataFed) | active | [brief](../projects/datafed.md); [public traces](../signals/datafed.md) |
-| [Vivaldi](https://github.com/ORNL/vivaldi) | unknown | [brief](../projects/vivaldi.md) |
-| [Mind the Gap](https://github.com/ORNL/mind_the_gap) | unknown | [brief](../projects/mind-the-gap.md) |
+| [Vivaldi](https://github.com/ORNL/vivaldi) | quiet | [brief](../projects/vivaldi.md) |
+| [Mind the Gap](https://github.com/ORNL/mind_the_gap) | quiet | [brief](../projects/mind-the-gap.md) |
 | [ChatHPC](https://ornl.github.io/ChatHPC/) | active | [brief](../projects/chathpc.md); [public traces](../signals/chathpc.md) |
 | [MATEY](https://github.com/ORNL/MATEY) | active | [brief](../projects/matey.md); [public traces](../signals/matey.md) |
 
@@ -51,8 +51,8 @@ flowchart LR
 | [IRIS](https://github.com/ORNL/iris) | active | [brief](../projects/iris.md); [public traces](../signals/iris.md) |
 | [OLCF User Documentation](https://github.com/olcf/olcf-user-docs) | active | [brief](../projects/olcf-user-docs.md) |
 | [OLCF Test Harness](https://github.com/olcf/olcf-test-harness) | active | [brief](../projects/olcf-test-harness.md); [public traces](../signals/olcf-test-harness.md); [case-study mention](../deep-dives/olcf-test-harness.md) |
-| [Zambeze](https://github.com/ORNL/zambeze) | unknown | [brief](../projects/zambeze.md); [public traces](../signals/zambeze.md) |
-| [MatRIS](https://github.com/ORNL/MatRIS) | unknown | [brief](../projects/matris.md); [public traces](../signals/matris.md) |
+| [Zambeze](https://github.com/ORNL/zambeze) | quiet | [brief](../projects/zambeze.md); [public traces](../signals/zambeze.md) |
+| [MatRIS](https://github.com/ORNL/MatRIS) | quiet | [brief](../projects/matris.md); [public traces](../signals/matris.md) |
 | [Cabana](https://github.com/ECP-copa/Cabana) | active | [brief](../projects/cabana.md); [public traces](../signals/cabana.md) |
 | [ADIOS2](https://adios2.readthedocs.io) | active | [brief](../projects/adios2.md); [public traces](../signals/adios2.md) |
 | [Celeritas](https://celeritas-project.github.io/celeritas/) | active | [brief](../projects/celeritas.md); [public traces](../signals/celeritas.md) |
@@ -61,7 +61,7 @@ flowchart LR
 
 | Project | Recorded status | Reading paths |
 |---|---|---|
-| [Gauntlet](https://www.osti.gov/doecode/biblio/157761) | active | [brief](../projects/gauntlet.md); [public traces](../signals/gauntlet.md) |
+| [Gauntlet](https://www.osti.gov/doecode/biblio/157761) | quiet | [brief](../projects/gauntlet.md); [public traces](../signals/gauntlet.md) |
 | [Real-Twin](https://www.osti.gov/doecode/biblio/147051) | active | [brief](../projects/real-twin.md); [public traces](../signals/real-twin.md) |
 | [Stor4Build](https://www.osti.gov/doecode/biblio/170060) | active | [brief](../projects/stor4build.md) |
 | [EnergyPlus](https://energyplus.net/) | active | [brief](../projects/energyplus.md); [public traces](../signals/energyplus.md) |
@@ -84,8 +84,8 @@ flowchart LR
 
 | Project | Recorded status | Reading paths |
 |---|---|---|
-| [Cyberwheel](https://github.com/ORNL/cyberwheel) | active | [brief](../projects/cyberwheel.md); [public traces](../signals/cyberwheel.md) |
-| [TASQC](https://www.osti.gov/biblio/1339958) | unknown | [brief](../projects/tasqc.md); [case-study mention](../deep-dives/grid-tools.md) |
+| [Cyberwheel](https://github.com/ORNL/cyberwheel) | quiet | [brief](../projects/cyberwheel.md); [public traces](../signals/cyberwheel.md) |
+| [TASQC](https://www.osti.gov/biblio/1339958) | quiet | [brief](../projects/tasqc.md); [case-study mention](../deep-dives/grid-tools.md) |
 | [Akatosh](https://www.osti.gov/biblio/1419663) | unknown | [brief](../projects/akatosh.md) |
 | [CAN-D](https://www.osti.gov/biblio/1822873) | unknown | [brief](../projects/can-d.md); [case-study mention](../deep-dives/can-time-ids/reconstruction.md) |
 | [Cincinnatus](https://www.osti.gov/biblio/1562290) | stub-osti-only | no brief; catalog stub |
@@ -93,16 +93,16 @@ flowchart LR
 | [CPAD: Cyber-Physical Attack Detection](https://www.osti.gov/biblio/1396084) | stub-osti-only | no brief; catalog stub |
 | [Situ](https://www.osti.gov/biblio/1232450) | draft-osti-only | [brief](../projects/situ.md); [public traces](../signals/situ.md) |
 | [Hyperion](https://www.osti.gov/biblio/1231925) | unknown | [brief](../projects/hyperion.md) |
-| [Time-Based CAN IDS Benchmark](https://github.com/pmoriano/can-time-based-ids-benchmark) | active | [brief](../projects/can-time-ids-benchmark.md) |
+| [Time-Based CAN IDS Benchmark](https://github.com/pmoriano/can-time-based-ids-benchmark) | quiet | [brief](../projects/can-time-ids-benchmark.md) |
 | [Signal Clustering Similarity CAN Masquerade Detector](https://www.osti.gov/biblio/1866690) | unknown | [brief](../projects/can-signal-clustering-masquerade.md) |
-| [Online CAN Masquerade IDS Benchmark](https://github.com/pmoriano/benchmarking-unsupervised-online-IDS-masquerade-attacks) | active | [brief](../projects/can-online-ids-benchmark.md) |
+| [Online CAN Masquerade IDS Benchmark](https://github.com/pmoriano/benchmarking-unsupervised-online-IDS-masquerade-attacks) | quiet | [brief](../projects/can-online-ids-benchmark.md) |
 
 ## grid/energy
 
 | Project | Recorded status | Reading paths |
 |---|---|---|
 | [GridKit](https://github.com/ORNL/GridKit) | active | [brief](../projects/gridkit.md); [public traces](../signals/gridkit.md); [case-study mention](../deep-dives/grid-tools.md) |
-| [Hydropower Fleet Intelligence](https://github.com/ORNL/HydroFleetIntel) | unknown | [brief](../projects/hydrofleetintel.md); [case-study mention](../deep-dives/grid-tools.md) |
+| [Hydropower Fleet Intelligence](https://github.com/ORNL/HydroFleetIntel) | quiet | [brief](../projects/hydrofleetintel.md); [case-study mention](../deep-dives/grid-tools.md) |
 | [URBAN-NET-TOOLKIT](https://www.osti.gov/biblio/1467082) | unknown | [brief](../projects/urban-net-toolkit.md); [case-study mention](../deep-dives/grid-tools.md) |
 | [ExaGO](https://github.com/ORNL/ExaGO) | active | [brief](../projects/exago.md); [public traces](../signals/exago.md); [case-study mention](../deep-dives/grid-tools.md) |
 
@@ -125,7 +125,7 @@ flowchart LR
 | [SNAPRed](https://github.com/neutrons/SNAPRed) | active | [brief](../projects/snapred.md) |
 | [SNS Data Workflow Manager](https://github.com/neutrons/data_workflow) | active | [brief](../projects/data-workflow.md); [public traces](../signals/data-workflow.md) |
 | [PyRS](https://github.com/neutrons/PyRS) | active | [brief](../projects/pyrs.md) |
-| [django-remote-submission](https://github.com/ornl-ndav/django-remote-submission) | unknown | [brief](../projects/django-remote-submission.md) |
+| [django-remote-submission](https://github.com/ornl-ndav/django-remote-submission) | quiet | [brief](../projects/django-remote-submission.md) |
 | [ONCat (ORNL Neutron Catalog)](https://oncat.ornl.gov/) | active | [brief](../projects/oncat.md); [public traces](../signals/oncat.md) |
 | [Post Processing Agent](https://github.com/neutrons/post_processing_agent) | active | [brief](../projects/post-processing-agent.md); [public traces](../signals/post-processing-agent.md) |
 | [Live Data Server](https://github.com/neutrons/live_data_server) | active | [brief](../projects/live-data-server.md); [public traces](../signals/live-data-server.md) |
@@ -138,23 +138,23 @@ flowchart LR
 | [Xolotl](https://github.com/ORNL-Fusion/xolotl) | active | [brief](../projects/xolotl.md); [public traces](../signals/xolotl.md) |
 | [FAR3d](https://www.osti.gov/doecode/biblio/144364) | active | [brief](../projects/far3d.md) |
 | [KORC](https://github.com/ORNL-Fusion/KORC) | active | [brief](../projects/korc.md) |
-| [GITR](https://github.com/ORNL-Fusion/GITR) | active | [brief](../projects/gitr.md); [public traces](../signals/gitr.md) |
+| [GITR](https://github.com/ORNL-Fusion/GITR) | quiet | [brief](../projects/gitr.md); [public traces](../signals/gitr.md) |
 | [SCALE](https://www.ornl.gov/scale) | active | [brief](../projects/scale.md); [public traces](../signals/scale.md); [case-study mention](../deep-dives/nuclear-reactor-software.md) |
 | [ORIGEN Library Manager (OLM)](https://www.osti.gov/doecode/biblio/122128) | active | [brief](../projects/olm.md); [case-study mention](../deep-dives/nuclear-reactor-software-connections.md) |
 | [VERA (Virtual Environment for Reactor Applications)](https://vera.ornl.gov/) | unknown | [brief](../projects/vera.md); [public traces](../signals/vera.md); [case-study mention](../deep-dives/nuclear-reactor-software.md) |
-| [Shift / Exnihilo](https://www.ornl.gov/publication/shift-massively-parallel-monte-carlo-radiation-transport-package) | active | [brief](../projects/shift-exnihilo.md); [public traces](../signals/shift-exnihilo.md); [case-study mention](../deep-dives/nuclear-reactor-software-connections.md) |
-| [TRANSFORM (TRANsient Simulation Framework of Reconfigurable Models)](https://github.com/ORNL-Modelica/TRANSFORM-Library) | active | [brief](../projects/transform-library.md) |
-| [Profugus](https://github.com/ORNL-CEES/Profugus) | unknown | [brief](../projects/profugus.md) |
+| [Shift / Exnihilo](https://www.ornl.gov/publication/shift-massively-parallel-monte-carlo-radiation-transport-package) | unknown | [brief](../projects/shift-exnihilo.md); [public traces](../signals/shift-exnihilo.md); [case-study mention](../deep-dives/nuclear-reactor-software-connections.md) |
+| [TRANSFORM (TRANsient Simulation Framework of Reconfigurable Models)](https://github.com/WyrdLab/TRANSFORM-Library) | active | [brief](../projects/transform-library.md) |
+| [Profugus](https://github.com/ORNL-CEES/Profugus) | quiet | [brief](../projects/profugus.md) |
 | [Molten Salt Database (MSD, formerly MSTDB)](https://mstdb.ornl.gov/about/) | unknown | [brief](../projects/molten-salt-database.md); [case-study mention](../deep-dives/nuclear-reactor-software-connections.md) |
 
 ## quantum
 
 | Project | Recorded status | Reading paths |
 |---|---|---|
-| [ExaTN](https://github.com/ORNL-QCI/exatn) | unknown | [brief](../projects/exatn.md); [public traces](../signals/exatn.md) |
+| [ExaTN](https://github.com/ORNL-QCI/exatn) | quiet | [brief](../projects/exatn.md); [public traces](../signals/exatn.md) |
 | [QIR-EE](https://github.com/ORNL-QCI/qiree) | active | [brief](../projects/qiree.md); [public traces](../signals/qiree.md) |
-| [XACC](https://github.com/eclipse-xacc/xacc) | unknown | [brief](../projects/xacc.md); [public traces](../signals/xacc.md) |
-| [TNQVM](https://github.com/ORNL-QCI/tnqvm) | unknown | [brief](../projects/tnqvm.md) |
+| [XACC](https://github.com/eclipse-xacc/xacc) | quiet | [brief](../projects/xacc.md); [public traces](../signals/xacc.md) |
+| [TNQVM](https://github.com/ORNL-QCI/tnqvm) | quiet | [brief](../projects/tnqvm.md) |
 
 ## Reading the connections
 

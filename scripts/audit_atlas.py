@@ -25,7 +25,7 @@ missing_columns = sorted(required_columns - actual_columns)
 if missing_columns:
     errors.append(f"catalog is missing columns: {', '.join(missing_columns)}")
 
-allowed_statuses = {"active", "draft-osti-only", "stub-osti-only", "unknown"}
+allowed_statuses = {"active", "quiet", "archived", "draft-osti-only", "stub-osti-only", "unknown"}
 invalid_statuses = sorted({row.get("status", "").strip() for row in catalog} - allowed_statuses)
 if invalid_statuses:
     errors.append(f"catalog has invalid statuses: {', '.join(invalid_statuses)}")
