@@ -2,7 +2,7 @@
 
 This is the only tracker for splitting the research into four atlases with one shared search. A new session starts here, then runs `python3 docs/atlas-rebuild/move_map.py check`.
 
-**Where it stands (2026-12-23):** all five phases have been worked through on this computer. Two targets were missed on the first scored tests: facts 94 of 100 (target 97) and sealed questions 19 of 30 (target 26). Every fact miss is fixed. Search has been changed since, and a new sealed set scored 26 of 30. Everything is committed with signatures. The three new repos are public. The rebuild branches here and in the Cyber Atlas are pushed and wait to be merged.
+**Where it stands (2026-12-23):** all five phases have been worked through on this computer. Two targets were missed on the first scored tests: facts 94 of 100 (target 97) and sealed questions 19 of 30 (target 26). Every fact miss is fixed. Search has been changed since, and a new sealed set scored 26 of 30. Everything is committed with signatures. The three new repos are public. The rebuild branches here and in the Cyber Atlas were merged on 2026-12-23.
 
 ## Goal
 
@@ -93,8 +93,6 @@ Active means a commit on the default branch or a release in the last 12 months, 
 
 ## Needs Cayden
 
-- **Merge the two `claude/atlas-rebuild` branches**, here and in the Cyber Atlas. Until the cyber one merges, a few links from the other atlases to new cyber pages give a 404.
-- **Hold or merge [Cyber Atlas PR 20](https://github.com/zaxpointx/cyber-learning-atlas/pull/20).** Suggestion: hold it, because merging publishes the software engineering pages at an address they are about to leave. The rebuild branch already contains it.
 - **Close or merge [PR 3](https://github.com/zaxpointx/ornl-public-tech-research/pull/3) here.** It rewords "OSINT" as "public research" in four files, including the README that phase 5 rewrites. Suggestion: carry the wording into phase 5 and close it.
 - **Decide on PRs 1 and 2 here.** Both are automatic GitHub Actions updates and don't touch the rebuild.
 - **Pick a code license** for the search tool. This repo has only CC BY 4.0, which is meant for writing. Suggestion: MIT, which the Cyber Atlas already uses for its scripts.
@@ -118,10 +116,10 @@ Grok Bot owns that file, so this is only a suggestion. Add one line under "Where
 
 ## Handoff, 2026-12-22
 
-All five folders are committed. This repo's and the Cyber Atlas's `claude/atlas-rebuild` branches are pushed and not merged. The three new repos were published on 2026-12-23.
+All five folders are committed. This repo's and the Cyber Atlas's `claude/atlas-rebuild` branches were merged on 2026-12-23, which also closed Cyber Atlas PR 20 as merged. The three new repos were published on 2026-12-23.
 
 **Still weak**
-- GitHub's link check is red in two new repos. Software engineering: three links that wait for the cyber merge. National labs: one of those, a Y-12 job post already recorded as closed, and four Los Alamos pages that open normally but answer GitHub's servers with 404.
+- GitHub's link check is red in the national labs repo: a Y-12 job post already recorded as closed, and four Los Alamos pages that open normally but answer GitHub's servers with 404.
 - The facts score is 94, below the 97 target. A fresh 100 would show whether the later fixes raised it.
 - Search can say "On topic" when one specific fact is missing, such as a salary or a price.
 - Some everyday questions for the outside guides were written from headings and openings, not full sections.
